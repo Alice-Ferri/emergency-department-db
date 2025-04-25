@@ -1,31 +1,45 @@
 \chapter{Analisi}
 
+
 \section{Introduzione}
-Si vuole gestire l'unita' operativa di Pronto Soccorso per il trattamento dei
-%
-pazienti in regime di emergenza-urgenza. Un paziente puo' recarsi in PS con
-%
-mezzi propri oppure con l'ausilio di mezzi di soccorso. Una volta arrivato il
-%
-paziente viene valutato dal personale infermieristico e gli viene assegnato un
-%
-codice colore che indica la gravita' del suo stato di salute. Ogni codice ha una
-%
-tempistica entro la quale il paziente deve essere preso in carico dal medico.
-%
-Una volta in visita il medico valuta i segni e sintomi del paziente in base ai
-%
-quali effettuera' delle manovre diagnostiche e eventualmente terapeutiche.
-%
-In base alle sue condizioni cliniche puo' essere necessario un regime di
-%
-ricovero, all'interno della U.O. sono infatti presenti uno o piu' settori di
-%
-degenza dove i pazienti vengono monitorati piu' a lungo dagli infermieri. Ogni
-%
-settore e' composto da una o piu' posti letto a cui il paziente verra'
-%
-assegnato.
+L'obiettivo del progetto è realizzare un sistema informatico di supporto per il
+personale di un pronto soccorso. 
+
+Il sistema permette al personale lavorativo (medici, infermieri, \dots) di
+tenere sotto controllo e consultare lo stato della struttura in qualsiasi
+momento, e svolgere operazioni di routine per aggiornare e gestire i reparti, i
+turni del personale, i farmaci e i pazienti. 
+
+Quando un paziente arriva al pronto soccorso si verifica se è già presente nel
+sistema la sua cartella clinica, in caso contrario si apre una nuova cartella e
+si registra il paziente nel sistema.  Successivamente un infermiere consulta il
+paziente e effettua il triage, ovvero cataloga la gravità del malessere del
+paziente, definendo dunque un percorso di cura piuttosto che un altro. Il
+risultato del triage viene registrato nel sistema. 
+
+Un medico prende poi in carico il paziente e effettua la visita. La visita può
+essere composta di terapie e accertamenti diagnostici, il paziente potrà dunque
+muoversi tra diversi reparti e ricevere trattamenti di vario tipo. In
+particolare se il paziente all'inizio era stato classificato con codice rosso il
+suo percorso ha inizio nella sala emergenze, altrimenti in un ambulatorio. Il
+software permette di registrare tutto il percorso del paziente all'interno del
+pronto soccorso in modo da avere sempre sotto controllo la sua situazione;
+fornendo un'attività di supporto all'azione dei medici.
+
+Per tutti gli esami effettuati si registrano i referti di questi.
+
+Alla fine del percorso in pronto soccorso il paziente verrà dimesso oppure
+ricoverato in ospedale.
+
+Il sistema permetterà anche la gestione dei medicinali impiegati nei vari
+reparti della struttura e del magazzino di quest'ultimi. Attraverso
+l'applicativo i reparti potranno richiedere i medicinali e il personale del
+magazzino potrà gestirne le scorte e richiedere nuovi ordini. 
+
+Infine, la coordinatrice infermieristica potrà realizzare il piano orario di
+lavoro di ogni dipendente del personale sanitario, e questi ultimi potranno
+consultare i propri turni di lavoro attraverso il portale. 
+
 
 \section{Figure}
 
