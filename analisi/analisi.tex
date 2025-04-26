@@ -1,6 +1,5 @@
 \chapter{Analisi}
 
-
 \section{Introduzione}
 L'obiettivo del progetto è realizzare un sistema informatico di supporto per il
 personale di un pronto soccorso. 
@@ -39,6 +38,36 @@ magazzino potrà gestirne le scorte e richiedere nuovi ordini.
 Infine, la coordinatrice infermieristica potrà realizzare il piano orario di
 lavoro di ogni dipendente del personale sanitario, e questi ultimi potranno
 consultare i propri turni di lavoro attraverso il portale. 
+
+\section{ER}
+
+\subsection{Paziente e Cartella Clinica}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/tmpPazienteCartellaClinica.png}
+    \caption{Schema ER gestione paziente e cartella clinica.}
+    \label{img:goodarch}
+\end{figure}
+Il paziente ha 0 o 1 cartella clinica, una volta in pronto soccorso ne verra'
+creata una nuova in caso non fosse presente. La cartella clinica contiene:
+\begin{itemize}
+    \item Prese in carico da parte di medici, possono essere piu' di una a causa
+    per esempio della fine del turno di un medico, sara' impostata una data di
+    fine e ci sara' una nuova presa in carico da un altro medico.
+    \item Dimissioni: saranno una per ogni visita al pronto soccorso e segnano
+    la fine del percorso.
+    \item Diagnosi: ad ogni ingresso, dopo eventuali esami, sara' redatta una
+    diagnosi da parte di un medico.
+    \item Prescrizioni: create da un medico, possono essere di 2 tipi:
+    \begin{itemize}
+        \item Esami diagnostici che vengono eseguiti dai tecnici specializzati
+        in uno specifico reparto.
+        \item procedure terapeutiche che possono richiedere l'utilizzo di uno o
+        piu farmaci e saranno svolte da un infermiere.
+    \end{itemize}
+    \item Triage: il triage sara' fatto all'ingresso al PS da un infermiere che
+    stabilira' la gravita' della situazione.
+\end{itemize}
 
 
 \section{Figure}
