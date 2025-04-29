@@ -1,45 +1,44 @@
 \chapter{Analisi}
 
 \section{Introduzione}
+\section*{Obiettivo del Progetto}
+
 L'obiettivo del progetto è realizzare un sistema informatico di supporto per il
-personale di un pronto soccorso. 
+personale di un pronto soccorso.
 
 Il sistema permette al personale lavorativo (medici, infermieri, \dots) di
 tenere sotto controllo e consultare lo stato della struttura in qualsiasi
 momento, e svolgere operazioni di routine per aggiornare e gestire i reparti, i
-turni del personale, i farmaci e i pazienti. 
+turni del personale, i farmaci e i pazienti.
 
-Quando un paziente arriva al pronto soccorso si verifica se è già presente nel
-sistema la sua cartella clinica, in caso contrario si apre una nuova cartella e
-si registra il paziente nel sistema.  Successivamente un infermiere consulta il
-paziente e effettua il triage, ovvero cataloga la gravità del malessere del
-paziente, definendo dunque un percorso di cura piuttosto che un altro. Il
-risultato del triage viene registrato nel sistema. 
+Quando un paziente arriva al pronto soccorso, si verifica se è già presente nel
+sistema la sua cartella clinica; in caso contrario, si apre una nuova cartella e
+si registra il paziente. Successivamente, un infermiere effettua il
+\emph{triage}, ovvero cataloga la gravità del malessere.
 
-Un medico prende poi in carico il paziente e effettua la visita. La visita può
-essere composta di terapie e accertamenti diagnostici, il paziente potrà dunque
-muoversi tra diversi reparti e ricevere trattamenti di vario tipo. In
-particolare se il paziente all'inizio era stato classificato con codice rosso il
-suo percorso ha inizio nella sala emergenze, altrimenti in un ambulatorio. Il
-software permette di registrare tutto il percorso del paziente all'interno del
-pronto soccorso in modo da avere sempre sotto controllo la sua situazione;
-fornendo un'attività di supporto all'azione dei medici.
+Un medico prende poi in carico il paziente ed effettua la visita, la quale può
+comprendere terapie e accertamenti diagnostici, quindi il paziente potrà
+muoversi tra diversi reparti e ricevere trattamenti differenti. Il
+software consente di registrare l'intero percorso del paziente all'interno del
+pronto soccorso, mantenendo sempre aggiornata la sua situazione clinica e
+fornendo supporto all'azione medica.
 
-Per tutti gli esami effettuati si registrano i referti di questi.
+Per tutti gli esami effettuati vengono registrati i relativi \emph{referti}.
 
-Alla fine del percorso in pronto soccorso il paziente verrà dimesso oppure
-ricoverato in ospedale.
+Al termine del percorso, il paziente viene \emph{dimesso} dal pronto soccorso ed
+eventualmente trasferito in un'altra struttura non di nostra competenza.
 
-Il sistema permetterà anche la gestione dei medicinali impiegati nei vari
-reparti della struttura e del magazzino di quest'ultimi. Attraverso
-l'applicativo i reparti potranno richiedere i medicinali e il personale del
-magazzino potrà gestirne le scorte e richiedere nuovi ordini. 
+Il sistema consente anche la gestione dei \emph{medicinali} utilizzati nei vari
+reparti e nel magazzino. Attraverso l'applicativo, i reparti possono effettuare
+richieste di medicinali, mentre il personale del magazzino può gestire le scorte
+e inoltrare nuovi ordini.
 
-Infine, la coordinatrice infermieristica potrà realizzare il piano orario di
-lavoro di ogni dipendente del personale sanitario, e questi ultimi potranno
-consultare i propri turni di lavoro attraverso il portale. 
+Infine, la \emph{coordinatrice infermieristica} può pianificare gli orari di
+lavoro del personale sanitario, che potrà poi consultare i propri turni
+attraverso il portale.
 
-\section{ER}
+
+\section{Schema ER}
 
 \subsection{Paziente e Cartella Clinica}
 \begin{figure}[H]
@@ -61,7 +60,8 @@ creata una nuova in caso non fosse presente. La cartella clinica contiene:
     \item Prescrizioni: create da un medico, possono essere di 2 tipi:
     \begin{itemize}
         \item Esami diagnostici che vengono eseguiti dai tecnici specializzati
-        in uno specifico reparto.
+        in uno specifico reparto. Una volta svolto l'esame sara' allegato il
+        referto che ne mostra i risultati.
         \item procedure terapeutiche che possono richiedere l'utilizzo di uno o
         piu farmaci e saranno svolte da un infermiere.
     \end{itemize}
