@@ -43,52 +43,101 @@ attraverso il portale.
 \subsection{Paziente e Cartella Clinica}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{img/er/tmpPazienteCartellaClinica.png}
+    \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.png}
     \caption{Schema ER gestione paziente e cartella clinica.}
     \label{img:goodarch}
 \end{figure}
 Il paziente ha 0 o 1 cartella clinica, una volta in pronto soccorso ne verra'
-creata una nuova in caso non fosse presente. La cartella clinica contiene:
+creata una nuova in caso non fosse presente. La cartella clinica in caso non
+fosse presente verra' creata dopo lo svolgimento del triage da parte di un
+infermiete.
+La cartella clinica contiene:
 \begin{itemize}
-    \item Prese in carico da parte di medici, possono essere piu' di una a causa
+    \item \textbf{Triage}: il triage sara' fatto all'ingresso al PS da un infermiere che
+    stabilira' la gravita' della situazione.
+    \item \textbf{Prese in carico} da parte di medici, possono essere piu' di una a causa
     per esempio della fine del turno di un medico, sara' impostata una data di
     fine e ci sara' una nuova presa in carico da un altro medico.
-    \item Dimissioni: saranno una per ogni visita al pronto soccorso e segnano
-    la fine del percorso.
-    \item Diagnosi: ad ogni ingresso, dopo eventuali esami, sara' redatta una
-    diagnosi da parte di un medico.
-    \item Prescrizioni: create da un medico, possono essere di 2 tipi:
+    \item \textbf{Documenti} che hanno una data e un contenuto e sono di vari tipi:
     \begin{itemize}
-        \item Esami diagnostici che vengono eseguiti dai tecnici specializzati
-        in uno specifico reparto. Una volta svolto l'esame sara' allegato il
-        referto che ne mostra i risultati.
-        \item procedure terapeutiche che possono richiedere l'utilizzo di uno o
-        piu farmaci e saranno svolte da un infermiere.
+        \item \textbf{Dimissioni}: saranno una per ogni visita al pronto soccorso e segnano
+        la fine del percorso.
+        \item \textbf{Diagnosi}: ad ogni ingresso, dopo eventuali esami, sara' redatta una
+        diagnosi da parte di un medico.
+        \item \textbf{Prescrizioni} che possono essere di 2 tipi:
+        \begin{itemize}
+            \item \emph{Esami diagnostici} che vengono eseguiti dai tecnici
+            specializzati. Una volta svolto l'esame sara' allegato il referto
+            che ne mostra i risultati.
+            \item \emph{Procedure} terapeutiche che possono richiedere l'utilizzo di
+            uno o piu farmaci e saranno svolte da un infermiere.
+        \end{itemize}
     \end{itemize}
-    \item Triage: il triage sara' fatto all'ingresso al PS da un infermiere che
-    stabilira' la gravita' della situazione.
 \end{itemize}
 
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
+    \begin{tabularx}{\textwidth}{|l|X|X|}
+        \hline
+        \textbf{Entità} & \textbf{Descrizione} & \textbf{Note} \\
+        \hline
+            Paziente &
+            Persona che accede al pronto soccorso. &
+            \\
+        \hline
+            Cartella Clinica &
+            Documento che raccoglie le informazioni mediche relative a un accesso. &
+            Creata al primo accesso una volta eseguito il triage \\
 
-\section{Figure}
+        \hline
+            Triage &
+            Procedura di accertamento delle condizioni del paziente &
+            Necessario per la creazione di una cartella clinica. \\
+        \hline
+            Presa in carico &
+            Fatta da un medico che si occupera' del paziente &
+            Possono essere piu' di una nella stessa sessione al PS \\
+        \hline
+            Diagnosi &
+            Contiene le informazioni relative alla problematica del paziente &
+            Contenuta nella cartella clinica \\
+        \hline
+            Prescrizione Esame &
+            Prescrizione di un esame diagnostico &
+            Eseguita da un tecnico, ha allegato il referto una volta pronto \\
+        \hline
+            Procedura Terapeutica &
+            Procedura che un infermiere applichera' al paziente &
+            Puo' aver bisogno di farmaci \\
+        \hline
+            Dimissione &
+            Segna la fine del percorso al PS, contiene eventuali note. &
+            Una per ogni uscita dal PS. \\
+        \hline
+    \end{tabularx}
+    \caption{Entità principali}
+\end{table}    
 
-\subsection{Infermieri} 
-Gli infermieti seguono dei turni in base ai quali svolgono funzioni diverse:
-\begin{itemize}
-    \item valutazione del paziente.
-    \item procedure terapeutiche che possono includere la somministrazione di farmaci.
-    \item esami diagnostici che utilizzano strumenti specifici come TAC e RX.
-\end{itemize}
+% \section{Figure}
 
-\subsection{Medici}
-Ogni medico ha una specializzazione, in base al problema prioritario del paziente
-%
-se necessario verra' coinvolto il medico competente che si occupera' di visitare
-%
-e prescrivere eventuali trattamenti o esami ed indicare la diagnosi.
+% \subsection{Infermieri} 
+% Gli infermieti seguono dei turni in base ai quali svolgono funzioni diverse:
+% \begin{itemize}
+%     \item valutazione del paziente.
+%     \item procedure terapeutiche che possono includere la somministrazione di farmaci.
+%     \item esami diagnostici che utilizzano strumenti specifici come TAC e RX.
+% \end{itemize}
 
-\subsection{Tecnici}
-I tecnici sono professionisti sanitari che si occupano dell'esecuzione degli
-%
-esami diagnostici.
+% \subsection{Medici}
+% Ogni medico ha una specializzazione, in base al problema prioritario del paziente
+% %
+% se necessario verra' coinvolto il medico competente che si occupera' di visitare
+% %
+% e prescrivere eventuali trattamenti o esami ed indicare la diagnosi.
+
+% \subsection{Tecnici}
+% I tecnici sono professionisti sanitari che si occupano dell'esecuzione degli
+% %
+% esami diagnostici.
 
