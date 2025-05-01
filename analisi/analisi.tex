@@ -38,6 +38,29 @@ lavoro del personale sanitario, che potrà poi consultare i propri turni
 attraverso il portale.
 
 
+\subsection{Analisi parte medicinali}
+I medicinali vengono stoccati in un magazzino presente all’interno della struttura. 
+Questo magazzino costituisce la riserva principale di medicinali. 
+L’applicativo permette ai magazzinieri di visualizzare in ogni momento tutti i 
+medicinali presenti nel magazzino e la loro quantità. 
+Periodicamente i magazzinieri controllano di quali medicinali ha bisogno ogni 
+reparto e in che quantità, prelevano i suddetti medicinali dal magazzino, 
+e effettuano una consegna al reparto registrandola. 
+Il sistema deve anche occuparsi di tenere traccia del consumo dei medicinali all’interno dei reparti, 
+in modo da poter suggerire ai magazzinieri un quantitativo di medicinali da recapitare che sia 
+coerente con le esigenze del reparto. 
+In particolare, per ogni prescrizione medica che necessita di particolari medicinali, 
+si registra quali confezioni sono state usate e la dose. 
+Alcuni medicinali potrebbero richiedere un’autorizzazione esplicita del medico curante per la somministrazione.  
+I magazzinieri infine potranno compilare dei nuovi ordini di medicinali per il pronto soccorso, 
+da stoccare nel magazzino, anche in questo caso il sistema suggerirà quali medicinali ordinare e 
+in che quantità sulla base dei consumi medi di tutti i reparti del pronto soccorso. 
+In aggiunta, il sistema deve anche permettere di effettuare delle richieste di emergenza 
+di farmaci per i reparti verso il magazzino; nell’eventualità in cui un reparto dovesse finire 
+la sua scorta personale di un dato farmaco. La richiesta dev’essere formulata da un medico che 
+opera all’interno del reparto in questione.
+
+
 \section{Schema ER}
 
 \subsection{Paziente e Cartella Clinica}
