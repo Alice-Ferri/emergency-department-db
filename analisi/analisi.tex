@@ -1,13 +1,12 @@
 \chapter{Analisi}
 
-\section{Introduzione}
-\section*{Obiettivo del Progetto}
+\section{Intervista}
 
-L'obiettivo del progetto è realizzare un sistema informatico di supporto per il
-personale di un pronto soccorso.
+Si vuole realizzare un sistema informatico di supporto per il personale di un
+pronto soccorso.
 
-Il sistema permette al personale lavorativo (medici, infermieri, \dots) di
-tenere sotto controllo e consultare lo stato della struttura in qualsiasi
+Il sistema deve permettere al personale lavorativo (medici, infermieri, \dots)
+di tenere sotto controllo e consultare lo stato della struttura in qualsiasi
 momento, e svolgere operazioni di routine per aggiornare e gestire i reparti, i
 turni del personale, i farmaci e i pazienti.
 
@@ -16,16 +15,15 @@ sistema la sua cartella clinica; in caso contrario, si apre una nuova cartella e
 si registra il paziente. Successivamente, un infermiere effettua il
 \emph{triage}, ovvero cataloga la gravità del malessere.
 
-Un medico prende poi in carico il paziente ed effettua la visita, la quale può
-comprendere terapie e accertamenti diagnostici, quindi il paziente potrà
-muoversi tra diversi reparti e ricevere trattamenti differenti. Il
-software consente di registrare l'intero percorso del paziente all'interno del
-pronto soccorso, mantenendo sempre aggiornata la sua situazione clinica e
-fornendo supporto all'azione medica.
+Durante la visita al pronto soccorso, al paziente verranno effettuate terapie e
+accertamenti diagnostici, quindi il paziente potrà muoversi tra diversi reparti
+e ricevere trattamenti differenti. Il software consente di registrare l'intero
+percorso del paziente all'interno del pronto soccorso, mantenendo sempre
+aggiornata la sua situazione clinica e fornendo supporto all'azione medica.
 
 Per tutti gli esami effettuati vengono registrati i relativi \emph{referti}.
 
-Al termine del percorso, il paziente viene \emph{dimesso} dal pronto soccorso ed
+Al termine della visita, il paziente viene \emph{dimesso} dal pronto soccorso ed
 eventualmente trasferito in un'altra struttura non di nostra competenza.
 
 Il sistema consente anche la gestione dei \emph{medicinali} utilizzati nei vari
@@ -36,6 +34,31 @@ e inoltrare nuovi ordini.
 Infine, la \emph{coordinatrice infermieristica} può pianificare gli orari di
 lavoro del personale sanitario, che potrà poi consultare i propri turni
 attraverso il portale.
+
+\subsection{Correzioni ambiguita}
+
+\subsubsection{Paziente}
+Il paziente, se non e' gia' presente nel sistema, viene registrato insieme alla
+cartella clinica una volta effettuato il triage. Il paziente potra' vedere in
+ogni momento la propria cartella clinica.
+
+\subsubsection{Cartella clinica}
+La cartella clinica contiene tutte le visite al pronto soccorso che comprendono
+esami, diagnosi e terapie. Ogni visita ha al massimo \textbf{una} diagnosi e una
+\textbf{dimissione}.
+
+\subsubsection{Figure professionali}
+Ogni figura professionale e' assegnata a un reparto durante l'orario di lavoro.
+\begin{itemize}
+    \item \textbf{Medici}: diversi medici possono effettuare operazioni sul
+    paziente, in particolare diversi medici possono prescrivere trattamenti ed
+    esami diagnostici e possono definire una diagnosi, oltre a dimettere il
+    paziente
+    \item \textbf{Infermieri}: gli infermieri si occupano di effettuare il
+    triage e di eseguire i trattamenti prescritti dai medici.
+    \item \textbf{Tecnici}: i tecnici si occupano di effettuare gli esami
+    diagnostici e caricare i referti di questi.
+\end{itemize}
 
 
 \subsection{Analisi parte medicinali}
