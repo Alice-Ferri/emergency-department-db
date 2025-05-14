@@ -1,0 +1,52 @@
+\chapter{Progettazione Logica}
+
+\section{Stima del volume dei dati}
+
+\subsection{Paziente Cartella Clinica}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
+    \begin{tabularx}{\textwidth}{|X|X|X|}
+        \hline
+        \textbf{Entità} & \textbf{Carico Giornaliero} & \textbf{Note} \\
+        \hline
+            Paziente &
+            200 &
+            \\
+        \hline
+            Cartella Clinica &
+            160 creazioni &
+            Per circa l'80\% dei pazienti e' il primo accesso. \\
+
+        \hline
+            Triage &
+            1 per paziente &
+            \\
+        \hline
+            Diagnosi &
+            1 per paziente &
+            \\
+        \hline
+            Prescrizione Esame &
+            2 per paziente &
+            Un esame del sangue + eventuale TAC, RX,\dots \\
+        \hline
+            Procedura Terapeutica &
+            3 per ogni paziente &
+            \\
+        \hline
+            Farmaco per procedura terapeutica. &
+            1 per procedura &
+            \\
+        \hline
+            Dimissione &
+            1 per paziente &
+            Una per ogni uscita dal PS. \\
+        \hline
+    \end{tabularx}
+    \caption{Carico giornaliero stimato}
+\end{table}    
+
+\section{Operazioni Principali}
+

@@ -1,0 +1,72 @@
+\chapter{Progettazione Concettuale}
+
+\section{Schema ER}
+
+\subsection{Paziente e Cartella Clinica}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.png}
+    \caption{Schema ER gestione paziente e cartella clinica.}
+    \label{img:goodarch}
+\end{figure}
+Il paziente ha 0 o 1 cartella clinica, una volta in pronto soccorso ne verra'
+creata una nuova in caso non fosse presente. La cartella clinica in caso non
+fosse presente verra' creata dopo lo svolgimento del triage da parte di un
+infermiete.
+La cartella clinica contiene:
+\begin{itemize}
+    \item \textbf{Triage}: il triage sara' fatto all'ingresso al PS da un infermiere che
+    stabilira' la gravita' della situazione.
+    \item \textbf{Dimissioni}: saranno una per ogni visita al pronto soccorso e segnano
+    la fine del percorso.
+    \item \textbf{Diagnosi}: ad ogni ingresso, dopo eventuali esami, sara' redatta una
+    diagnosi da parte di un medico.
+    \item \textbf{Prescrizioni} che possono essere di 2 tipi:
+    \begin{itemize}
+        \item \emph{Esami diagnostici} che vengono eseguiti dai tecnici
+        specializzati. Una volta svolto l'esame sara' allegato il referto
+        che ne mostra i risultati.
+        \item \emph{Procedure} terapeutiche che possono richiedere l'utilizzo di
+        uno o piu farmaci e saranno svolte da un infermiere.
+    \end{itemize}
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
+    \begin{tabularx}{\textwidth}{|X|X|X|}
+        \hline
+        \textbf{Entità} & \textbf{Descrizione} & \textbf{Note} \\
+        \hline
+            Paziente &
+            Persona che accede al pronto soccorso. &
+            \\
+        \hline
+            Cartella Clinica &
+            Documento che raccoglie le informazioni mediche relative a un paziente. &
+            Creata al primo accesso una volta eseguito il triage \\
+        \hline
+            Triage &
+            Procedura di accertamento delle condizioni del paziente &
+            Necessario per la creazione di una cartella clinica \\
+        \hline
+            Diagnosi &
+            Contiene le informazioni relative alla problematica del paziente &
+            Contenuta nella cartella clinica \\
+        \hline
+            Prescrizione Esame &
+            Prescrizione di un esame diagnostico &
+            Eseguita da un tecnico, ha allegato il referto una volta pronto \\
+        \hline
+            Procedura Terapeutica &
+            Procedura che un infermiere applichera' al paziente &
+            Puo' aver bisogno di farmaci \\
+        \hline
+            Dimissione &
+            Segna la fine del percorso al PS, contiene eventuali note. &
+            Una per ogni uscita dal PS. \\
+        \hline
+    \end{tabularx}
+    \caption{Entità principali}
+\end{table}    
+
