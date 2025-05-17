@@ -16,5 +16,4 @@ bin/
 *.fls
 template.md
 .idea/
-.pdf
 .DS_Store
