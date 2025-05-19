@@ -38,6 +38,8 @@ lavoro del personale sanitario, che potrà poi consultare i propri turni
 attraverso il portale.
 
 \subsection{Correzioni ambiguita}
+Di seguito è riportata un' analisi delle ambiguita e dei dubbi
+che possono essere sorti dalla lettura dell' intervista iniziale.
 
 \subsubsection{Paziente}
 Se per il paziente è la prima visita al pronto soccorso nella sua vita allora 
@@ -53,6 +55,12 @@ La cartella clinica contiene tutte le visite al pronto soccorso fatte da un pazi
 può comprendere esami, diagnosi e terapie. Ogni visita ha al massimo \textbf{una} diagnosi e una
 \textbf{dimissione}.
 
+\subsubsection{Trattamenti e terapie}
+Il testo fa riferimento più volte a trattamenti e terapie volte al paziente. 
+Questi sono tutti sinonimi per esprimere il concetto di \emph{procedura terapeutica}, la
+quale può consistere in un esame o in un trattamento che può prevedere la somministrazione
+di farmaci.
+
 \subsubsection{Figure professionali}
 Ogni figura professionale e' assegnata a un reparto durante l'orario di lavoro.
 \begin{itemize}
@@ -66,26 +74,81 @@ Ogni figura professionale e' assegnata a un reparto durante l'orario di lavoro.
     diagnostici e caricare i referti di questi.
 \end{itemize}
 
-\subsubsubsection{Magazzinieri}
+In aggiunta ci sono altre due figure professionali che non sono assegnate 
+ad alcun reparto, queste sono:
+\begin{itemize}
+    \item \textbf{Magazzinieri}: si occupano della gestione del magazzino dei farmaci. Ciò
+    comprende recapitare farmaci dal magazzino ai reparti che li richiedono e effettuare ordini
+    di nuovi medicinali per il pronto soccorso
+    \item \textbf{Coordinatrice infermieristica}: redige e organizza i turni di lavoro settimanali
+    del personale che opera nei reparti del pronto soccorso (medici,infermieri,tecnici)
+\end{itemize}
 
-\subsection{Analisi parte medicinali}
+\subsubsection{Considerazioni generali}
+Nell'intervista è riportato che il personale dev'essere in grado di \emph{tenere sotto controllo e consultare lo stato della struttura}.
+Dal testo si evince che questa frase assume un significato diverso in base alla figura professionale presa 
+in considerazione. In particolare ogni figura ha diversi ambiti di competenza e deve poter svolgere determinate 
+operazioni per documentare il percorso del paziente e poter consultare le informazioni fornite dal sistema a scopo consultivo.
+"Aggiornare e gestire i reparti" si riferisce principalmente a organizzare il lavoro del personale medico nei suddetti
+reparti e integrare le richieste e consegne di farmaci verso il magazzino. L'inserimento o rimozione di nuovi reparti
+nella base di dati è un'operazione riservata all'amministratore del databaseo a una figura di supervisore che tuttavia
+non è specificata nel testo. 
+Al termine della visita il paziente può essere dimesso dal pronto soccorso o ricoverato in ospedale. In ogni
+caso il suo percorso all'interno della struttura del pronto soccorso è terminato e ne viene registrata la dimissione.
+
+\subsection{Riformulazione in linguaggio naturale}
+Riformuliamo la intervista a seguito delle considerazioni poste sulle ambiguita:
+
+Si vuole realizzare un sistema informatico di supporto per il personale di
+un pronto soccorso.
+Il sistema deve permettere al personale lavorativo (medici, infermieri, tecnici,
+coordinatrici infermieristiche, magazzinieri) di tenere sotto controllo e consultare lo stato 
+della struttura in qualsiasi momento, e svolgere operazioni di routine per aggiornare e gestire i reparti,
+i turni del personale, i farmaci e i pazienti.
+Di seguito vi è una spiegazione dettagliata di quello che dovrebbe essere il funzionamento del
+sistema informativo e delle operazioni che deve consentire.
+Per descrivere le operazioni volte al trattamento dei pazienti si fa riferimento al percorso di uno
+di questi all'interno della struttura del pronto soccorso.
+Quando questo si presenta alla struttura un infermiere effettua un triage,
+ovvero cataloga la gravità del malessere. L'infermiere registra il triage nel sistema e apre
+il fascicolo della visita, che conterrà tutto il percorso del paziente per la suddetta permanenza.
+Se il paziente aveva già effettuato delle visite al pronto soccorso precedentemente nella 
+sua vita allora sarà presente la sua cartella clinica nel sistema e a questa verrà allegato
+il fascicolo della nuova visita. Se così non fosse il paziente verrà registrato nel sistema con l'
+inserimento del fascicolo. 
+Attraverso l'applicativo un paziente può consultare le visite precedentemente svolte.
+Una volta effettuato il triage il paziente viene preso in carico da uno o più medici. 
+Questi potranno prescrivere al paziente degli esami o delle procedure terapeutiche.
+Gli esami vengono svolti da un tecnico il quale poi produrra un documento come referto
+che verrà inserito nell'applicativo. Una procedura terapeutica invece viene svolta da un infermiere
+e potrebbe comprendere la somministrazione di farmaci. 
+In un momento secondario all'arrivo del paziente al pronto soccorso (potrebbe essere immediatamente, come a seguito di vari esami)
+un medico può registare la diagnosi.
+Al termine della visita, il paziente viene dimesso dal pronto soccorso ed
+eventualmente trasferito in un’altra struttura non di nostra competenza, la dimissione dev'essere autorizzata da un medico.
+Passando alla gestione del personale medico, la coordinatrice infermieristica è la figura che utilizza l'applicativo per 
+redigere i turni settimanali di medici, infermieri e tecnici. A ognuna di queste figure possono essere assegnati vari 
+turni di lavoro di varia durata in giorni diversi della settimana, in un dato reparto. Un lavoratore (che sia medico, infermiere o tecnico)
+può operare in un dato reparto solo se possiede una specializzazione adatta ad operare nel suddetto reparto
+(ES: a un medico con una specializzazione in oculistica non può essere assegnato un turno presso il reparto cardiologia).
+
 I medicinali vengono stoccati in un magazzino presente all’interno della struttura. 
 Questo magazzino costituisce la riserva principale di medicinali. 
 L’applicativo permette ai magazzinieri di visualizzare in ogni momento tutti i 
 medicinali presenti nel magazzino e la loro quantità. 
 Periodicamente i magazzinieri controllano di quali medicinali ha bisogno ogni 
 reparto e in che quantità, prelevano i suddetti medicinali dal magazzino, 
-e effettuano una consegna al reparto registrandola. 
+e effettuano una consegna al reparto registrandola nell'applicativo.
 Il sistema deve anche occuparsi di tenere traccia del consumo dei medicinali all’interno dei reparti, 
 in modo da poter suggerire ai magazzinieri un quantitativo di medicinali da recapitare che sia 
 coerente con le esigenze del reparto. 
 In particolare, per ogni prescrizione medica che necessita di particolari medicinali, 
-si registra quali confezioni sono state usate e la dose. 
-Alcuni medicinali potrebbero richiedere un’autorizzazione esplicita del medico curante per la somministrazione.  
-I magazzinieri infine potranno compilare dei nuovi ordini di medicinali per il pronto soccorso, 
+si registra quali confezioni sono state usate e la dose. Questo anche per garantire la tracciabilità del farmaco e tutelare il
+paziente.
+I magazzinieri infine potranno compilare dei nuovi ordini di medicinali verso enti esterni per il pronto soccorso, 
 da stoccare nel magazzino, anche in questo caso il sistema suggerirà quali medicinali ordinare e 
 in che quantità sulla base dei consumi medi di tutti i reparti del pronto soccorso. 
 In aggiunta, il sistema deve anche permettere di effettuare delle richieste di emergenza 
 di farmaci per i reparti verso il magazzino; nell’eventualità in cui un reparto dovesse finire 
-la sua scorta personale di un dato farmaco. La richiesta dev’essere formulata da un medico che 
-opera all’interno del reparto in questione.
+la sua scorta personale di un dato farmacoo semplicemente ha una particolare esigenza di un dato farmaco. 
+La richiesta dev’essere formulata da un medico che lavora all’interno del reparto in questione.
