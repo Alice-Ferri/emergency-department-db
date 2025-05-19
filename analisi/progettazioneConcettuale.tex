@@ -68,5 +68,35 @@ La cartella clinica contiene:
         \hline
     \end{tabularx}
     \caption{Entità principali}
-\end{table}    
+\end{table}   
+
+\subsection{Farmaci e confezioni}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/farmaciConfezioni.png}
+    \caption{Schema ER gestione farmaci e confezioni}
+    \label{img:goodarch}
+\end{figure}
+L'entità farmaco racchiude le informazioni relative allo specifico medicinale (ES: tachiprina) quali 
+i principi attivi di cui è composto e la casa farmaceutica che lo produce e che quindi lo ha inventato.
+Un farmaco può essere disponibile in più formati (tachipirina 500, 1000 in compresse, tachipirina sciroppo...).
+Per il formato è stata predisposta una gerarchia per vincolare meglio le relazioni con le confezioni.
+Anche l' entità confezione ha una gerarchia per rappresentare al meglio le varie macro tipologie di confezione che 
+possono esistere, e i loro rispettivi parametri.
+
+
+\subsection{Confezioni e unità fisiche di farmaci}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/confezioniUnitàFarmaci.png}
+    \caption{Schema ER gestione tipologie di confezioni e confezioni fisiche presenti nel magazzino}
+    \label{img:goodarch}
+\end{figure}
+Per ogni tipologia di confezione possono essere prodotte più unità fisiche. Ovvero singole scatole
+che possono essere consegnate ai reparti o essere stoccate in magazzino. 
+Anche qui è presente una gerarchia per rappresentare le varie tipologie di confezioni fisiche
+che possono esistere. In modo da agguingere campi necessari e vincolare in maniera più stringente 
+le relazioni di queste entità (ES: un flacone presente nel magazzino fa riferimento a una sola tipologia
+di flacone messo in commercio, il quale contiene un medicinale in formato liquido) 
+
 
