@@ -117,9 +117,13 @@ In questa sezione non ci occuperemo delle operazioni base di aggiunta e
 creazione dell'entita'. Le operazioni principali sono:
 \begin{itemize}
     \item Calcolo dell'affluenza di persone in base al codice di
-    emergenza fornito dal triage.
+        emergenza fornito dal triage. (valutare ridondanza in visita tramite "codice corrente   ")
     \item Calcolo del numero di farmaci usati per ogni reparto.
     \item Calcolo media del consumo di ogni farmaco da parte di tutti i reparti.
+    \item Visualizzazione consegne esplicite di farmaci completamente
+        soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'
+        interno del magazzino, al netto delle consegne parziali gia' effettuate)
+    \item 
 \end{itemize}
 
 
@@ -128,14 +132,31 @@ creazione dell'entita'. Le operazioni principali sono:
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
+\subsection{Eliminazione identficatori esterni}
+
+\subsection{Eliminazione gerarchie}
+Per quanto riguarda le \textbf{prescrizioni} abbiamo deciso di collassare verso
+il basso, quindi creare \textbf{prescrizione\_esame} e
+\textbf{prescrizione\_procedura}. La decisione e' stata presa perche' non
+esistono prescrizioni generiche e le 2 prescrizioni hanno attributi e relazioni
+differenti.
+
+\subsection{Scelta delle chiavi primarie}
+
 
 \section{Analisi ridondanze}
 \todo{Fare analisi ridondanze}
 Per quanto riguarda la parte di creazioni di cartelle cliniche e prescrizioni da
 parte dei medici non ci sono ridondanze che ci possano tornare utili perche' si
-tratta solo di creare entita' e salvarle. Per quanto riguarda gli accessi in
-lettura non mi sono venuti in mente modi di velocizzarle con delle ridondanze.
+tratta solo di creare entita' e salvarle.
 
 \section{Schema relazionale finale}
+\begin{itemize}
+    \item \textbf{prescrizione\_procedura}(\underline{dataPrescrizione},
+        \underline{id\_visita}, \underline{CF\_medico}, descrizione)
+    \item \textbf{prescrizione\_esame}(\underline{dataPrescrizione},
+        \underline{id\_visita}, \underline{CF\_medico}, descrizione)
+    
+\end{itemize}
 
 \section{Query SQL per operazioni principali}
