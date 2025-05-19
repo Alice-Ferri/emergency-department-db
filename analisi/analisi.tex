@@ -1,6 +1,8 @@
 \chapter{Analisi}
 
 \section{Intervista}
+Di seguito è riportata la richiesta iniziale di progetto:\\
+
 
 Si vuole realizzare un sistema informatico di supporto per il personale di un
 pronto soccorso.
@@ -38,13 +40,17 @@ attraverso il portale.
 \subsection{Correzioni ambiguita}
 
 \subsubsection{Paziente}
-Il paziente, se non e' gia' presente nel sistema, viene registrato insieme alla
+Se per il paziente è la prima visita al pronto soccorso nella sua vita allora 
+esso non è già presente nel sistema. 
+Se il paziente non e' gia' presente nel sistema, viene registrato insieme alla
 cartella clinica una volta effettuato il triage. Il paziente potra' vedere in
 ogni momento la propria cartella clinica.
+Qualora il paziente fosse già registrato nella base di dati le informazioni
+relative alla nuova visita al pronto soccorso verranno aggiunte alla sua cartella clinica.
 
 \subsubsection{Cartella clinica}
-La cartella clinica contiene tutte le visite al pronto soccorso che comprendono
-esami, diagnosi e terapie. Ogni visita ha al massimo \textbf{una} diagnosi e una
+La cartella clinica contiene tutte le visite al pronto soccorso fatte da un paziente. Ogni visita 
+può comprendere esami, diagnosi e terapie. Ogni visita ha al massimo \textbf{una} diagnosi e una
 \textbf{dimissione}.
 
 \subsubsection{Figure professionali}
@@ -60,6 +66,7 @@ Ogni figura professionale e' assegnata a un reparto durante l'orario di lavoro.
     diagnostici e caricare i referti di questi.
 \end{itemize}
 
+\subsubsubsection{Magazzinieri}
 
 \subsection{Analisi parte medicinali}
 I medicinali vengono stoccati in un magazzino presente all’interno della struttura. 
