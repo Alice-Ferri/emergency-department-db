@@ -19,8 +19,7 @@ La cartella clinica contiene:
     stabilira' la gravita' della situazione.
     \item \textbf{Dimissioni}: saranno una per ogni visita al pronto soccorso e segnano
     la fine del percorso.
-    \item \textbf{Diagnosi}: ad ogni ingresso, dopo eventuali esami, sara' redatta una
-    diagnosi da parte di un medico.
+    \item \textbf{Diagnosi}: ad ogni ingresso, dopo eventuali esami, sara' redatta una diagnosi da parte di un medico.
     \item \textbf{Prescrizioni} che possono essere di 2 tipi:
     \begin{itemize}
         \item \emph{Esami diagnostici} che vengono eseguiti dai tecnici
@@ -99,4 +98,84 @@ che possono esistere. In modo da agguingere campi necessari e vincolare in manie
 le relazioni di queste entità (ES: un flacone presente nel magazzino fa riferimento a una sola tipologia
 di flacone messo in commercio, il quale contiene un medicinale in formato liquido) 
 
+\subsection{Personale e Reparti}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/turniPersonale.png}
+    \caption{Schema ER gestione personale e reparti.}
+    \label{img:goodarch}
+\end{figure}
 
+Le figure professionali possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.
+I turni di tutto il personale vengono assegnati dalla coordinatrice infermieristica e sono associati ai rispettivi reparti.
+In particolare, medici e tecnici possiedono specializzazioni specifiche, che devono essere compatibili con quelle accettate dai reparti a cui sono assegnati.
+Il personale è costituito da:
+\begin{itemize}
+    \item \textbf{Medico}: ogni medico ha una o pù specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti gli è possibile effettuare prescrizioni di esami e procedure terapeutiche, dimissioni e diagnosi del ricovero dei pazienti. Inoltre in situazioni di emergenza il medico può effettuare una richiesta dei farmaci necessari per farvi fronte.
+    \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
+    \item \textbf{Tecnico}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.
+    \item \textbf{Coordinatrice infermieristica}: si occupa di gestire i turni del personale nei reparti.
+\end{itemize}
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
+
+\begin{tabularx}{\textwidth}{|X|X|X|}
+    \hline
+    \textbf{Entità} & \textbf{Descrizione} & \textbf{Note} \\
+    \hline
+        Paziente &
+        Persona che accede al pronto soccorso. &
+        \\
+    \hline
+        Cartella Clinica &
+        Documento che raccoglie le informazioni mediche relative a un paziente. &
+        Creata al primo accesso una volta eseguito il triage \\
+    \hline
+        Triage &
+        Procedura di accertamento delle condizioni del paziente &
+        Necessario per la creazione di una cartella clinica \\
+    \hline
+        Diagnosi &
+        Contiene le informazioni relative alla problematica del paziente &
+        Contenuta nella cartella clinica \\
+    \hline
+        Prescrizione Esame &
+        Prescrizione di un esame diagnostico &
+        Eseguita da un tecnico, ha allegato il referto una volta pronto \\
+    \hline
+        Procedura Terapeutica &
+        Procedura che un infermiere applicherà al paziente &
+        Può aver bisogno di farmaci \\
+    \hline
+        Dimissione &
+        Segna la fine del percorso al PS, contiene eventuali note. &
+        Una per ogni uscita dal PS. \\
+    \hline
+        Medico &
+        Responsabile di diagnosi, prescrizioni e dimissioni di pazienti nel suo reparto. &
+        Può avere più specializzazioni.\\
+    \hline
+        Infermiere &
+        Responsabile di effettuare triage e procedure terapeutiche. &
+        \\
+    \hline
+        Tecnico &
+        Responsabile di effetttuare esami diagnostici e caricare i referti. &
+        Può avere più specializzazioni.\\
+    \hline
+        Coordinatrice infermieristica &
+        Responsabile delle assegnazioni dei turni del personale &
+        \\
+    \hline
+        Specializzazioni &
+        Ambito di competenza di medici e tecnici. &
+        Classificate in mediche e tecniche.\\
+    \hline
+        Reparti &
+        Sezioni specializzate per cure specifiche e ricoveri medici. &
+        Ogni reparto accetta determinate specializzazioni. \\
+    \hline
+\end{tabularx}
+\caption{Entità principali}
+\end{table}
