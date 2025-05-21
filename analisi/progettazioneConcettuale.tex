@@ -98,31 +98,40 @@ che possono esistere. In modo da agguingere campi necessari e vincolare in manie
 le relazioni di queste entità (ES: un flacone presente nel magazzino fa riferimento a una sola tipologia
 di flacone messo in commercio, il quale contiene un medicinale in formato liquido) 
 
-\subsection{Personale e Reparti}
+\subsection{Personale sanitario}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{img/er/personale.png}
-    \caption{Schema ER gestione personale e reparti.}
+    \includegraphics[width=\textwidth]{analisi/img/er/personaleSanitario.png}
+    \caption{Schema ER gestione personale sanitario e reparti.}
     \label{img:goodarch}
 \end{figure}
 
-Le figure professionali possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.
-I turni di tutto il personale vengono assegnati dalla coordinatrice infermieristica e sono associati ai rispettivi reparti.
-In particolare, medici e tecnici possiedono specializzazioni specifiche, che devono essere compatibili con quelle accettate dai reparti a cui sono assegnati.\\
-Il personale è suddiviso in sanitario, in cui ognuno ha dei turni lavorativi assegnati nel rispettivo reparto, e in tecnico dove le figure professionali non sono destinate ad alcun reparto:
-\begin{itemize}
-    \item[] \textbf{Sanitario}:
-    \begin{itemize}    
-        \item \textbf{Medico}: ogni medico ha una o pù specializzazioni che gli permettono di lavorare in reparti in cui sono accettate. In questi reparti gli è possibile effettuare prescrizioni di esami e procedure terapeutiche, dimissioni e diagnosi del ricovero dei pazienti. Inoltre in situazioni di emergenza il medico può effettuare una richiesta dei farmaci necessari per farvi fronte.
-        \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
-        \item \textbf{Tecnico sanitario}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.\\
-    \end{itemize}
-    \item[] \textbf{Tecnico}:
-    \begin{itemize}
-        \item \textbf{Coordinatrice infermieristica}: si occupa di redigere i turni del personale sanitario nei vari reparti.
-        \item \textbf{Magazzieniere}: effettua ordini di farmaci necessari ai reparti del pronto soccorso. Una volta che l'ordine è chiuso, quindi sono state recapitate le confezioni alla struttura, il magazzieniere effettua le consegne nei vari reparti.
-    \end{itemize}
+Le figure professionali sanitarie possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.\\
+Il personale sanitario ha dei turni lavorativi assegnati nel rispettivo reparto.
+In particolare, medici e tecnici possiedono specializzazioni specifiche, che devono essere compatibili con quelle accettate dai reparti in cui sono assegnati.\\
+Il personale sanitario si suddivide in:
+\begin{itemize}    
+    \item \textbf{Medico}: ogni medico ha una o pù specializzazioni che gli permettono di lavorare in reparti in cui sono accettate. In questi reparti gli è possibile effettuare prescrizioni di esami e procedure terapeutiche, dimissioni e diagnosi del ricovero dei pazienti. Inoltre in situazioni di emergenza il medico può effettuare una richiesta dei farmaci necessari per farvi fronte.
+    \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
+    \item \textbf{Tecnico sanitario}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.\\
 \end{itemize}
+
+    
+\subsection{Personale tecnico}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{analisi/img/er/personaleTecnico.png}
+    \caption{Schema ER gestione personale tecnico.}
+    \label{img:goodarch}
+\end{figure}
+
+Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun reparto e si suddividono in:
+
+\begin{itemize}
+    \item \textbf{Coordinatrice infermieristica}: si occupa di redigere i turni del personale sanitario nei vari reparti.
+    \item \textbf{Magazzieniere}: effettua ordini di farmaci necessari ai reparti del pronto soccorso. Una volta che l'ordine è chiuso, quindi sono state recapitate le confezioni alla struttura, il magazzieniere effettua le consegne nei vari reparti.
+\end{itemize}
+
 
 \begin{table}[ht]
 \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
