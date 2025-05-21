@@ -101,20 +101,27 @@ di flacone messo in commercio, il quale contiene un medicinale in formato liquid
 \subsection{Personale e Reparti}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{img/er/turniPersonale.png}
+    \includegraphics[width=\textwidth]{img/er/personale.png}
     \caption{Schema ER gestione personale e reparti.}
     \label{img:goodarch}
 \end{figure}
 
 Le figure professionali possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.
 I turni di tutto il personale vengono assegnati dalla coordinatrice infermieristica e sono associati ai rispettivi reparti.
-In particolare, medici e tecnici possiedono specializzazioni specifiche, che devono essere compatibili con quelle accettate dai reparti a cui sono assegnati.
-Il personale è costituito da:
+In particolare, medici e tecnici possiedono specializzazioni specifiche, che devono essere compatibili con quelle accettate dai reparti a cui sono assegnati.\\
+Il personale è suddiviso in sanitario, in cui ognuno ha dei turni lavorativi assegnati nel rispettivo reparto, e in tecnico dove le figure professionali non sono destinate ad alcun reparto:
 \begin{itemize}
-    \item \textbf{Medico}: ogni medico ha una o pù specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti gli è possibile effettuare prescrizioni di esami e procedure terapeutiche, dimissioni e diagnosi del ricovero dei pazienti. Inoltre in situazioni di emergenza il medico può effettuare una richiesta dei farmaci necessari per farvi fronte.
-    \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
-    \item \textbf{Tecnico}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.
-    \item \textbf{Coordinatrice infermieristica}: si occupa di gestire i turni del personale nei reparti.
+    \item[] \textbf{Sanitario}:
+    \begin{itemize}    
+        \item \textbf{Medico}: ogni medico ha una o pù specializzazioni che gli permettono di lavorare in reparti in cui sono accettate. In questi reparti gli è possibile effettuare prescrizioni di esami e procedure terapeutiche, dimissioni e diagnosi del ricovero dei pazienti. Inoltre in situazioni di emergenza il medico può effettuare una richiesta dei farmaci necessari per farvi fronte.
+        \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
+        \item \textbf{Tecnico sanitario}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.\\
+    \end{itemize}
+    \item[] \textbf{Tecnico}:
+    \begin{itemize}
+        \item \textbf{Coordinatrice infermieristica}: si occupa di redigere i turni del personale sanitario nei vari reparti.
+        \item \textbf{Magazzieniere}: effettua ordini di farmaci necessari ai reparti del pronto soccorso. Una volta che l'ordine è chiuso, quindi sono state recapitate le confezioni alla struttura, il magazzieniere effettua le consegne nei vari reparti.
+    \end{itemize}
 \end{itemize}
 
 \begin{table}[ht]
