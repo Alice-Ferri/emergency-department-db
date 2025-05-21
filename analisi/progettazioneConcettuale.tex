@@ -78,7 +78,7 @@ La cartella clinica contiene:
 \end{figure}
 L'entità farmaco racchiude le informazioni relative allo specifico medicinale (ES: tachiprina) quali 
 i principi attivi di cui è composto e la casa farmaceutica che lo produce e che quindi lo ha inventato.
-Un farmaco può essere disponibile in più formati (tachipirina 500, 1000 in compresse, tachipirina sciroppo...).
+Un farmaco può essere disponibile in più formati (tachipirina 500, 1000 in compresse, tachipirina sciroppo\ldots).
 Per il formato è stata predisposta una gerarchia per vincolare meglio le relazioni con le confezioni.
 Anche l' entità confezione ha una gerarchia per rappresentare al meglio le varie macro tipologie di confezione che 
 possono esistere, e i loro rispettivi parametri.
@@ -129,7 +129,7 @@ dell'entità Personale e delle sue sottoentità). Le operazioni principali che e
     state consegnate. Notiamo che Unità fisica ha un associazione 1-1 verso Ordine chiuso. Questo per far sì che
     si possa sempre risalire alle informazioni di acquisto di una confezione di medicinale.
     \item \textbf{Recapitare farmaci}: dal magazzino al reparto. In particolare, se un' Unità fisica è associata
-    a una Consegna_Reparto allora vuol dire che quell'unità non è più presente fisicamente nel magazzino. Questo ci
+    a una Consegna\_Reparto allora vuol dire che quell'unità non è più presente fisicamente nel magazzino. Questo ci
     permette di determinare le scorte del magazzino e di ogni reparto.
 \end{itemize}
 
@@ -148,7 +148,7 @@ dato reparto allora ricoprirà una posizione lavorativa presso esso) e la richie
 I magazzinieri potranno poi consultare le richieste fatte e soddisfarle facendo delle consegne verso i reparti. 
 Una richiesta è soddisfatta quando vengono consegnate al reparto delle unità fisiche di medicinali che corrispondono
 alle confezioni richieste, nelle quantità richieste. Questa informazione si può ricavare tramite l'associazione "soddisfatta
-con consegne". Richiesta_emergenza partecipa all'associazione con cardinalità 0-N perchè potrebbero essere necessarie più
+con consegne". Richiesta\_emergenza partecipa all'associazione con cardinalità 0-N perchè potrebbero essere necessarie più
 consegne per soddisfare una richiesta (ES: viene richiesta una serie di confezioni di cui una non è reperibile dal magazzino,
 il magazzieniere intanto può consegnare le confezioni richieste che sono disponibili e occuparsi delle altre in un secondo momento)
 
@@ -156,7 +156,7 @@ il magazzieniere intanto può consegnare le confezioni richieste che sono dispon
 \subsection{Personale sanitario}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{analisi/img/er/personaleSanitario.png}
+    \includegraphics[width=\textwidth]{img/er/personaleSanitario.png}
     \caption{Schema ER gestione personale sanitario e reparti.}
     \label{img:goodarch}
 \end{figure}
@@ -175,7 +175,7 @@ Il personale sanitario si suddivide in:
 \subsection{Personale tecnico}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{analisi/img/er/personaleTecnico.png}
+    \includegraphics[width=\textwidth]{img/er/personaleTecnico.png}
     \caption{Schema ER gestione personale tecnico.}
     \label{img:goodarch}
 \end{figure}
@@ -265,6 +265,15 @@ Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun
 
 È stata rimossa l'entità "POSIZIONE LAVORATIVA" perchè descriveva un informazione che era in realtà reperibile 
 consultando la parte di schema relativa ai turni del personale, e quindi costituiva una ridondanza. Non è stato possibile
-conciliare in modo efficace i turni del personale e il vincolo fra medico e reparto in richiesta_emergenza, pertanto è
-stato scelto di rimuovere l'entità POSIZIONE LAVORATIVA e controllare, quando si crea una nuova tupla per l'entità RICHIESTA_EMERGENZA,
+conciliare in modo efficace i turni del personale e il vincolo fra medico e reparto in richiesta\_emergenza, pertanto è
+stato scelto di rimuovere l'entità POSIZIONE LAVORATIVA e controllare, quando si crea una nuova tupla per l'entità RICHIESTA\_EMERGENZA,
 che il medico che fa la richiesta lavori nel reparto per cui la fa (ovvero che abbia almeno un turno in quel reparto)
+
+
+\subsection{Schema concettuale finale}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/schemaCompleto1.png}
+    \caption{Schema ER completo, zona farmaci e magazzino}
+    \label{img:goodarch}
+\end{figure}
