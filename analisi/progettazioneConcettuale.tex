@@ -134,6 +134,25 @@ dell'entità Personale e delle sue sottoentità). Le operazioni principali che e
 \end{itemize}
 
 
+\subsection{Richieste di farmaci}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/richiesteFarmaci1.png}
+    \caption{Schema ER per le richieste di farmaci, sono omesse le sottoentità di unità fisica
+    e confezione e le associazioni tra esse per chiarezza}
+    \label{img:goodarch}
+\end{figure}
+Un medico può fare una richiesta di emergenza di farmaci per un reparto in cui lavora. 
+Per vincolare questa condizione è stata creata un'entità posizione lavorativa (se un medico lavora in un
+dato reparto allora ricoprirà una posizione lavorativa presso esso) e la richiesta è associata ad essa.
+I magazzinieri potranno poi consultare le richieste fatte e soddisfarle facendo delle consegne verso i reparti. 
+Una richiesta è soddisfatta quando vengono consegnate al reparto delle unità fisiche di medicinali che corrispondono
+alle confezioni richieste, nelle quantità richieste. Questa informazione si può ricavare tramite l'associazione "soddisfatta
+con consegne". Richiesta_emergenza partecipa all'associazione con cardinalità 0-N perchè potrebbero essere necessarie più
+consegne per soddisfare una richiesta (ES: viene richiesta una serie di confezioni di cui una non è reperibile dal magazzino,
+il magazzieniere intanto può consegnare le confezioni richieste che sono disponibili e occuparsi delle altre in un secondo momento)
+
+
 \subsection{Personale sanitario}
 \begin{figure}[H]
     \centering{}
@@ -231,3 +250,21 @@ Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun
 \end{tabularx}
 \caption{Entità principali}
 \end{table}
+
+\subsection{Raffinamenti proposti}
+
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/richiesteFarmaci2.png}
+    \caption{Schema ER per le richieste di farmaci. Di seguito
+    è riportata una versione semplificata dell'entità medico e della gerarchia e relazioni fra unità
+    singola e confezione. Si faccia riferimento agli altri paragrafi per una comprensione in dettaglio delle
+    suddette parti}
+    \label{img:goodarch}
+\end{figure}
+
+È stata rimossa l'entità "POSIZIONE LAVORATIVA" perchè descriveva un informazione che era in realtà reperibile 
+consultando la parte di schema relativa ai turni del personale, e quindi costituiva una ridondanza. Non è stato possibile
+conciliare in modo efficace i turni del personale e il vincolo fra medico e reparto in richiesta_emergenza, pertanto è
+stato scelto di rimuovere l'entità POSIZIONE LAVORATIVA e controllare, quando si crea una nuova tupla per l'entità RICHIESTA_EMERGENZA,
+che il medico che fa la richiesta lavori nel reparto per cui la fa (ovvero che abbia almeno un turno in quel reparto)
