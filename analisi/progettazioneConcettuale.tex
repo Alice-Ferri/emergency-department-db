@@ -96,7 +96,43 @@ che possono essere consegnate ai reparti o essere stoccate in magazzino.
 Anche qui è presente una gerarchia per rappresentare le varie tipologie di confezioni fisiche
 che possono esistere. In modo da agguingere campi necessari e vincolare in maniera più stringente 
 le relazioni di queste entità (ES: un flacone presente nel magazzino fa riferimento a una sola tipologia
-di flacone messo in commercio, il quale contiene un medicinale in formato liquido) 
+di flacone messo in commercio, il quale contiene un medicinale in formato liquido).
+Ogni confezione ha un id, ovvero il codice univoco della confezione prodotta.
+
+\subsection{Somministazione dei farmaci}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/somministrazione.png}
+    \caption{Schema ER della somministrazione}
+    \label{img:goodarch}
+\end{figure}
+Una procedura terapeutica può prevedere la somministrazione di più farmaci.
+Per rappresentare le varie tipologie di somministrazione e i loro specifici attributi
+è stata pensata una gerarchia. Ogni somministrazione è associata alla confezione di 
+medicinale utilizzata, che dev'essere coerente con il tipo di somministrazione. 
+Questo è utile per tracciare il consumo dei farmaci e poter risalire all'esatto farmaco
+usato, tutelando la salute del paziente.
+
+\subsection{Ordini e consegne di farmaci}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/er/ordiniFarmaci.png}
+    \caption{Schema ER degli ordini dei farmaci e delle consegne delle unità nei reparti}
+    \label{img:goodarch}
+\end{figure}
+Ogni magazziniere è un membro del personale (nella figura è riportata una versione semplificata
+dell'entità Personale e delle sue sottoentità). Le operazioni principali che esso può svolgere sono due:
+\begin{itemize}
+    \item \textbf{Effettuare un ordine}: il sistema registra un ordine compilato da un magazziniere. Quest'ordine
+    può comprendere varie confezioni di farmaci in diverse quantità. Quando l'ordine viene recapitato al pronto
+    soccorso esso viene contrassegnato come chiuso. Ad un ordine chiuso sono associate le unità fisiche che sono
+    state consegnate. Notiamo che Unità fisica ha un associazione 1-1 verso Ordine chiuso. Questo per far sì che
+    si possa sempre risalire alle informazioni di acquisto di una confezione di medicinale.
+    \item \textbf{Recapitare farmaci}: dal magazzino al reparto. In particolare, se un' Unità fisica è associata
+    a una Consegna_Reparto allora vuol dire che quell'unità non è più presente fisicamente nel magazzino. Questo ci
+    permette di determinare le scorte del magazzino e di ogni reparto.
+\end{itemize}
+
 
 \subsection{Personale e Reparti}
 \begin{figure}[H]
