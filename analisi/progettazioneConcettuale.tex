@@ -28,46 +28,7 @@ La cartella clinica contiene:
         \item \emph{Procedure} terapeutiche che possono richiedere l'utilizzo di
         uno o piu farmaci e saranno svolte da un infermiere.
     \end{itemize}
-\end{itemize}
-
-\begin{table}[H]
-    \centering
-    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
-    \begin{tabularx}{\textwidth}{|X|X|X|}
-        \hline
-        \textbf{Entità} & \textbf{Descrizione} & \textbf{Note} \\
-        \hline
-            Paziente &
-            Persona che accede al pronto soccorso. &
-            \\
-        \hline
-            Cartella Clinica &
-            Documento che raccoglie le informazioni mediche relative a un paziente. &
-            Creata al primo accesso una volta eseguito il triage \\
-        \hline
-            Triage &
-            Procedura di accertamento delle condizioni del paziente &
-            Necessario per la creazione di una cartella clinica \\
-        \hline
-            Diagnosi &
-            Contiene le informazioni relative alla problematica del paziente &
-            Contenuta nella cartella clinica \\
-        \hline
-            Prescrizione Esame &
-            Prescrizione di un esame diagnostico &
-            Eseguita da un tecnico, ha allegato il referto una volta pronto \\
-        \hline
-            Procedura Terapeutica &
-            Procedura che un infermiere applichera' al paziente &
-            Puo' aver bisogno di farmaci \\
-        \hline
-            Dimissione &
-            Segna la fine del percorso al PS, contiene eventuali note. &
-            Una per ogni uscita dal PS. \\
-        \hline
-    \end{tabularx}
-    \caption{Entità principali}
-\end{table}   
+\end{itemize} 
 
 \subsection{Farmaci e confezioni}
 \begin{figure}[H]
@@ -170,86 +131,6 @@ Il personale sanitario si suddivide in:
     \item \textbf{Infermiere}: l’infermiere valuta inizialmente lo stato di salute dei pazienti tramite il triage, pianifica e applica le procedure terapeutiche prescritte dai medici.
     \item \textbf{Tecnico sanitario}: ogni tecnico ha una o più specializzazioni che gli permettono di lavorare in determinati reparti. In questi reparti il tecnico esegue gli esami prescritti ai pazienti.\\
 \end{itemize}
-
-    
-\subsection{Personale tecnico}
-\begin{figure}[H]
-    \centering{}
-    \includegraphics[width=\textwidth]{img/er/personaleTecnico.png}
-    \caption{Schema ER gestione personale tecnico.}
-    \label{img:goodarch}
-\end{figure}
-
-Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun reparto e si suddividono in:
-
-\begin{itemize}
-    \item \textbf{Coordinatrice infermieristica}: si occupa di redigere i turni del personale sanitario nei vari reparti.
-    \item \textbf{Magazzieniere}: effettua ordini di farmaci necessari ai reparti del pronto soccorso. Una volta che l'ordine è chiuso, quindi sono state recapitate le confezioni alla struttura, il magazzieniere effettua le consegne nei vari reparti.
-\end{itemize}
-
-
-\begin{table}[ht]
-\renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
-
-\begin{tabularx}{\textwidth}{|X|X|X|}
-    \hline
-    \textbf{Entità} & \textbf{Descrizione} & \textbf{Note} \\
-    \hline
-        Paziente &
-        Persona che accede al pronto soccorso. &
-        \\
-    \hline
-        Cartella Clinica &
-        Documento che raccoglie le informazioni mediche relative a un paziente. &
-        Creata al primo accesso una volta eseguito il triage \\
-    \hline
-        Triage &
-        Procedura di accertamento delle condizioni del paziente &
-        Necessario per la creazione di una cartella clinica \\
-    \hline
-        Diagnosi &
-        Contiene le informazioni relative alla problematica del paziente &
-        Contenuta nella cartella clinica \\
-    \hline
-        Prescrizione Esame &
-        Prescrizione di un esame diagnostico &
-        Eseguita da un tecnico, ha allegato il referto una volta pronto \\
-    \hline
-        Procedura Terapeutica &
-        Procedura che un infermiere applicherà al paziente &
-        Può aver bisogno di farmaci \\
-    \hline
-        Dimissione &
-        Segna la fine del percorso al PS, contiene eventuali note. &
-        Una per ogni uscita dal PS. \\
-    \hline
-        Medico &
-        Responsabile di diagnosi, prescrizioni e dimissioni di pazienti nel suo reparto. &
-        Può avere più specializzazioni.\\
-    \hline
-        Infermiere &
-        Responsabile di effettuare triage e procedure terapeutiche. &
-        \\
-    \hline
-        Tecnico &
-        Responsabile di effetttuare esami diagnostici e caricare i referti. &
-        Può avere più specializzazioni.\\
-    \hline
-        Coordinatrice infermieristica &
-        Responsabile delle assegnazioni dei turni del personale &
-        \\
-    \hline
-        Specializzazioni &
-        Ambito di competenza di medici e tecnici. &
-        Classificate in mediche e tecniche.\\
-    \hline
-        Reparti &
-        Sezioni specializzate per cure specifiche e ricoveri medici. &
-        Ogni reparto accetta determinate specializzazioni. \\
-    \hline
-\end{tabularx}
-\caption{Entità principali}
-\end{table}
 
 \subsection{Raffinamenti proposti}
 
