@@ -53,6 +53,8 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline
     Cartella Clinica & E & 120\,000 \\
     \hline
+    Visita & E & 150\,000 \\
+    \hline
     Triage & R & 150\,000 \\
     \hline
     Diagnosi & R & 150\,000 \\
@@ -107,9 +109,86 @@ differenti.
 
 \section{Analisi ridondanze}
 \todo{Fare analisi ridondanze}
-Per quanto riguarda la parte di creazioni di cartelle cliniche e prescrizioni da
-parte dei medici non ci sono ridondanze che ci possano tornare utili perche' si
-tratta solo di creare entita' e salvarle.
+\subsection{Affluenza di persone in base al codice}
+Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per una
+determinata gravita'. Questo permette di velocizzare estremamente il calcolo
+dell'affluenza di persone in base al codice di emergenza.
+
+\subsubsection{Senza Ridondanza}
+Senza la ridondanza il procedimento richiede di guardare tutte le visite,
+prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
+gravita'.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Visita & E & 150\,000 & L \\
+        \hline
+        Triage & E & 160 & L \\
+        \hline
+        Gravita & E & 160 & L \\
+        \hline
+    \end{tabular}
+    \caption{Numero pazienti correnti per codice senza ridondanza.}
+    \label{tab:analisi-ridondanza-lettura-gravita-non-red}
+\end{table}
+Totale $ \simeq $ 150\,000 accessi per query.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        Gravita & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento numero pazienti correnti per codice senza ridondanza.}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-non-red}
+\end{table}
+Totale = 3 accessi per aggiornamento.
+
+\subsubsection{Con Ridondanza}
+Con la ridondanza il procedimento richiede di guardare tutte le gravita' e
+leggere il totale.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Gravita & E & 5 & L \\
+        \hline
+    \end{tabular}
+    \caption{Numero pazienti correnti per codice con ridondanza.}
+    \label{tab:analisi-ridondanza-lettura-gravita-red}
+\end{table}
+Totale = 5 accessi per query.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        Gravita & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento numero pazienti correnti per codice con ridondanza.}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+\end{table}
+Totale = 3 accessi per aggiornamento.
+
+\subsubsection{Conclusione}
+Si decide di implementare la ridondanza a causa della maggiore efficienza che
+garantisce.
 
 \section{Schema relazionale finale}
 \subsection{Traduzione delle entita}
