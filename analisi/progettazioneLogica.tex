@@ -1,197 +1,78 @@
 \chapter{Progettazione Logica}
 
-\section{Stima del volume dei dati}
-In questa parte ci occuperemo di dare approssimazioni generiche sulle varie
-creazioni di entita'.
-\todo{Aggiungere la stima dettagliata per tutte le entita'}
-\begin{table}[H]
-    \centering
-    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
-    \begin{tabularx}{\textwidth}{|X|X|X|}
-        \hline
-        \textbf{Entità} & \textbf{Carico} & \textbf{Note} \\
-        \hline
-            Paziente &
-            200 ingressi al giorno &
-            \\
-        \hline
-            Cartella Clinica &
-            160 creazioni &
-            Per circa l'80\% dei pazienti e' il primo accesso. \\
-
-        \hline
-            Triage &
-            1 per paziente &
-            \\
-        \hline
-            Diagnosi &
-            1 per paziente &
-            \\
-        \hline
-            Prescrizione Esame &
-            2 per paziente &
-            Un esame del sangue + eventuale TAC, RX,\dots \\
-        \hline
-            Procedura Terapeutica &
-            2 per ogni paziente &
-            \\
-        \hline
-            Farmaco per procedura terapeutica. &
-            1 per procedura &
-            \\
-        \hline
-            Dimissione &
-            1 per paziente &
-            Una per ogni uscita dal PS. \\
-        \hline
-            Farmaco &
-            400 totali &
-            \\
-        \hline
-            Formato farmaco &
-            3 per farmaco &
-            \\
-        \hline
-            Confezione farmaco &
-            1 al mese per ogni formato &
-            \\
-        \hline
-    \end{tabularx}
-    \caption{Carico giornaliero stimato}
-\end{table}
-
-
-\subsection{Stima dettagliata}
-\todo{Aggiungere la stima dettagliata per tutte le entita'}
-\begin{table}[H]
-    \centering
-    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
-    \begin{tabularx}{\textwidth}{|X|X|X|X|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
-            Paziente &
-            E &
-            40 &
-            L \\
-        \hline
-            Paziente &
-            E &
-            160 &
-            S \\
-        \hline
-            Cartella Clinica &
-            E &
-            40 &
-            L \\
-        \hline
-            Cartella Clinica &
-            E &
-            160 &
-            S \\
-        \hline
-            Triage &
-            E &
-            200 &
-            S \\
-        \hline
-            Diagnosi &
-            E &
-            200 &
-            S \\
-        \hline
-            Prescrizione Esame &
-            E &
-            400 &
-            L,S \\
-        \hline
-            Prescrizione Proc. T. &
-            E &
-            600 &
-            L,S \\
-        \hline
-            Applicazione Proc. T. &
-            E &
-            600 &
-            S \\
-        \hline
-            Dimissione &
-            E &
-            200 &
-            S \\
-        \hline
-    \end{tabularx}
-    \caption{Carico giornaliero dettagliato stimato}
-\end{table}
-
-
 \subsection{Stima totale del volume dei dati}
-\begin{table}[H]
-    \centering
-    \renewcommand{\arraystretch}{1.3} % Spaziatura verticale più comoda
-    \begin{tabularx}{\textwidth}{|X|X|X|}
-        \hline
-        \textbf{Nome} & \textbf{Costrutto} & \textbf{Volume dato} \\
-        \hline
-            Coordinatrice Infermieristica &
-            E &
-            1\\
-        \hline
-            Infermiere &
-            E &
-            65\\
-        \hline
-            Magazzieniere &
-            E &
-            3\\
-        \hline
-            Medico &
-            E &
-            55\\
-        \hline
-            Personale &
-            E &
-            144\\
-        \hline
-            Personale Sanitario &
-            E &
-            140\\
-        \hline
-            Personale Tecnico &
-            E &
-            4\\
-        \hline
-            Reparto &
-            E &
-            12\\
-        \hline
-            Specializzazione &
-            E &
-            33\\
-        \hline
-            Specializzazione medica &
-            E &
-            25\\
-        \hline
-            Specializzazione tecnica &
-            E &
-            8\\
-        \hline
-            Tecnico sanitario &
-            E &
-            20\\
-        \hline
-            Turno &
-            E &
-            545\\
-        \hline
-            Utente &
-            E &
-            144 + pazienti\\
-        \hline
-    \end{tabularx}
-    \caption{Stima volumi}
-\end{table}
+Le stime per le entita' e relazioni che sono destinate ad aumentare nel tempo
+sono stimate a 2 anni di utilizzo dell'applicativo.
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|p{0.5\textwidth}|p{0.2\textwidth}|p{0.3\textwidth}|}
+    \hline
+    \textbf{Nome} & \textbf{Costrutto} & \textbf{Volume dato} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    \textbf{Nome} & \textbf{Costrutto} & \textbf{Volume dato} \\
+    \hline
+    \endhead
+    
+    \hline
+    \endfoot
+    
+    \hline
+    \endlastfoot
+    
+    Coordinatrice Infermieristica & E & 1 \\
+    \hline
+    Infermiere & E & 65 \\
+    \hline
+    Magazzieniere & E & 3 \\
+    \hline
+    Medico & E & 55 \\
+    \hline
+    Personale & E & 144 \\
+    \hline
+    Personale Sanitario & E & 140 \\
+    \hline
+    Personale Tecnico & E & 4 \\
+    \hline
+    Reparto & E & 12 \\
+    \hline
+    Specializzazione & E & 33 \\
+    \hline
+    Specializzazione medica & E & 25 \\
+    \hline
+    Specializzazione tecnica & E & 8 \\
+    \hline
+    Tecnico sanitario & E & 20 \\
+    \hline
+    Turno & E & 545 \\
+    \hline
+    Utente & E & 144 + pazienti \\
+    \hline
+    Paziente & E & 120\,000 \\
+    \hline
+    Cartella Clinica & E & 120\,000 \\
+    \hline
+    Triage & R & 150\,000 \\
+    \hline
+    Diagnosi & R & 150\,000 \\
+    \hline
+    Prescrizione Esame & E & 300\,000 \\
+    \hline
+    Procedura Terapeutica & E & 300\,000 \\
+    \hline
+    Somministrazione farmaco. & R & 300\,000 \\
+    \hline
+    Dimissione & R & 150\,000 \\
+    \hline
+    Farmaco & F & 400 \\
+    \hline
+    Formato farmaco & E & 1200 \\
+    \hline
+    Confezione farmaco & E & 30\,000 \\
+    \hline
+    \caption{Stima volumi} \label{tbl:volumi} \\
+\end{longtable}
 
 
 \section{Operazioni Principali e frequenza}
