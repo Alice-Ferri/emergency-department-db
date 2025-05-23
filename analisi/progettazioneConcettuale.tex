@@ -7,7 +7,7 @@
     \centering{}
     \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.jpeg}
     \caption{Schema ER gestione paziente e cartella clinica.}
-    \label{img:goodarch}
+    \label{er:paziente-cartella-clinica}
 \end{figure}
 Il paziente ha 0 o 1 cartella clinica, una volta in pronto soccorso ne verra'
 creata una nuova in caso non fosse presente. La cartella clinica in caso non
@@ -35,7 +35,7 @@ La cartella clinica contiene:
     \centering{}
     \includegraphics[width=\textwidth]{img/er/farmaciConfezioni.png}
     \caption{Schema ER gestione farmaci e confezioni}
-    \label{img:goodarch}
+    \label{er:farmaci-confezioni}
 \end{figure}
 L'entità farmaco racchiude le informazioni relative allo specifico medicinale (ES: tachiprina) quali 
 i principi attivi di cui è composto e la casa farmaceutica che lo produce e che quindi lo ha inventato.
@@ -50,7 +50,7 @@ possono esistere, e i loro rispettivi parametri.
     \centering{}
     \includegraphics[width=\textwidth]{img/er/confezioniUnitàFarmaci.png}
     \caption{Schema ER gestione tipologie di confezioni e confezioni fisiche presenti nel magazzino}
-    \label{img:goodarch}
+    \label{er:confezioni-unita-fisica}
 \end{figure}
 Per ogni tipologia di confezione possono essere prodotte più unità fisiche. Ovvero singole scatole
 che possono essere consegnate ai reparti o essere stoccate in magazzino. 
@@ -65,7 +65,7 @@ Ogni confezione ha un id, ovvero il codice univoco della confezione prodotta.
     \centering{}
     \includegraphics[width=\textwidth]{img/er/somministrazione.png}
     \caption{Schema ER della somministrazione}
-    \label{img:goodarch}
+    \label{er:somministrazione}
 \end{figure}
 Una procedura terapeutica può prevedere la somministrazione di più farmaci.
 Per rappresentare le varie tipologie di somministrazione e i loro specifici attributi
@@ -79,7 +79,7 @@ usato, tutelando la salute del paziente.
     \centering{}
     \includegraphics[width=\textwidth]{img/er/ordiniFarmaci.png}
     \caption{Schema ER degli ordini dei farmaci e delle consegne delle unità nei reparti}
-    \label{img:goodarch}
+    \label{er:ordini-farmaci-consegne}
 \end{figure}
 Ogni magazziniere è un membro del personale (nella figura è riportata una versione semplificata
 dell'entità Personale e delle sue sottoentità). Le operazioni principali che esso può svolgere sono due:
@@ -101,7 +101,7 @@ dell'entità Personale e delle sue sottoentità). Le operazioni principali che e
     \includegraphics[width=\textwidth]{img/er/richiesteFarmaci1.png}
     \caption{Schema ER per le richieste di farmaci, sono omesse le sottoentità di unità fisica
     e confezione e le associazioni tra esse per chiarezza}
-    \label{img:goodarch}
+    \label{er:richieste-farmaci}
 \end{figure}
 Un medico può fare una richiesta di emergenza di farmaci per un reparto in cui lavora. 
 Per vincolare questa condizione è stata creata un'entità posizione lavorativa (se un medico lavora in un
@@ -119,7 +119,7 @@ il magazzieniere intanto può consegnare le confezioni richieste che sono dispon
     \centering{}
     \includegraphics[width=\textwidth]{img/er/personaleSanitario.png}
     \caption{Schema ER gestione personale sanitario e reparti.}
-    \label{img:goodarch}
+    \label{er:personale-turni-reparti}
 \end{figure}
 
 Le figure professionali sanitarie possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.\\
@@ -139,9 +139,9 @@ Il personale sanitario si suddivide in:
     \includegraphics[width=\textwidth]{img/er/richiesteFarmaci2.png}
     \caption{Schema ER per le richieste di farmaci. Di seguito
     è riportata una versione semplificata dell'entità medico e della gerarchia e relazioni fra unità
-    singola e confezione. Si faccia riferimento agli altri paragrafi per una comprensione in dettaglio delle
+    singola e confezione. Si faccia riferimento a \ref{er:personale-turni-reparti} e \ref{er:farmaci-confezioni} per una comprensione in dettaglio delle
     suddette parti}
-    \label{img:goodarch}
+    \label{er:richieste-farmaci-raffinato}
 \end{figure}
 
 È stata rimossa l'entità "POSIZIONE LAVORATIVA" perchè descriveva un informazione che era in realtà reperibile 
@@ -156,12 +156,12 @@ che il medico che fa la richiesta lavori nel reparto per cui la fa (ovvero che a
     \centering{}
     \includegraphics[width=\textwidth]{img/er/schemaCompleto1.png}
     \caption{Schema ER completo, zona farmaci e magazzino}
-    \label{img:goodarch}
+    \label{er:completo-farmaci-magazzino}
 \end{figure}
 
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/er/schemaCompleto2.png}
     \caption{Schema ER completo, zona paziente e personale sanitario}
-    \label{img:goodarch}
+    \label{er:completo-paziente-personale}
 \end{figure}
