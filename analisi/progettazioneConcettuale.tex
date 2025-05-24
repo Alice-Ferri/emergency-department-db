@@ -5,18 +5,20 @@
 \subsection{Paziente e Cartella Clinica}
 \begin{figure}[H]
     \centering{}
-    \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.jpeg}
-    \caption{Schema ER gestione paziente e cartella clinica.}
+    \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.png}
+    \caption{Schema ER gestione paziente e cartella clinica. sono omesse le entita
+        e la gerarchia del personale sanitario, vedere \ref{er:personale-turni-reparti}}
     \label{er:paziente-cartella-clinica}
 \end{figure}
-Il paziente ha 0 o 1 cartella clinica, una volta in pronto soccorso ne verra'
-creata una nuova in caso non fosse presente. La cartella clinica in caso non
-fosse presente verra' creata dopo lo svolgimento del triage da parte di un
-infermiete.
-La cartella clinica contiene:
+Il paziente, come detto in precedenza, sara' registrato insieme alla cartella
+clinica in caso fosse la prima volta al pronto soccorso, senno' si aggiungera'
+una nuova visita alla cartella clinica creata in precedenza.
+La cartella clinica contiene tutte le visite del paziente all'interno del PS che
+sono composte da:
 \begin{itemize}
     \item \textbf{Triage}: il triage sara' fatto all'ingresso al PS da un infermiere che
-    stabilira' la gravita' della situazione.
+    stabilira' la gravita' della situazione. Le gravita' sono solo 5 quindi
+    abbiamo deciso di creare un entita' separata.
     \item \textbf{Dimissioni}: saranno una per ogni visita al pronto soccorso e segnano
     la fine del percorso.
     \item \textbf{Diagnosi}: ad ogni ingresso, dopo eventuali esami, sara' redatta una diagnosi da parte di un medico.
@@ -26,7 +28,7 @@ La cartella clinica contiene:
         specializzati. Una volta svolto l'esame sara' allegato il referto
         che ne mostra i risultati.
         \item \emph{Procedure} terapeutiche che possono richiedere l'utilizzo di
-        uno o piu farmaci e saranno svolte da un infermiere.
+        zero o piu farmaci e saranno svolte da un infermiere.
     \end{itemize}
 \end{itemize} 
 
