@@ -167,7 +167,7 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline 
     fa richiesta & R & 300 \\
     \hline
-    \caption{Stima volumi} \label{tbl:volumi}
+    \caption{Stima volumi} \label{tbl:volumi}   
 \end{longtable}
 
 
@@ -190,6 +190,15 @@ creazione dell'entita'. Le operazioni principali sono:
 
 \section{Schema di navigazione}
 \todo{Aggiungere schema di navigazione}
+\subsection{Calcolo affluenza per colore}
+Questa query, senza considerare ridondanze richiede di guardare tutte le visite
+e selezionare quelle senza dimissione, di queste visualizzarne i triage con i
+relativi codici colore e raggrupparli contando quanti sono per ogni colore.
+
+\subsection{Registrare nuova prescrizione con farmaci}
+Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
+si deve aggiungere una nuova tupla per la prescrizione e N tuple per le
+Somministrazioni.
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
