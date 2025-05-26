@@ -65,16 +65,107 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline
     Procedura Terapeutica & E & 300\,000 \\
     \hline
-    Somministrazione farmaco. & R & 300\,000 \\
+    Somministrazione & R & 300\,000 \\
+    \hline
+    Somministrazione unitaria & E & 150\,000 \\
+    \hline
+    Somministrazione liquida & E & 100\,000 \\
+    \hline
+    Somministrazione solida & E & 50\,000 \\
     \hline
     Dimissione & R & 150\,000 \\
     \hline
-    Farmaco & F & 400 \\
+    Farmaco & E & 400 \\
+    \hline
+    Principio attivo & E & 300 \\
+    \hline
+    contiene & E & 700 \\
+    \hline
+    Produttore & E & 100 \\
+    \hline
+    produce & R & 400 \\
     \hline
     Formato farmaco & E & 1200 \\
     \hline
-    Confezione farmaco & E & 30\,000 \\
+    Monodose & E & 600 \\
     \hline
+    Consumo libero solido & E & 300 \\
+    \hline
+    Consumo libero liquido & E & 300 \\
+    \hline
+    realizzato in & R & 1200 \\
+    \hline
+    Forma farmaceutica & E & 17 \\
+    \hline
+    nella forma & R & 1200
+    \hline
+    si somministra & R & 17 \\ 
+    \hline
+    Via di somministrazione & E & 8 \\
+    \hline
+    impacchettato contenitore & E & 7\,500 \\
+    \hline
+    impacchettato flacone & E & 7\,500 \\
+    \hline
+    impacchettato multidose & E & 15\,000 \\
+    \hline
+    Confezione & E & 30\,000 \\
+    \hline
+    Confezione consumo libero & E & 15\,000 \\
+    \hline
+    Multidose & E & 15\,000 \\
+    \hline
+    Contenitore & E & 7\,500 \\
+    \hline
+    Flacone & E & 7\,500 \\
+    \hline
+    Unità fisica & E & 20\,000 \\
+    \hline
+    Unità fisica consumo libero & E & 10\,000 \\
+    \hline
+    Contenitore fisico & E & 5\,000 \\
+    \hline
+    Flacone fisico & E & 5\,000 \\
+    \hline
+    Multiutilizzo fisico & E & 5\,000 \\
+    \hline
+    contenitore fisico & R & 2\,500 \\
+    \hline
+    flacone fisico & R & 2\,500 \\
+    \hline
+    multiutilizzo fisico & R & 2\,500 \\
+    \hline
+    somministrazione solido & R & 50\,000 \\
+    \hline
+    somministrazione liquido & R & 100\,000 \\
+    \hline
+    somministrazione unitaria & R & 150\,000 \\
+    \hline 
+    Ordine & E & 100 \\
+    \hline
+    Ordine aperto & E & 2 \\
+    \hline
+    Ordine chiuso & E & 98 \\
+    \hline
+    fa parte dell'ordine & R & 10\,000 \\
+    \hline
+    effettua ordine & R & 100 \\
+    \hline
+    recapitate confezioni & R & 10\,000 \\
+    \hline
+    Consegna reparto & E & 1\,300 \\
+    \hline
+    effettua consegna & R & 1\,300 \\
+    \hline
+    consegnate a & R & 7\,000 \\
+    \hline
+    recapitata a & R & 1\,300 \\
+    \hline
+    Richiesta esplicita di farmaci & E & 300
+    \hline
+    per il reparto & R & 300
+    \hline 
+    fa richiesta & R & 300
     \caption{Stima volumi} \label{tbl:volumi} \\
 \end{longtable}
 
@@ -89,6 +180,10 @@ creazione dell'entita'. Le operazioni principali sono:
     \item Calcolo del numero di farmaci usati per ogni reparto. (1 volta alla settimana)
     \item Calcolo media del consumo di ogni farmaco da parte di tutti i reparti. (1 volta alla settimana)
     \item Visualizzazione consegne esplicite di farmaci completamente soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'interno del magazzino, al netto delle consegne parziali gia' effettuate) (1 volta al giorno)
+    \item Visualizzazione richieste di farmaci non ancora completate del tutto (1 volta al giorno)
+    \item Visualizzare i turni di lavoro per una figura del personale sanitario (3 volte al giorno)
+    \item Registrazione di una nuova prescrizione per un paziente che comprenda la somministrazione di farmaci (3 volte al giorno)
+    \item Visualizzazione dati di un esame (dove si deve svolgere, a che ora, per quelli svolti anche i dati sull'esecuzione) (3 volte al giorno)
 \end{itemize}
 
 
