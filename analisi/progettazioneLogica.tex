@@ -191,14 +191,27 @@ creazione dell'entita'. Le operazioni principali sono:
 \section{Schema di navigazione}
 \todo{Aggiungere schema di navigazione}
 \subsection{Calcolo affluenza per colore}
-Questa query, senza considerare ridondanze richiede di guardare tutte le visite
-e selezionare quelle senza dimissione, di queste visualizzarne i triage con i
-relativi codici colore e raggrupparli contando quanti sono per ogni colore.
+Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
+senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
+relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
+\texttt{colore}.
 
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
-si deve aggiungere una nuova tupla per la prescrizione e N tuple per le
-Somministrazioni.
+si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
+\texttt{Somministrazioni}.
+
+\subsection{Visualizzare turni personale sanitario}
+Per visualizzare i turni di uno specifico membro del personale si devono
+filtrare i \texttt{turni} per ID del membro del personale.
+
+\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
+Le richieste non ancora completate sono richieste per le quali la somma delle
+unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
+\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
+da li' si contano tutte le \texttt{unita' fisiche} e si compara questo numero con
+la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta esplicita
+farmaci}.
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
