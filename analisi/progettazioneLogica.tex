@@ -196,14 +196,51 @@ senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
 relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 \texttt{colore}.
 
-\subsection{Registrare nuova prescrizione con farmaci}
-Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
-si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
-\texttt{Somministrazioni}.
+\subsection{Calcolo media del consumo di ogni farmaco per ogni reparto}
+I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
+il consumo medio settimanale. Ovvero per ogni tipo di confezione verrà specificato quante scatole
+il reparto consuma mediamente in una settimana. Questa informazione è utile ai magazzinieri pe effettuare 
+le consegne di medicinali ai vari reparti. 
+Per ogni reparto si risale a quali sono le scatole che gli sono state recapitate e successivamente
+alle somministrazioni che impiegavano quella scatola, in modo da avere l'informazione sulla quantità di medicinale usato.
+Dopodichè associamo anche i dati della confezione e raggruppiamo prima per reparto e poi per confezione. 
+In questo modo per ogni reparto e poi per ogni confezione abbiamo un insieme di tuple.
+Sommiamo la quantità di medicinale e poi dividiamo per la quantità totale in ogni confezione e otteniamo il numero di unità fisiche, 
+per una data confezione e reparto, impiegato dall'inizio della storia del db. 
+Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
+settimanale; per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
+La spiegazione fornita è generica e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e somministrazione. 
+Tuttavia il calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
+Ad esempio, se sto considerando unità fisiche di tipo "multiutilizzo fisico" allora sommerò il parametro quantità di tutte le somministrazioni unitarie associate, 
+dopodichè dividerò questo valore per il parametro utilizziTot dell' entità multidose (che ha come superentita confezione). Se invece considero unità fisiche di
+tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
+entità flacone. 
+Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
+la logica rimane la stessa (data una confezione, sommo la quantità di medicinale impiegata in tutte le somministrazioni che fanno riferimento
+a scatole fisiche di quel tipo di confezione e divido per la quantità di medicinale in ogni confezione; così facendo trovo il numero di scatole totali impiegate). 
 
-\subsection{Visualizzare turni personale sanitario}
-Per visualizzare i turni di uno specifico membro del personale si devono
-filtrare i \texttt{turni} per ID del membro del personale.
+
+\subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
+Una richiesta esplicita di farmaci è una richiesta di medicine per un reparto che viene 
+inoltrata al magazzino. Il magazziniere visualizza la richiesta e si occupa di prelevare le medicine necessarie
+dal magazzino e recapitarle al reparto, soddisfando la richiesta. Questa operazione permette di visualizzare al
+magazziniere se la richiesta può essere soddisfatta immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
+nel magazzino è presente un numero di scatole di quella confezione uguale o superiore alla quantità richiesta.
+L'operazione si divide dunque in due sotto operazioni:
+\begin{itemize}
+    \item Contare per ogni tipologia di confezione quante unità fisiche si possiedono nel magazzino
+    \item Controllare che per ogni tipologia di confezione richiesta il numero di scatole presente in magazzino è 
+    maggiore o uguale delle quantità richiesta
+\end{itemize}
+Questo è il processo per determinare se una richiesta esplicita è soddisfabile, ripetendo l'oeprazione per ogni
+richiesta esplicita è possibile filtrare solo quelle immediatamente soddisfabili. 
+Ora andiamo a considerare le sotto operazioni nel dettaglio: 
+Per la prima, considereremo tutte le unità fisiche e escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state
+recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). Per ogni unità fisica risaliamo alla sua confezione, raggruppiamo
+per confezione e contiamo le occorrenze.
+Ora per la seconda operazione, partendo dalla richiesta esplicita risaliamo alle confezioni richieste nella loro quantità e vi associamo le tuple della 
+tabella risultate dalla prima operazione. Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita richiesta. Se il numero di tuple
+rimaste è uguale al numero di confezioni associate alla richiesta esplicita allora la richiesta esplicita è soddisfabile.
 
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
 Le richieste non ancora completate sono richieste per le quali la somma delle
@@ -212,6 +249,23 @@ unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
 da li' si contano tutte le \texttt{unita' fisiche} e si compara questo numero con
 la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta esplicita
 farmaci}.
+
+\subsection{Visualizzare turni personale sanitario}
+Per visualizzare i turni di uno specifico membro del personale si devono
+filtrare i \texttt{turni} per ID del membro del personale.
+
+\subsection{Registrare nuova prescrizione con farmaci}
+Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
+si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
+\texttt{Somministrazioni}.
+
+\subsection{Visualizzare dati di un esame}
+La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
+da un paziente o da un medico. Si presuppone che il medico e il paziente visualizzino una
+lista di esami e possano selezionare una voce dalla lista. Quindi la query dovrà  selezionare
+l'esame richiesto a partire dal suo identificativo. Dopodichè si risale alla relazione "esecuzione"
+che contiene i dati relativi all'esecuzione dell'esame e permette di risalire a sua volta al tecnico che ha
+eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Reparto in cui questo si è svolto.
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
