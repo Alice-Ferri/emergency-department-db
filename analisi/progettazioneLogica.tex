@@ -173,12 +173,12 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
 
 \section{Operazioni Principali e frequenza}
 \todo{Aggiungere Operazioni principali e frequenza}
-In questa sezione non ci occuperemo delle operazioni base di aggiunta e
-creazione dell'entita'. Le operazioni principali sono:
+In questa sezione sono elencate alcune delle operazioni principali che permetterà di
+svolgere la base di dati, le più interessanti.\newline
+Le operazioni principali sono:
 \begin{itemize}
     \item Calcolo dell'affluenza di persone in base al codice di
         emergenza fornito dal triage. (1 volta ogni 15 minuti)
-    \item Calcolo del numero di farmaci usati per ogni reparto. (1 volta alla settimana)
     \item Calcolo media del consumo di ogni farmaco da parte di tutti i reparti. (1 volta alla settimana)
     \item Visualizzazione consegne esplicite di farmaci completamente soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'interno del magazzino, al netto delle consegne parziali gia' effettuate) (1 volta al giorno)
     \item Visualizzazione richieste di farmaci non ancora completate del tutto (1 volta al giorno)
@@ -200,47 +200,54 @@ relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
 il consumo medio settimanale. Ovvero per ogni tipo di confezione verrà specificato quante scatole
 il reparto consuma mediamente in una settimana. Questa informazione è utile ai magazzinieri pe effettuare 
-le consegne di medicinali ai vari reparti. 
-Per ogni reparto si risale a quali sono le scatole che gli sono state recapitate e successivamente
-alle somministrazioni che impiegavano quella scatola, in modo da avere l'informazione sulla quantità di medicinale usato.
-Dopodichè associamo anche i dati della confezione e raggruppiamo prima per reparto e poi per confezione. 
-In questo modo per ogni reparto e poi per ogni confezione abbiamo un insieme di tuple.
-Sommiamo la quantità di medicinale e poi dividiamo per la quantità totale in ogni confezione e otteniamo il numero di unità fisiche, 
+le consegne di medicinali ai vari reparti. \newline
+Questa query è particolarmente complessa però possiamo dividerla in due macrofasi:
+\begin{itemize}
+    \item Raccolta delle informazioni: l'informazione del consumo è deducibile dalle somministrazioni. 
+    Dato un reparto dovremo risalire alle somministrazioni dei suoi farmaci e recuperare anche i dati della tipologia di confezione
+    \item Calcolo: una volta costruita una tabella contenente tutto ciò che ci serve possiamo raggruppare le tuple per reparto e confezione
+    e effettuare il calcolo numerico
+\end{itemize}
+\emph{Raccolta delle informazioni:}\newline
+Per ogni reparto si risale a quali sono le unità fisiche che gli sono state recapitate e successivamente
+alle somministrazioni che sono associate a ogni unità.
+Dopodichè associamo anche i dati della confezione facendo sempre riferimento all'unità fisica e raggruppiamo prima per reparto e poi per confezione. \newline
+\emph{Calcolo:}\newline
+Sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
+poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
 per una data confezione e reparto, impiegato dall'inizio della storia del db. 
 Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
-settimanale; per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
-La spiegazione fornita è generica e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e somministrazione. 
-Tuttavia il calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
+settimanale di unità fisiche.\newline
+Per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
+Si sottolinea che la spiegazione fornita sovrastante generalizza e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e Somministrazione. 
+Tuttavia la logica dietro al calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
 Ad esempio, se sto considerando unità fisiche di tipo "multiutilizzo fisico" allora sommerò il parametro quantità di tutte le somministrazioni unitarie associate, 
 dopodichè dividerò questo valore per il parametro utilizziTot dell' entità multidose (che ha come superentita confezione). Se invece considero unità fisiche di
 tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
 entità flacone. 
 Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
-la logica rimane la stessa (data una confezione, sommo la quantità di medicinale impiegata in tutte le somministrazioni che fanno riferimento
-a scatole fisiche di quel tipo di confezione e divido per la quantità di medicinale in ogni confezione; così facendo trovo il numero di scatole totali impiegate). 
+la logica rimane la stessa. 
 
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
-Una richiesta esplicita di farmaci è una richiesta di medicine per un reparto che viene 
-inoltrata al magazzino. Il magazziniere visualizza la richiesta e si occupa di prelevare le medicine necessarie
-dal magazzino e recapitarle al reparto, soddisfando la richiesta. Questa operazione permette di visualizzare al
-magazziniere se la richiesta può essere soddisfatta immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
-nel magazzino è presente un numero di scatole di quella confezione uguale o superiore alla quantità richiesta.
-L'operazione si divide dunque in due sotto operazioni:
+Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
+immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
+nel magazzino è presente un numero di unità fisiche di quella confezione uguale o superiore alla quantità richiesta.\newline
+Per determinare se una richiesta è soddisfabile si faranno le due seguenti sotto operazioni:
 \begin{itemize}
     \item Contare per ogni tipologia di confezione quante unità fisiche si possiedono nel magazzino
     \item Controllare che per ogni tipologia di confezione richiesta il numero di scatole presente in magazzino è 
     maggiore o uguale delle quantità richiesta
 \end{itemize}
-Questo è il processo per determinare se una richiesta esplicita è soddisfabile, ripetendo l'oeprazione per ogni
-richiesta esplicita è possibile filtrare solo quelle immediatamente soddisfabili. 
-Ora andiamo a considerare le sotto operazioni nel dettaglio: 
+Quindi per completare la query si considerano solo le richieste che soddisfano questo requisito.\newline
+Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
 Per la prima, considereremo tutte le unità fisiche e escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state
 recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). Per ogni unità fisica risaliamo alla sua confezione, raggruppiamo
-per confezione e contiamo le occorrenze.
-Ora per la seconda operazione, partendo dalla richiesta esplicita risaliamo alle confezioni richieste nella loro quantità e vi associamo le tuple della 
+per confezione e contiamo le occorrenze.\newline
+Ora per la seconda operazione, partendo da una richiesta esplicita risaliamo alle confezioni richieste nella loro quantità e vi associamo le tuple della 
 tabella risultate dalla prima operazione. Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita richiesta. Se il numero di tuple
-rimaste è uguale al numero di confezioni associate alla richiesta esplicita allora la richiesta esplicita è soddisfabile.
+rimaste è uguale al numero di confezioni associate alla richiesta esplicita allora la suddetta richiesta è soddisfabile.
+\todo{Riformulare stesura tenendo conto delle consegne parziali}
 
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
 Le richieste non ancora completate sono richieste per le quali la somma delle
