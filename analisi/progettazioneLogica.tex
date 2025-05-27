@@ -232,22 +232,33 @@ la logica rimane la stessa.
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
 Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
 immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
-nel magazzino è presente un numero di unità fisiche di quella confezione uguale o superiore alla quantità richiesta.\newline
-Per determinare se una richiesta è soddisfabile si faranno le due seguenti sotto operazioni:
+nel magazzino è presente un numero di unità fisiche di quella confezione uguale o superiore alla quantità richiesta.
+Si deve tenere conto che alcune richieste possono già essere state soddisfatte parzialmente, ovvero il magazziniere ha svolto delle 
+consegne per soddisfare la richiesta ma queste consegne non coprivano tutti i farmaci richiesti. Quindi alla quantità totale richiesta
+per confezione andrà sottratto il quantitativo già consegnato. \newline
+Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti sotto operazioni:
 \begin{itemize}
-    \item Contare per ogni tipologia di confezione quante unità fisiche si possiedono nel magazzino
-    \item Controllare che per ogni tipologia di confezione richiesta il numero di scatole presente in magazzino è 
+    \item Determinare quali confezioni mancano e in che quantità per soddisfare la richiesta
+    \item Contare per ogni tipologia di confezione richiesta quante unità fisiche si possiedono nel magazzino
+    \item Controllare che per ogni tipologia di confezione richiesta il numero di unità fisiche presenti in magazzino è 
     maggiore o uguale delle quantità richiesta
 \end{itemize}
-Quindi per completare la query si considerano solo le richieste che soddisfano questo requisito.\newline
+Quindi la query restituirà solo le richieste che soddisfano questo requisito.\newline
 Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
-Per la prima, considereremo tutte le unità fisiche e escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state
-recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). Per ogni unità fisica risaliamo alla sua confezione, raggruppiamo
-per confezione e contiamo le occorrenze.\newline
-Ora per la seconda operazione, partendo da una richiesta esplicita risaliamo alle confezioni richieste nella loro quantità e vi associamo le tuple della 
-tabella risultate dalla prima operazione. Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita richiesta. Se il numero di tuple
-rimaste è uguale al numero di confezioni associate alla richiesta esplicita allora la suddetta richiesta è soddisfabile.
-\todo{Riformulare stesura tenendo conto delle consegne parziali}
+\emph{Determinare confezioni mancanti}\newline
+Risaliamo alle consegne reparto associate alla richiesta e poi alle unità fisiche e infine ci servono anche i dati contenuti in confezione.
+Poi raggruppiamo le tuple per confezione e contiamo. Abbiamo ottenuto il numero di scatole recapitate per ogni confezione, lo sottraiamo alla
+quantità richiesta per confezione (che ricaviamo dall'associazione "di confezioni") e otteniamo il numero di unità mancanti per confezione per soddisfare
+la richiesta.\newline
+\emph{Contare unità fisiche nel magazzino}\newline
+Prendiamo le confezioni della tabella della prima operazione e vi associamo le unità fisiche.
+Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
+Raggruppiamo per confezione e contiamo le occorrenze.\newline
+\emph{Controllare disponibilità}\newline
+Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda. 
+Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
+rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.
+\todo{vedere come fare schema e calcolare costo}
 
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
 Le richieste non ancora completate sono richieste per le quali la somma delle
