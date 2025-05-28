@@ -245,17 +245,18 @@ Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti s
 \end{itemize}
 Quindi la query restituirà solo le richieste che soddisfano questo requisito.\newline
 Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
-\emph{Determinare confezioni mancanti}\newline
-Risaliamo alle consegne reparto associate alla richiesta e poi alle unità fisiche e infine ci servono anche i dati contenuti in confezione.
+\emph{Determinare confezioni mancanti:}\newline
+Risaliamo alle consegne reparto associate alla richiesta e poi alle unità fisiche che fanno parte di tali consegne. Per ogni unità dobbiamo anche risalire
+ai dati della confezione.
 Poi raggruppiamo le tuple per confezione e contiamo. Abbiamo ottenuto il numero di scatole recapitate per ogni confezione, lo sottraiamo alla
 quantità richiesta per confezione (che ricaviamo dall'associazione "di confezioni") e otteniamo il numero di unità mancanti per confezione per soddisfare
 la richiesta.\newline
 \emph{Contare unità fisiche nel magazzino}\newline
-Prendiamo le confezioni della tabella della prima operazione e vi associamo le unità fisiche.
+Prendiamo le confezioni della tabella risultante dalla prima operazione e vi associamo le unità fisiche.
 Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
 \emph{Controllare disponibilità}\newline
-Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda. 
+Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
 Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
 rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.
 \todo{vedere come fare schema e calcolare costo}
