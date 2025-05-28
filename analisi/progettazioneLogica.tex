@@ -169,7 +169,9 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline 
     fa richiesta & R & 300 \\
     \hline
-    \caption{Stima volumi} \label{tbl:volumi}   
+    sono richieste & R & 15 \\
+    \hline
+    \caption{Stima volumi} \label{tab:volumi}   
 \end{longtable}
 
 
@@ -191,12 +193,51 @@ Le operazioni principali sono:
 
 
 \section{Schema di navigazione}
-\todo{Aggiungere schema di navigazione}
 \subsection{Calcolo affluenza per colore}
 Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
 senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
 relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 \texttt{colore}.
+\subsubsection{Tabella degli accessi}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Visita & E & 150\,000 & L \\
+        \hline
+        Triage & E & $\sim 200$ & L \\
+        \hline
+        Colore & E & $\sim 200$ & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per numero pazienti correnti per colore.}
+    \label{tab:accessi-lettura-gravita-non-red}
+\end{table}
+Totale $ \simeq $ 150\,000 accessi per query.
+
+L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
+rilevanti al calcolo, quindi Dimissione, Visita, Triage.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Dimissione & E & 1 & S \\
+        \hline
+        Visita & E & 1 & S \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        Colore & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per numero pazienti correnti per colore.}
+    \label{tab:accessi-aggiornamento-gravita-non-red}
+\end{table}
+Totale $\simeq 7$ accessi per aggiornamento.
 
 \subsection{Calcolo media del consumo di ogni farmaco per ogni reparto}
 I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
@@ -210,11 +251,11 @@ Questa query è particolarmente complessa però possiamo dividerla in due macrof
     \item Calcolo: una volta costruita una tabella contenente tutto ciò che ci serve possiamo raggruppare le tuple per reparto e confezione
     e effettuare il calcolo numerico
 \end{itemize}
-\emph{Raccolta delle informazioni:}\newline
+\subsubsection{Raccolta delle informazioni:}
 Per ogni reparto si risale a quali sono le unità fisiche che gli sono state recapitate e successivamente
 alle somministrazioni che sono associate a ogni unità.
 Dopodichè associamo anche i dati della confezione facendo sempre riferimento all'unità fisica e raggruppiamo prima per reparto e poi per confezione. \newline
-\emph{Calcolo:}\newline
+\subsubsection{Calcolo:}
 Sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
 poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
 per una data confezione e reparto, impiegato dall'inizio della storia del db. 
@@ -267,18 +308,72 @@ rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabel
 Le richieste non ancora completate sono richieste per le quali la somma delle
 unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
 \texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
-da li' si contano tutte le \texttt{unita' fisiche} e si compara questo numero con
-la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta esplicita
-farmaci}.
+da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
+con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
+esplicita farmaci}.
+\todo{Controlla stima consegna reparto}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        richiesta\_emergenza & E & 300 & L \\
+        \hline
+        Consegna reparto & E & 450 & L \\
+        \hline
+        unita fisica & E & 7000 & L \\
+        \hline
+        sono richieste & R & 4500 & L \\
+    \end{tabular}
+    \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
+    \label{tab:accessi-visualizzazione-richieste-non-completate}
+\end{table}
+Totale $ \simeq 12250$  accessi per query.
+
 
 \subsection{Visualizzare turni personale sanitario}
 Per visualizzare i turni di uno specifico membro del personale si devono
-filtrare i \texttt{turni} per ID del membro del personale.
+filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.
+\subsubsection{Tabella degli accessi}
+\todo{Check turni value}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Turni & E & 545 & L \\
+        \hline
+        Reparto & E & 545 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi visualizzazione turni del personale sanitario.}
+    \label{tab:accessi-visualizzazione-turni}
+\end{table}
+Totale $ \simeq 1100$  accessi per query.
 
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
 si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
-\texttt{Somministrazioni}.
+\texttt{Somministrazioni}, in media c'e' 1 somministrazione per procedura
+terapeutica, vedi \ref{tab:volumi}.
+\subsubsection{Tabella degli accessi}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Prescrizione & E & 1 & S \\
+        \hline
+        Somministrazione & R & $\sim 1$ & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi registrazione procedura terapeutica.}
+    \label{tab:accessi-registrazione-procedura-terapeutica}
+\end{table}
+Totale $ \simeq 4$  accessi per query.
 
 \subsection{Visualizzare dati di un esame}
 La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
@@ -287,6 +382,26 @@ lista di esami e possano selezionare una voce dalla lista. Quindi la query dovr�
 l'esame richiesto a partire dal suo identificativo. Dopodichè si risale alla relazione "esecuzione"
 che contiene i dati relativi all'esecuzione dell'esame e permette di risalire a sua volta al tecnico che ha
 eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Reparto in cui questo si è svolto.
+\subsubsection{Tabella degli accessi}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Esame & E & 1 & L \\
+        \hline
+        Esecuzione & R & 1 & L \\
+        \hline
+        Tecnico & E & 1 & L \\
+        \hline
+        Reoarto & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi visualizzazione dati di un esame.}
+    \label{tab:accessi-visualizzazione-esame}
+\end{table}
+Totale 4 accessi per query.
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
@@ -312,46 +427,8 @@ dell'affluenza di persone in base al codice di emergenza.
 \subsubsection{Senza Ridondanza}
 Senza la ridondanza il procedimento richiede di guardare tutte le visite,
 prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
-gravita'.
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
-        Visita & E & 150\,000 & L \\
-        \hline
-        Triage & E & $\sim 200$ & L \\
-        \hline
-        Colore & E & $\sim 200$ & L \\
-        \hline
-    \end{tabular}
-    \caption{Numero pazienti correnti per colore senza ridondanza.}
-    \label{tab:analisi-ridondanza-lettura-gravita-non-red}
-\end{table}
-Totale $ \simeq $ 150\,000 accessi per query.
+gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red} e \ref{tab:accessi-aggiornamento-gravita-non-red}.
 
-L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
-rilevanti al calcolo, quindi Dimissione, Visita, Triage.
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
-        Dimissione & E & 1 & S \\
-        \hline
-        Visita & E & 1 & S \\
-        \hline
-        Triage & E & 1 & S \\
-        \hline
-        Colore & E & 1 & L \\
-        \hline
-    \end{tabular}
-    \caption{Aggiornamento numero pazienti correnti per colore senza ridondanza.}
-    \label{tab:analisi-ridondanza-aggiornamento-gravita-non-red}
-\end{table}
-Totale $\simeq 7$ accessi per aggiornamento.
 
 \subsubsection{Con Ridondanza}
 Con la ridondanza il procedimento richiede di guardare tutte le gravita' e
