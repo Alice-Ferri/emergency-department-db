@@ -77,65 +77,65 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline
     Dimissione & R & 150\,000 \\
     \hline
-    Farmaco & E & 400 \\
+    Farmaco & E & 1000 \\
     \hline
-    Principio attivo & E & 300 \\
+    Principio attivo & E & 500 \\
     \hline
-    contiene & E & 700 \\
+    contiene & E & 1500 \\
     \hline
     Produttore & E & 100 \\
     \hline
-    produce & R & 400 \\
+    produce & R & 1000 \\
     \hline
-    Formato farmaco & E & 1200 \\
+    Formato & E & 3\,000 \\
     \hline
-    Monodose & E & 600 \\
+    Monodose & E & 1600 \\
     \hline
-    Consumo libero solido & E & 300 \\
+    Consumo libero solido & E & 700 \\
     \hline
-    Consumo libero liquido & E & 300 \\
+    Consumo libero liquido & E & 700 \\
     \hline
-    realizzato in & R & 1200 \\
+    realizzato in & R & 3\,000 \\
     \hline
-    Forma farmaceutica & E & 17 \\
+    Forma farmaceutica & E & 20 \\
     \hline
-    nella forma & R & 1200 \\
+    fabbricato in & R & 3\,000 \\
     \hline
-    si somministra & R & 17 \\ 
+    si somministra & R & 20 \\ 
     \hline
-    Via di somministrazione & E & 8 \\
+    Via di somministrazione & E & 10 \\
     \hline
-    impacchettato contenitore & E & 7\,500 \\
+    impacchettato contenitore & E & 1\,250 \\
     \hline
-    impacchettato flacone & E & 7\,500 \\
+    impacchettato flacone & E & 1\,250 \\
     \hline
-    impacchettato multidose & E & 15\,000 \\
+    impacchettato multidose & E & 2\,500 \\
     \hline
-    Confezione & E & 30\,000 \\
+    Confezione & E & 5\,000 \\
     \hline
-    Confezione consumo libero & E & 15\,000 \\
+    Confezione consumo libero & E & 2\,500 \\
     \hline
-    Multidose & E & 15\,000 \\
+    Multidose & E & 2\,500 \\
     \hline
-    Contenitore & E & 7\,500 \\
+    Contenitore & E & 1\,250 \\
     \hline
-    Flacone & E & 7\,500 \\
+    Flacone & E & 1\,250 \\
     \hline
-    Unità fisica & E & 20\,000 \\
+    Unità fisica & E & 40\,000 \\
     \hline
-    Unità fisica consumo libero & E & 10\,000 \\
+    Unità fisica consumo libero & E & 20\,000 \\
     \hline
-    Contenitore fisico & E & 5\,000 \\
+    Contenitore fisico & E & 10\,000 \\
     \hline
-    Flacone fisico & E & 5\,000 \\
+    Flacone fisico & E & 10\,000 \\
     \hline
-    Multiutilizzo fisico & E & 5\,000 \\
+    Multiutilizzo fisico & E & 20\,000 \\
     \hline
-    contenitore fisico & R & 2\,500 \\
+    contenitore fisico & R & 10\,000 \\
     \hline
-    flacone fisico & R & 2\,500 \\
+    flacone fisico & R & 10\,000 \\
     \hline
-    multiutilizzo fisico & R & 2\,500 \\
+    multiutilizzo fisico & R & 20\,000 \\
     \hline
     somministrazione solido & R & 50\,000 \\
     \hline
@@ -143,23 +143,23 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline
     somministrazione unitaria & R & 150\,000 \\
     \hline 
-    Ordine & E & 100 \\
+    Ordine & E & 300 \\
     \hline
-    Ordine aperto & E & 2 \\
+    Ordine aperto & E & 50 \\
     \hline
-    Ordine chiuso & E & 98 \\
+    Ordine chiuso & E & 250 \\
     \hline
-    fa parte dell'ordine & R & 10\,000 \\
+    fa parte dell'ordine & R & 3\,000 \\
     \hline
-    effettua ordine & R & 100 \\
+    effettua ordine & R & 300 \\
     \hline
-    recapitate confezioni & R & 10\,000 \\
+    recapitate confezioni & R & 40\,000 \\
     \hline
     Consegna reparto & E & 1\,300 \\
     \hline
     effettua consegna & R & 1\,300 \\
     \hline
-    consegnate a & R & 7\,000 \\
+    consegnate a & R & 30\,000 \\
     \hline
     recapitata a & R & 1\,300 \\
     \hline
@@ -169,7 +169,7 @@ sono stimate a 2 anni di utilizzo dell'applicativo.
     \hline 
     fa richiesta & R & 300 \\
     \hline
-    sono richieste & R & 15 \\
+    di confezioni & R & 1700 \\
     \hline
     \caption{Stima volumi} \label{tab:volumi}   
 \end{longtable}
@@ -273,7 +273,7 @@ Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle so
 poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
 per una data confezione e reparto, impiegato dall'inizio della storia del db. 
 Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
-settimanale di unità fisiche.
+settimanale di unità fisiche.\newline
 \medskip
 Per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
 Si sottolinea che la spiegazione fornita sovrastante generalizza e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e Somministrazione. 
@@ -283,7 +283,7 @@ dopodichè dividerò questo valore per il parametro utilizziTot dell' entità mu
 tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
 entità flacone. 
 Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
-la logica rimane la stessa. 
+la logica rimane la stessa. \newline
 \bigskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
@@ -362,7 +362,7 @@ Raggruppiamo per confezione e contiamo le occorrenze.\newline
 \subsubsection{Controllare disponibilità}
 Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
 Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
-rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.
+rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.\newline
 \smallskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
