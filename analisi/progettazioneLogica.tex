@@ -558,16 +558,17 @@ filtrare i \texttt{turni} per ID del membro del personale e poi leggere il repar
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        Assegnazione turno & R & $545 / 20 \simeq 27$ & L \\
         \hline
-        Turni & E & 545 & L \\
+        Turni & E & $545 / 20 \simeq 27$ & L \\
         \hline
-        Reparto & E & 545 & L \\
+        Reparto & E & 12 & L \\
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione turni del personale sanitario.}
     \label{tab:accessi-visualizzazione-turni}
 \end{table}
-Totale $ \simeq 1100$  accessi per query.
+Totale $ \simeq 66$  accessi per query.
 
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
@@ -581,15 +582,16 @@ terapeutica, vedi \ref{tab:volumi}.
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Prescrizione & E & 1 & S \\
+        Procedura Terapeutica & E & 1 & S \\
         \hline
         Somministrazione & R & $\sim 1$ & S \\
         \hline
+        Costituita da & R & $\sim 1$ & S \\
     \end{tabular}
     \caption{Accessi registrazione procedura terapeutica.}
     \label{tab:accessi-registrazione-procedura-terapeutica}
 \end{table}
-Totale $ \simeq 4$  accessi per query.
+Totale $ \simeq 6$  accessi per query.
 
 \subsection{Visualizzare dati di un esame}
 La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
@@ -618,7 +620,7 @@ eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Re
         \hline
         Tecnico & E & 1 & L \\
         \hline
-        Reoarto & E & 1 & L \\
+        Reparto & E & 1 & L \\
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione dati di un esame.}
