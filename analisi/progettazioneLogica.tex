@@ -281,6 +281,38 @@ la logica rimane la stessa.
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
 
+\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
+Le richieste non ancora completate sono richieste per le quali la somma delle
+unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
+\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
+da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
+con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
+esplicita farmaci}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
+    \caption{Schema di navigazione per confezioni e quantità mancanti per completare la richiesta}
+    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
+\end{figure}
+\todo{Controlla stima consegna reparto}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        richiesta\_emergenza & E & 300 & L \\
+        \hline
+        Consegna reparto & E & 450 & L \\
+        \hline
+        unita fisica & E & 7000 & L \\
+        \hline
+        sono richieste & R & 4500 & L \\
+    \end{tabular}
+    \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
+    \label{tab:accessi-visualizzazione-richieste-non-completate}
+\end{table}
+Totale $ \simeq 12250$  accessi per query.
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
 Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
@@ -329,33 +361,6 @@ rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabel
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
 \todo{vedere come fare schema e calcolare costo}
-
-\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
-Le richieste non ancora completate sono richieste per le quali la somma delle
-unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
-\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
-da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
-con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
-esplicita farmaci}.
-\todo{Controlla stima consegna reparto}
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
-        richiesta\_emergenza & E & 300 & L \\
-        \hline
-        Consegna reparto & E & 450 & L \\
-        \hline
-        unita fisica & E & 7000 & L \\
-        \hline
-        sono richieste & R & 4500 & L \\
-    \end{tabular}
-    \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
-    \label{tab:accessi-visualizzazione-richieste-non-completate}
-\end{table}
-Totale $ \simeq 12250$  accessi per query.
 
 
 \subsection{Visualizzare turni personale sanitario}
