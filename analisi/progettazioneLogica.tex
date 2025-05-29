@@ -395,6 +395,12 @@ Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
 si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
 \texttt{Somministrazioni}, in media c'e' 1 somministrazione per procedura
 terapeutica, vedi \ref{tab:volumi}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/registrarePrescrizione.png}
+    \caption{Schema di navigazione per registrare una nuova prescrizione}
+    \label{nav:registrare-prescrizione}
+\end{figure}
 \subsubsection{Tabella degli accessi}
 \begin{table}[H]
     \centering
@@ -404,13 +410,19 @@ terapeutica, vedi \ref{tab:volumi}.
         \hline
         Prescrizione & E & 1 & S \\
         \hline
+        costituita da & R & $\sim 1$ & S \\
+        \hline
         Somministrazione & R & $\sim 1$ & S \\
+        \hline
+        presecrivere & R & 1 & S \\
+        \hline
+        comprendere & R & 1 & S \\
         \hline
     \end{tabular}
     \caption{Accessi registrazione procedura terapeutica.}
     \label{tab:accessi-registrazione-procedura-terapeutica}
 \end{table}
-Totale $ \simeq 4$  accessi per query.
+Totale $ \simeq 10$  accessi per query.
 
 \subsection{Visualizzare dati di un esame}
 La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
