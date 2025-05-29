@@ -269,7 +269,34 @@ Dopodichè associamo anche i dati della confezione facendo sempre riferimento al
     \label{nav:dati-consumi-farmaci}
 \end{figure}
 
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Reparto                   & E     & 12        & L \\
+recapitata a              & A     & 1300      & L \\
+Consegna\_reparto         & E     & 1300      & L \\
+consegnate a              & A     & 30000     & L \\
+Contenitore fisico        & E     & 7500      & L \\
+Flacone fisico            & E     & 7500      & L \\
+Multutilizzo fisico       & E     & 15000     & L \\
+Somministrazione solido   & A     & 50000     & L \\
+Somministrazione liquido  & A     & 100000    & L \\
+Somministrazione unitaria & A     & 150000    & L \\
+Somministrazione solida   & E     & 50\,000   & L \\
+Somministrazione liquida  & E     & 100\,000  & L \\
+Somministrazione unitaria & E     & 150\,000  & L \\
+multiutilizzo fisico      & A     & 15\,000   & L \\
+flacone fisico            & A     & 7\,500    & L \\
+contenitore fisico        & A     & 7\,500    & L \\
+Multidose                 & E     & 15\,000   & L \\
+Flacone                   & E     & 7\,500    & L \\
+Contenitore               & E     & 7\,500    & L \\
 
+\hline
+\end{tabular}
+
+Totale accessi per query: 722612
 
 \subsubsection{Calcolo:}
 Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
