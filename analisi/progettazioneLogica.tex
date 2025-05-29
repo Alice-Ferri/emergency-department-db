@@ -313,7 +313,7 @@ dopodichè dividerò questo valore per il parametro utilizziTot dell' entità mu
 tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
 entità flacone. 
 Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
-la logica rimane la stessa. \newline
+la logica rimane la stessa.\newline
 \bigskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
@@ -463,13 +463,13 @@ terapeutica, vedi \ref{tab:volumi}.
         \hline
         Prescrizione & E & 1 & S \\
         \hline
-        costituita da & R & $\sim 1$ & S \\
+        costituita da & A & $\sim 1$ & S \\
         \hline
-        Somministrazione & R & $\sim 1$ & S \\
+        Somministrazione & A & $\sim 1$ & S \\
         \hline
-        presecrivere & R & 1 & S \\
+        presecrivere & A & 1 & S \\
         \hline
-        comprendere & R & 1 & S \\
+        comprendere & A & 1 & S \\
         \hline
     \end{tabular}
     \caption{Accessi registrazione procedura terapeutica.}
@@ -500,11 +500,11 @@ eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Re
         \hline
         Esame & E & 1 & L \\
         \hline
-        Esecuzione & R & 1 & L \\
+        Esecuzione & A & 1 & L \\
         \hline
         Tecnico & E & 1 & L \\
         \hline
-        da svolgere nel reparto & R & 1 & L \\
+        da svolgere nel reparto & A & 1 & L \\
         \hline
         Reparto & E & 1 & L \\
         \hline
@@ -513,6 +513,9 @@ eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Re
     \label{tab:accessi-visualizzazione-esame}
 \end{table}
 Totale 5 accessi per query.
+
+
+
 
 \section{Raffinamento dello schema}
 \todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
@@ -524,6 +527,18 @@ il basso, quindi creare \textbf{prescrizione\_esame} e
 \textbf{prescrizione\_procedura}. La decisione e' stata presa perche' non
 esistono prescrizioni generiche e le 2 prescrizioni hanno attributi e relazioni
 differenti.
+
+\subsubsection{Formato,Confezione,Unità fisica, Somministrazione}
+Per queste gerarchie si è visto che nella maggior parte dei casi si vuole accedere all'entità padre e non a specifiche tipologie di
+sottoentità. Le associazioni ("somministrazione *", "* fisico", "impacchettato *")fra le sottoentità di questi concetti erano state 
+formulate per mantenere un vincolo di coerenza di tipologia
+(un' unità fisica di tipo "multidose fisico" fa riferimento a una confezione di tipo "multidose"\dots).
+Valutiamo di tenere una sola relazione per categoria e esprimere questi vincoli con dei controlli quando si inseriscono nuove tuple.
+Ragionamento analogo è fatto per somministrazione.
+
+\subsubsection{Ordine}
+Nel caso degli ordini si predilige l'accesso all'entità padre, perciò optiamo per un collasso verso l'alto.
+
 
 \subsection{Scelta delle chiavi primarie}
 
