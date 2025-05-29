@@ -369,6 +369,8 @@ relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
     \label{nav:affluenza-colore}
 \end{figure}
 \subsubsection{Tabella degli accessi}
+I valori di triage, gravita' e colore sono approssimati a 200 perche' ci
+aspettiamo un affluenza di circa 200 pazienti al giorno.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -377,7 +379,13 @@ relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
         \hline
         Visita & E & 150\,000 & L \\
         \hline
+        Dimissione & R & 150\,000 & L \\
+        \hline
+        Valutata tramite & R & 200 & L \\
+        \hline
         Triage & E & $\sim 200$ & L \\
+        \hline
+        gravita & R & $\sim 200$ & L \\
         \hline
         Colore & E & $\sim 200$ & L \\
         \hline
@@ -385,7 +393,7 @@ relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
     \caption{Accessi per numero pazienti correnti per colore.}
     \label{tab:accessi-lettura-gravita-non-red}
 \end{table}
-Totale $ \simeq $ 150\,000 accessi per query.
+Totale $ \simeq $ 300\,800 accessi per query.
 
 L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
 rilevanti al calcolo, quindi Dimissione, Visita, Triage.
