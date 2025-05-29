@@ -261,13 +261,16 @@ Questa query è particolarmente complessa però possiamo dividerla in due macrof
 Per ogni reparto si risale a quali sono le unità fisiche che gli sono state recapitate e successivamente
 alle somministrazioni che sono associate a ogni unità.
 Dopodichè associamo anche i dati della confezione facendo sempre riferimento all'unità fisica e raggruppiamo prima per reparto e poi per confezione. \newline
+
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/consumoFarmaci.png}
     \caption{Schema di navigazione per la raccolta di tutti i dati delle somministrazioni di medicinali consegnati ai reparti}
     \label{nav:dati-consumi-farmaci}
 \end{figure}
-\todo{Costo}
+
+
+
 \subsubsection{Calcolo:}
 Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
 poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
@@ -337,6 +340,7 @@ Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti s
 \end{itemize}
 Quindi la query restituirà solo le richieste che soddisfano questo requisito.\newline
 Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
+
 \subsubsection{Determinare confezioni mancanti:}
 L'operazione è molto simile a " Visualizzazione richieste di farmaci non ancora completate del tutto", ma non ci servirà sapere solo
 quali richieste sono ancora incomplete ma anche cosa manca per completarle. In ogni caso la parte principale è comune, per
@@ -348,10 +352,12 @@ una spiegazione più nel dettaglio si fa riferimento a quella parte.
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
 \todo{riprendere stessa tabella costo?}
+
 \subsubsection{Contare quantità disponibile nel magazzino per confezione}
 Prendiamo le confezioni della tabella risultante dalla prima operazione e vi associamo le unità fisiche.
 Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
+
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili2.png}
@@ -359,6 +365,26 @@ Raggruppiamo per confezione e contiamo le occorrenze.\newline
     la disponibilità di una generica confezione. Come dice il testo possiamo ottimizzare il processo calcolando solo la disponibilità delle confezioni che ci servono}
     \label{nav:disponibilita-per-confezione-magazzino}
 \end{figure}
+
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Contenitore            & E     & 1250    & L \\
+Flacone                & E     & 1250    & L \\
+Multidose              & E     & 2500    & L \\
+Contenitore fisico     & A     & 10000   & L \\
+Flacone fisico         & A     & 10000   & L \\
+Multutilizzo fisico    & A     & 20000   & L \\
+Contenitore fisico     & E     & 10000   & L \\
+Flacone fisico         & E     & 10000   & L \\
+Multutilizzo fisico    & E     & 20000   & L \\
+Consegnate a           & A     & 30000   & L \\
+\hline
+\end{tabular}
+
+Totale 115\,000 accessi per query
+
 \subsubsection{Controllare disponibilità}
 Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
 Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
