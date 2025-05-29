@@ -198,6 +198,12 @@ Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
 senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
 relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 \texttt{colore}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/affluenzaColore.png}
+    \caption{Schema di navigazione per calcolare l'affluenza di pazienti per gravità triage}
+    \label{nav:affluenza-colore}
+\end{figure}
 \subsubsection{Tabella degli accessi}
 \begin{table}[H]
     \centering
@@ -267,7 +273,8 @@ Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle so
 poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
 per una data confezione e reparto, impiegato dall'inizio della storia del db. 
 Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
-settimanale di unità fisiche.\newline
+settimanale di unità fisiche.
+\medskip
 Per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
 Si sottolinea che la spiegazione fornita sovrastante generalizza e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e Somministrazione. 
 Tuttavia la logica dietro al calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
@@ -277,7 +284,7 @@ tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte 
 entità flacone. 
 Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
 la logica rimane la stessa. 
-\newline
+\bigskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
 
@@ -291,7 +298,7 @@ esplicita farmaci}.
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
-    \caption{Schema di navigazione per confezioni e quantità mancanti per completare la richiesta}
+    \caption{Schema di navigazione per ricavare confenzioni e quantità mancanti per completare la richiesta}
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
 \todo{Controlla stima consegna reparto}
@@ -326,23 +333,22 @@ Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti s
     \item Determinare quali confezioni mancano e in che quantità per soddisfare la richiesta
     \item Contare per ogni tipologia di confezione richiesta quante unità fisiche si possiedono nel magazzino
     \item Controllare che per ogni tipologia di confezione richiesta il numero di unità fisiche presenti in magazzino è 
-    maggiore o uguale delle quantità richiesta
+    maggiore o uguale della quantità richiesta
 \end{itemize}
 Quindi la query restituirà solo le richieste che soddisfano questo requisito.\newline
 Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
-\emph{Determinare confezioni mancanti:}\newline
-Risaliamo alle consegne reparto associate alla richiesta e poi alle unità fisiche che fanno parte di tali consegne. Per ogni unità dobbiamo anche risalire
-ai dati della confezione.
-Poi raggruppiamo le tuple per confezione e contiamo. Abbiamo ottenuto il numero di scatole recapitate per ogni confezione, lo sottraiamo alla
-quantità richiesta per confezione (che ricaviamo dall'associazione "di confezioni") e otteniamo il numero di unità mancanti per confezione per soddisfare
-la richiesta.\newline
+\subsubsection{Determinare confezioni mancanti:}
+L'operazione è molto simile a " Visualizzazione richieste di farmaci non ancora completate del tutto", ma non ci servirà sapere solo
+quali richieste sono ancora incomplete ma anche cosa manca per completarle. In ogni caso la parte principale è comune, per
+una spiegazione più nel dettaglio si fa riferimento a quella parte.
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
     \caption{Schema di navigazione per confezioni e quantità mancanti per completare la richiesta}
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
-\emph{Contare quantità disponibile nel magazzino per confezione}\newline
+\todo{riprendere stessa tabella costo?}
+\subsubsection{Contare quantità disponibile nel magazzino per confezione}
 Prendiamo le confezioni della tabella risultante dalla prima operazione e vi associamo le unità fisiche.
 Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
@@ -353,14 +359,14 @@ Raggruppiamo per confezione e contiamo le occorrenze.\newline
     la disponibilità di una generica confezione. Come dice il testo possiamo ottimizzare il processo calcolando solo la disponibilità delle confezioni che ci servono}
     \label{nav:disponibilita-per-confezione-magazzino}
 \end{figure}
-\emph{Controllare disponibilità}\newline
+\subsubsection{Controllare disponibilità}
 Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
 Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
 rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.
-\newline
+\smallskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
-\todo{vedere come fare schema e calcolare costo}
+
 
 
 \subsection{Visualizzare turni personale sanitario}
