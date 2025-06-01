@@ -379,7 +379,7 @@ aspettiamo un affluenza di circa 200 pazienti al giorno.
         \hline
         Visita & E & 150\,000 & L \\
         \hline
-        Dimissione & R & 150\,000 & L \\
+        Dimissione & R & $\sim 150\,000$ & L \\
         \hline
         Valutata tramite & R & 200 & L \\
         \hline
@@ -468,7 +468,7 @@ Contenitore               & E     & 7\,500    & L \\
 \hline
 \end{tabular}
 
-Totale accessi per query: 722612
+Totale accessi per query: $\simeq 720\,000$
 
 \subsubsection{Calcolo:}
 Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
@@ -503,7 +503,10 @@ esplicita farmaci}.
     \caption{Schema di navigazione per ricavare confenzioni e quantità mancanti per completare la richiesta}
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
-\todo{Correggi numeri, non so come si chiamano le cose zio birillo}
+
+Multidose, flacone e contenitore li guardo 2 volte, la prima volta li leggo
+tutti da richiesta esplicita farmaci, la seconda volta leggo solo quelli
+specifici delle consegne.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -514,29 +517,29 @@ esplicita farmaci}.
         \hline
         Di confezioni & R & 1\,700 & L \\
         \hline
-        Soddisfatta con consegne & R & Non lo so & L \\
+        Soddisfatta con consegne & R & 300 & L \\
         \hline
-        Consegna reparto & R & 1\,300 & L \\
+        Consegna reparto & R & 300 & L \\
         \hline
-        Consegnate a & R & 30\,000 & L \\
+        Consegnate a & R & 7\,000 & L \\
         \hline
-        multiutilizzo fisico & R & 15\,000 & L \\
+        multiutilizzo fisico & R & 3\,500 & L \\
         \hline
-        flacone fisico & R & 7\,500 & L \\
+        flacone fisico & R & 1\,750 & L \\
         \hline
-        contenitore fisico & R & 7\,500 & L \\
+        contenitore fisico & R & 1\,750 & L \\
         \hline
-        MULTIDOSE & E & 15\,000 * 2 & L \\
+        MULTIDOSE & E & 15\,000 + 3\,500 & L \\
         \hline
-        FLACONE & E & 7\,500 * 2 & L \\
+        FLACONE & E & 7\,500 + 1\,750 & L \\
         \hline
-        CONTENITORE & E & 7\,500 * 2 & L \\
+        CONTENITORE & E & 7\,500 + 1\,750 & L \\
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
     \label{tab:accessi-visualizzazione-richieste-non-completate}
 \end{table}
-Totale $ \simeq BO$  accessi per query.
+Totale $ \simeq 51\,000$  accessi per query.
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
 Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
