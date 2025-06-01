@@ -1,0 +1,29 @@
+\section{Schema relazionale finale}
+\subsection{Traduzione delle entita}
+\begin{itemize}
+    \item \textbf{CARTELLA\_CLINICA}\newline \hspace*{1cm}
+        (\underline{CF\_paziente}, \underline{data\_creazione}, \underline{id\_cartella})
+    \item \textbf{VISITA}\newline \hspace*{1cm}
+        (\underline{id\_cartella}, \underline{data\_ingresso}, \underline{id\_visita})
+    \item \textbf{TRIAGE}\newline \hspace*{1cm}
+        (\underline{id\_visita}, gravita, note)
+    \item \textbf{PRESCRIZIONE\_PROCEDURA}\newline \hspace*{1cm}
+        (\underline{data}, \underline{id\_visita}, \underline{CF\_medico}, \underline{id\_procedura}, descrizione)
+    \item \textbf{PRESCRIZIONE\_ESAME}\newline \hspace*{1cm}
+        (\underline{data}, \underline{id\_visita}, \underline{CF\_medico}, \underline{id\_esame}, descrizione)
+    \item \textbf{CARTELLA\_CLINICA}\newline \hspace*{1cm}
+        (\underline{CF\_paziente}, \underline{data\_creazione}, \underline{id\_cartella})
+\end{itemize}
+
+\subsection{Traduzione delle relazioni}
+\begin{itemize}
+    \item \textbf{ESECUZIONE}\newline \hspace*{1cm}
+        (\underline{data}, \underline{id\_esame}, referto)
+    \item \textbf{SOMMINISTRAZIONE}\newline \hspace*{1cm}
+        (\underline{data}, \underline{id\_procedura})
+    \item \textbf{DIMISSIONE}\newline \hspace*{1cm}
+        (\underline{id\_visita}, data, note)
+    \item \textbf{DIAGNOSI}\newline \hspace*{1cm}
+        (\underline{id\_visita}, data, descrizione)
+\end{itemize}
+

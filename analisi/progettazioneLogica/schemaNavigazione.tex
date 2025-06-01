@@ -1,0 +1,329 @@
+\section{Schema di navigazione}
+\subsection{Calcolo affluenza per colore}
+Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
+senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
+relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
+\texttt{colore}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/affluenzaColore.png}
+    \caption{Schema di navigazione per calcolare l'affluenza di pazienti per gravità triage}
+    \label{nav:affluenza-colore}
+\end{figure}
+\subsubsection{Tabella degli accessi}
+I valori di triage, gravita' e colore sono approssimati a 200 perche' ci
+aspettiamo un affluenza di circa 200 pazienti al giorno.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Visita & E & 150\,000 & L \\
+        \hline
+        Dimissione & R & $\sim 150\,000$ & L \\
+        \hline
+        Valutata tramite & R & 200 & L \\
+        \hline
+        Triage & E & $\sim 200$ & L \\
+        \hline
+        gravita & R & $\sim 200$ & L \\
+        \hline
+        Colore & E & $\sim 200$ & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per numero pazienti correnti per colore.}
+    \label{tab:accessi-lettura-gravita-non-red}
+\end{table}
+Totale $ \simeq $ 300\,800 accessi per query.
+
+\subsection{Calcolo media del consumo di ogni farmaco per ogni reparto}
+I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
+il consumo medio settimanale. Ovvero per ogni tipo di confezione verrà specificato quante scatole
+il reparto consuma mediamente in una settimana. Questa informazione è utile ai magazzinieri per effettuare 
+le consegne di medicinali ai vari reparti. \newline
+Questa query è particolarmente complessa però possiamo dividerla in due macrofasi:
+\begin{itemize}
+    \item Raccolta delle informazioni: l'informazione del consumo è deducibile dalle somministrazioni. 
+    Dato un reparto dovremo risalire alle somministrazioni dei suoi farmaci e recuperare anche i dati della tipologia di confezione
+    \item Calcolo: una volta costruita una tabella contenente tutto ciò che ci serve possiamo raggruppare le tuple per reparto e confezione
+    e effettuare il calcolo numerico
+\end{itemize}
+\subsubsection{Raccolta delle informazioni:}
+Per ogni reparto si risale a quali sono le unità fisiche che gli sono state recapitate e successivamente
+alle somministrazioni che sono associate a ogni unità.
+Dopodichè associamo anche i dati della confezione facendo sempre riferimento all'unità fisica e raggruppiamo prima per reparto e poi per confezione. \newline
+
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/consumoFarmaci.png}
+    \caption{Schema di navigazione per la raccolta di tutti i dati delle somministrazioni di medicinali consegnati ai reparti}
+    \label{nav:dati-consumi-farmaci}
+\end{figure}
+
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Reparto                   & E     & 12        & L \\
+recapitata a              & A     & 1300      & L \\
+Consegna\_reparto         & E     & 1300      & L \\
+consegnate a              & A     & 30000     & L \\
+Contenitore fisico        & E     & 7500      & L \\
+Flacone fisico            & E     & 7500      & L \\
+Multutilizzo fisico       & E     & 15000     & L \\
+Somministrazione solido   & A     & 50000     & L \\
+Somministrazione liquido  & A     & 100000    & L \\
+Somministrazione unitaria & A     & 150000    & L \\
+Somministrazione solida   & E     & 50\,000   & L \\
+Somministrazione liquida  & E     & 100\,000  & L \\
+Somministrazione unitaria & E     & 150\,000  & L \\
+multiutilizzo fisico      & A     & 15\,000   & L \\
+flacone fisico            & A     & 7\,500    & L \\
+contenitore fisico        & A     & 7\,500    & L \\
+Multidose                 & E     & 15\,000   & L \\
+Flacone                   & E     & 7\,500    & L \\
+Contenitore               & E     & 7\,500    & L \\
+
+\hline
+\end{tabular}
+
+Totale accessi per query: $\simeq 720\,000$
+
+\subsubsection{Calcolo:}
+Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle somministrazioni e troviamo il quantitativo totale di medicinale usato,
+poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
+per una data confezione e reparto, impiegato dall'inizio della storia del db. 
+Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
+settimanale di unità fisiche.\newline
+\medskip
+Per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
+Si sottolinea che la spiegazione fornita sovrastante generalizza e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e Somministrazione. 
+Tuttavia la logica dietro al calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
+Ad esempio, se sto considerando unità fisiche di tipo "multiutilizzo fisico" allora sommerò il parametro quantità di tutte le somministrazioni unitarie associate, 
+dopodichè dividerò questo valore per il parametro utilizziTot dell' entità multidose (che ha come superentita confezione). Se invece considero unità fisiche di
+tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
+entità flacone. 
+Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
+la logica rimane la stessa.\newline
+\bigskip
+Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
+Non è riportato alcun calcolo del costo nè schema di navigazione
+
+\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
+Le richieste non ancora completate sono richieste per le quali la somma delle
+unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
+\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
+da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
+con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
+esplicita farmaci}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
+    \caption{Schema di navigazione per ricavare confenzioni e quantità mancanti per completare la richiesta}
+    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
+\end{figure}
+
+Multidose, flacone e contenitore li guardo 2 volte, la prima volta li leggo
+tutti da richiesta esplicita farmaci, la seconda volta leggo solo quelli
+specifici delle consegne.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Richiesta esplicita farmaci & E & 300 & L \\
+        \hline
+        Di confezioni & R & 1\,700 & L \\
+        \hline
+        Soddisfatta con consegne & R & 300 & L \\
+        \hline
+        Consegna reparto & R & 300 & L \\
+        \hline
+        Consegnate a & R & 7\,000 & L \\
+        \hline
+        multiutilizzo fisico & R & 3\,500 & L \\
+        \hline
+        flacone fisico & R & 1\,750 & L \\
+        \hline
+        contenitore fisico & R & 1\,750 & L \\
+        \hline
+        MULTIDOSE & E & 15\,000 + 3\,500 & L \\
+        \hline
+        FLACONE & E & 7\,500 + 1\,750 & L \\
+        \hline
+        CONTENITORE & E & 7\,500 + 1\,750 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
+    \label{tab:accessi-visualizzazione-richieste-non-completate}
+\end{table}
+Totale $ \simeq 51\,000$  accessi per query.
+
+\subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
+Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
+immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
+nel magazzino è presente un numero di unità fisiche di quella confezione uguale o superiore alla quantità richiesta.
+Si deve tenere conto che alcune richieste possono già essere state soddisfatte parzialmente, ovvero il magazziniere ha svolto delle 
+consegne per soddisfare la richiesta ma queste consegne non coprivano tutti i farmaci richiesti. Quindi alla quantità totale richiesta
+per confezione andrà sottratto il quantitativo già consegnato. \newline
+Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti sotto operazioni:
+\begin{itemize}
+    \item Determinare quali confezioni mancano e in che quantità per soddisfare la richiesta
+    \item Contare per ogni tipologia di confezione richiesta quante unità fisiche si possiedono nel magazzino
+    \item Controllare che per ogni tipologia di confezione richiesta il numero di unità fisiche presenti in magazzino è 
+    maggiore o uguale della quantità richiesta
+\end{itemize}
+Quindi la query restituirà solo le richieste che soddisfano questo requisito.\newline
+Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
+
+\subsubsection{Determinare confezioni mancanti:}
+L'operazione è molto simile a " Visualizzazione richieste di farmaci non ancora completate del tutto", ma non ci servirà sapere solo
+quali richieste sono ancora incomplete ma anche cosa manca per completarle. \ref{tab:accessi-visualizzazione-richieste-non-completate}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
+    \caption{Schema di navigazione per confezioni e quantità mancanti per completare la richiesta}
+    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
+\end{figure}
+
+
+\subsubsection{Contare quantità disponibile nel magazzino per confezione}
+Prendiamo le confezioni della tabella risultante dalla prima operazione e vi associamo le unità fisiche.
+Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
+Raggruppiamo per confezione e contiamo le occorrenze.\newline
+
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili2.png}
+    \caption{Schema di navigazione per contare disponibilità in magazzino per confezione. Lo schema mostra il percorso da seguire per calcolare
+    la disponibilità di una generica confezione. Come dice il testo possiamo ottimizzare il processo calcolando solo la disponibilità delle confezioni che ci servono}
+    \label{nav:disponibilita-per-confezione-magazzino}
+\end{figure}
+
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Contenitore            & E     & 1250    & L \\
+Flacone                & E     & 1250    & L \\
+Multidose              & E     & 2500    & L \\
+Contenitore fisico     & A     & 10000   & L \\
+Flacone fisico         & A     & 10000   & L \\
+Multutilizzo fisico    & A     & 20000   & L \\
+Contenitore fisico     & E     & 10000   & L \\
+Flacone fisico         & E     & 10000   & L \\
+Multutilizzo fisico    & E     & 20000   & L \\
+Consegnate a           & A     & 30000   & L \\
+\hline
+\end{tabular}
+
+Totale 115\,000 accessi per query
+
+\subsubsection{Controllare disponibilità}
+Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
+Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
+rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.\newline
+\smallskip
+Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
+Non è riportato alcun calcolo del costo nè schema di navigazione
+
+
+
+\subsection{Visualizzare turni personale sanitario}
+Per visualizzare i turni di uno specifico membro del personale si devono
+filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.
+\subsubsection{Tabella degli accessi}
+\todo{Check turni value}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Assegnazione turno & R & $545 / 20 \simeq 27$ & L \\
+        \hline
+        Turni & E & $545 / 20 \simeq 27$ & L \\
+        \hline
+        Assegnazione reparto & R & $545 / 20 \simeq 27$ & L \\
+        \hline
+        Reparto & E & $545 / 20 \simeq 27$ & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi visualizzazione turni del personale sanitario.}
+    \label{tab:accessi-visualizzazione-turni}
+\end{table}
+Totale $ \simeq 108$  accessi per query.
+
+\subsection{Registrare nuova prescrizione con farmaci}
+Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
+si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
+\texttt{Somministrazioni}, in media c'e' 1 somministrazione per procedura
+terapeutica, vedi \ref{tab:volumi}.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/registrarePrescrizione.png}
+    \caption{Schema di navigazione per registrare una nuova prescrizione}
+    \label{nav:registrare-prescrizione}
+\end{figure}
+\subsubsection{Tabella degli accessi}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Prescrizione & E & 1 & S \\
+        \hline
+        costituita da & A & $\sim 1$ & S \\
+        \hline
+        Somministrazione & E & $\sim 1$ & S \\
+        \hline
+        presecrivere & A & 1 & S \\
+        \hline
+        comprendere & A & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi registrazione procedura terapeutica.}
+    \label{tab:accessi-registrazione-procedura-terapeutica}
+\end{table}
+
+Totale $ \simeq 10$  accessi per query.
+
+\subsection{Visualizzare dati di un esame}
+La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
+da un paziente o da un medico. Si presuppone che il medico e il paziente visualizzino una
+lista di esami e possano selezionare una voce dalla lista. Quindi la query dovrà  selezionare
+l'esame richiesto a partire dal suo identificativo. Dopodichè si risale alla relazione "esecuzione"
+che contiene i dati relativi all'esecuzione dell'esame e permette di risalire a sua volta al tecnico che ha
+eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Reparto in cui questo si è svolto.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/visualizzazioneEsame.png}
+    \caption{Schema di navigazione per la visualizzazione dei dati di un esame}
+    \label{nav:dati-esame}
+\end{figure}
+
+\subsubsection{Tabella degli accessi}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Esame & E & 1 & L \\
+        \hline
+        Esecuzione & A & 1 & L \\
+        \hline
+        Tecnico & E & 1 & L \\
+        \hline
+        da svolgere nel reparto & A & 1 & L \\
+        \hline
+        Reparto & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi visualizzazione dati di un esame.}
+    \label{tab:accessi-visualizzazione-esame}
+\end{table}
+Totale 5 accessi per query.

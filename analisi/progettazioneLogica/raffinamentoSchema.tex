@@ -1,0 +1,26 @@
+\section{Raffinamento dello schema}
+\todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
+\subsection{Eliminazione identficatori esterni}
+
+\subsection{Eliminazione gerarchie}
+Per quanto riguarda le \textbf{prescrizioni} abbiamo deciso di collassare verso
+il basso, quindi creare \textbf{prescrizione\_esame} e
+\textbf{prescrizione\_procedura}. La decisione e' stata presa perche' non
+esistono prescrizioni generiche e le 2 prescrizioni hanno attributi e relazioni
+differenti.
+
+\subsubsection{Formato,Confezione,Unità fisica, Somministrazione}
+Per queste gerarchie si è visto che nella maggior parte dei casi si vuole accedere all'entità padre e non a specifiche tipologie di
+sottoentità. Le associazioni ("somministrazione *", "* fisico", "impacchettato *")fra le sottoentità di questi concetti erano state 
+formulate per mantenere un vincolo di coerenza di tipologia
+(un' unità fisica di tipo "multidose fisico" fa riferimento a una confezione di tipo "multidose"\dots).
+Valutiamo di tenere una sola relazione per categoria e esprimere questi vincoli con dei controlli quando si inseriscono nuove tuple.
+Ragionamento analogo è fatto per somministrazione.
+
+\subsubsection{Ordine}
+Nel caso degli ordini si predilige l'accesso all'entità padre, perciò optiamo per un collasso verso l'alto.
+
+
+\subsection{Scelta delle chiavi primarie}
+Nella fase di progettazione concettuale sono stati individuati gli identificativi da usare nello schema. 
+Nel caso di entità identificate esternamente si importa l’identificatore dell' entità identificante.

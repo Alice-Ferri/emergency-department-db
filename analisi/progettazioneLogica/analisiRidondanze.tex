@@ -1,0 +1,85 @@
+
+\section{Analisi ridondanze}
+\todo{Fare analisi ridondanze}
+\subsection{Affluenza di persone in base al codice colore}
+Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per un
+determinato colore. Questo permette di velocizzare estremamente il calcolo
+dell'affluenza di persone in base al codice di emergenza.
+
+\subsubsection{Senza Ridondanza}
+Senza la ridondanza il procedimento richiede di guardare tutte le visite,
+prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
+gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red}.
+
+L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
+rilevanti al calcolo, quindi Dimissione, Visita, Triage e relative relazioni.
+\todo{effetua triage non esiste come quantita'}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Dimissione & E & 1 & S \\
+        \hline
+        Visita & E & 1 & S \\
+        \hline
+        valutata tramite & R & 1 & S \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        effettua triage & R & 1 & S \\
+        \hline
+        Colore & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per numero pazienti correnti per colore.}
+    \label{tab:accessi-aggiornamento-gravita-non-red}
+\end{table}
+Totale 12 accessi per aggiornamento.
+
+
+\subsubsection{Con Ridondanza}
+Con la ridondanza il procedimento richiede di guardare tutte le gravita' e
+leggere il totale.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Colore & E & 5 & L \\
+        \hline
+    \end{tabular}
+    \caption{Numero pazienti correnti per colore con ridondanza.}
+    \label{tab:analisi-ridondanza-lettura-gravita-red}
+\end{table}
+Totale = 5 accessi per query.
+
+L'aggiornamento richiede semplicemente una scrittura su colore ogni volta che
+viene aggiunto un triage e un'altra scrittura quando viene fatta una dimissione.
+Nella seguente tabella sono considerate sommate entrambe le situazioni.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Dimissione & E & 1 & S \\
+        \hline
+        Visita & E & 1 & SL \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        Colore & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento numero pazienti correnti per colore con ridondanza.}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+\end{table}
+Totale $\simeq 9$ accessi per aggiornamento.
+
+\subsubsection{Conclusione}
+Si decide di implementare la ridondanza a causa della maggiore efficienza che
+garantisce.
