@@ -395,28 +395,6 @@ aspettiamo un affluenza di circa 200 pazienti al giorno.
 \end{table}
 Totale $ \simeq $ 300\,800 accessi per query.
 
-L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
-rilevanti al calcolo, quindi Dimissione, Visita, Triage.
-\begin{table}[H]
-    \centering
-    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
-        Dimissione & E & 1 & S \\
-        \hline
-        Visita & E & 1 & S \\
-        \hline
-        Triage & E & 1 & S \\
-        \hline
-        Colore & E & 1 & L \\
-        \hline
-    \end{tabular}
-    \caption{Accessi per numero pazienti correnti per colore.}
-    \label{tab:accessi-aggiornamento-gravita-non-red}
-\end{table}
-Totale $\simeq 7$ accessi per aggiornamento.
-
 \subsection{Calcolo media del consumo di ogni farmaco per ogni reparto}
 I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
 il consumo medio settimanale. Ovvero per ogni tipo di confezione verrà specificato quante scatole
@@ -749,7 +727,34 @@ dell'affluenza di persone in base al codice di emergenza.
 \subsubsection{Senza Ridondanza}
 Senza la ridondanza il procedimento richiede di guardare tutte le visite,
 prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
-gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red} e \ref{tab:accessi-aggiornamento-gravita-non-red}.
+gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red}.
+
+L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
+rilevanti al calcolo, quindi Dimissione, Visita, Triage e relative relazioni.
+\todo{effetua triage non esiste come quantita'}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Dimissione & E & 1 & S \\
+        \hline
+        Visita & E & 1 & S \\
+        \hline
+        valutata tramite & R & 1 & S \\
+        \hline
+        Triage & E & 1 & S \\
+        \hline
+        effettua triage & R & 1 & S \\
+        \hline
+        Colore & E & 1 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per numero pazienti correnti per colore.}
+    \label{tab:accessi-aggiornamento-gravita-non-red}
+\end{table}
+Totale 12 accessi per aggiornamento.
 
 
 \subsubsection{Con Ridondanza}
