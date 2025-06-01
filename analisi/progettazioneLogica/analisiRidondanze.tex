@@ -221,3 +221,44 @@ direttamente le quantita' di confezioni nelle consegne reparto.
     \label{tab:accessi-richieste-farmaci-non-completate-red}
 \end{table}
 Totale $\simeq 40\,000$ accessi per query.
+
+\subsection{Richieste farmaci completamente soddisfabili}
+Questa query come visto in precedenza e' molto simile alla visualizzazione delle
+richieste non ancora completate quindi il numero di accessi dopo l'aggiunta di
+ridondanze e' uguale a \ref{tab:accessi-richieste-farmaci-non-completate-red}.
+
+\subsection{Quantita' disponibile in magazzino per confezione}
+Per migliorare l'efficienza di questa query abbiamo deciso di aggiungere una
+relazione tra Consegna Reparto e Confezione con il parametro quantita e un
+parametro quantita' all'interno di Confezione che rappresenta il numero totale
+di confezioni acquistate.
+\todo{pensare ad aggiornamento per questa ridondanza}
+
+\subsubsection{Senza ridondanza}
+Senza ridondanza abbiamo un numero di accessi di $\simeq 115\,000$, vedi \ref{tab:accessi-confezioni-magazzino}.
+Per aggiornamento basta aggiungere le varie entita' e relazioni senza dover
+aggiornare nessun parametro particolare.
+
+\subsubsection{Con ridondanza}
+Con le ridondanze per contare il numero di confezioni disponibili nel magazzino
+basta fare la differenza tra la quantita' in confezione e la somma delle
+quantita' delle consegne reparto.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Confezione & E & 5000 & L \\
+        \hline
+        Confezione Consegna Reparto & R & $\sim 2500$ & L \\
+        % Ogni reparto ha 1300 / 12 consegne e nel caso peggiore ogni consegna
+        % e' collegata a 30000 / 1300 confezioni (~23 numero di unita' fisiche
+        % associate a una consegna, nel caso peggiore sono tutte confezioni diverse).
+        \hline
+    \end{tabular}
+    \caption{Numero pazienti correnti per colore con ridondanza.}
+    \label{tab:analisi-ridondanza-confezioni-magazzino-red}
+\end{table}
+Totale $\simeq 7500$ accessi.
