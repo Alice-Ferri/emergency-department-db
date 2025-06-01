@@ -1,7 +1,7 @@
 
 \section{Analisi ridondanze}
 \todo{Fare analisi ridondanze}
-\subsection{Affluenza di persone in base al codice colore}
+\subsection{Pazienti per codice colore}
 Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per un
 determinato colore. Questo permette di velocizzare estremamente il calcolo
 dell'affluenza di persone in base al codice di emergenza.
@@ -83,3 +83,101 @@ Totale $\simeq 9$ accessi per aggiornamento.
 \subsubsection{Conclusione}
 Si decide di implementare la ridondanza a causa della maggiore efficienza che
 garantisce.
+
+\subsection{Quantita' utilizzata unita' fisica} \label{sec:ridondanza-quantita-unita-fisica}
+Abbiamo deciso di aggiungere il parametro quantita' utilizzata in tutti i tipi
+di unita' fisica. Questo rende molto piu' veloce il calcolo di confezioni
+utilizzate dai reparti, dopo vedremo perche'.
+
+\subsection{Relazione reparto confezione} \label{sec:ridondanza-relazione-reparto-confezione}
+Abbiamo deciso di aggiungere un collegamento diretto tra reparto e confezione
+che contiene un parametro "quantita' utilizzata". Questo serve per non dover
+accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
+sapere quali confezioni ha utilizzato uno specifico reparto.
+
+\subsection{Media consumo di ogni farmaco per ogni reparto}
+
+\subsubsection{Senza ridondanza}
+Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
+vede in \ref{tab:accessi-media-consumo-reparto}
+
+L'aggiornamento richiede semplicemente l'aggiunta delle entita' e relazioni
+senza aggiornamento di parametri particolari.
+
+\subsubsection{Con ridondanza}
+Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
+ci basta accedere a tutte le confezioni collegate a un determinato reparto e
+leggerne la quantita' utilizzata.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Reparto & E & 12 & L \\
+        \hline
+        reparto contenitore & R & 7500 & L \\
+        \hline
+        reparto flacone & R & 7500 & L \\
+        \hline
+        reparto multidose & R & 15000 & L \\
+        \hline
+        Contenitore & E & 7500 & L \\
+        \hline
+        Flacone & E & 7500 & L \\
+        \hline
+        Multidose & E & 15000 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per media consumo di ogni farmaco per ogni reparto.}
+    \label{tab:accessi-media-consumo-reparto-red}
+\end{table}
+Totale $\simeq 60\,000$ accessi per query.
+
+\todo{Scrivere accessi aggiornamento media consumo reparto}
+\subsubsection{Aggiornamento}
+
+\subsection{Richieste farmaci non ancora completate}
+Abbiamo deciso di aggiungere un collegamento diretto tra consegna reparto e
+confezione con il parametro quantita.
+\subsubsection{Senza ridondanza}
+Senza ridondanza abbiamo un numero di accessi di $\simeq 51\,000$, vedi \ref{tab:accessi-visualizzazione-richieste-non-completate}.
+Per aggiornamento basta aggiungere le varie entita' e relazioni senza dover
+aggiornare nessun parametro particolare.
+
+\subsubsection{Con ridondanza}
+Con la ridondanza la prima parte rimane invariata, mente per vedere quante
+confezioni sono state ricevute non leggo piu' le unita' fisiche ma leggo
+direttamente le quantita' di confezioni nelle consegne reparto.
+\todo{check this values}
+% Non mi tornano gil accessi a multidose, flacone e contenitore, come fanno ad
+% essere cosi tante se ci sono 1700 richieste di confezioni, in totale dovrei
+% guardare 1700 confezioni no?? 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Richiesta esplicita farmaci & E & 300 & L \\
+        \hline
+        Di confezioni & R & 1\,700 & L \\
+        \hline
+        Soddisfatta con consegne & R & 300 & L \\
+        \hline
+        Consegna reparto & R & 300 & L \\
+        \hline
+        MULTIDOSE & E & 15\,000 + 3\,500 & L \\
+        \hline
+        FLACONE & E & 7\,500 + 1\,750 & L \\
+        \hline
+        CONTENITORE & E & 7\,500 + 1\,750 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per richieste farmaci non ancora completate.}
+    \label{tab:accessi-richieste-farmaci-non-completate-red}
+\end{table}
+Totale $\simeq 40\,000$ accessi per query.
+
+\todo{Scrivere accessi aggiornamento richieste farmaci non completate}
+\subsubsection{Aggiornamento}
