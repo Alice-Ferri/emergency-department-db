@@ -66,11 +66,15 @@ Nella seguente tabella sono considerate sommate entrambe le situazioni.
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Dimissione & E & 1 & S \\
+        Dimissione & R & 1 & S \\
         \hline
         Visita & E & 1 & SL \\
         \hline
+        valutata tramite & R & 1 & S \\
+        \hline
         Triage & E & 1 & S \\
+        \hline
+        gravita & R & 1 & L \\
         \hline
         Colore & E & 1 & S \\
         \hline
@@ -78,7 +82,7 @@ Nella seguente tabella sono considerate sommate entrambe le situazioni.
     \caption{Aggiornamento numero pazienti correnti per colore con ridondanza.}
     \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
 \end{table}
-Totale $\simeq 9$ accessi per aggiornamento.
+Totale = 12 accessi per aggiornamento.
 
 \subsubsection{Conclusione}
 Si decide di implementare la ridondanza a causa della maggiore efficienza che
@@ -94,6 +98,48 @@ Abbiamo deciso di aggiungere un collegamento diretto tra reparto e confezione
 che contiene un parametro "quantita' utilizzata". Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quali confezioni ha utilizzato uno specifico reparto.
+
+\subsection{Costo aggiornamento ridondanze}
+Quando viene aggiunta una somministrazione bisogna aggiungere all'unita' fisica
+utilizzata il numero di utilizzi e se gli utilizzi sono uguali alla quantita'
+della confezione allora aggiorniamo la relazione confezione reparto aggiungendo
+1 al numero di confezioni usate.
+Di seguito la tabella degli accessi per l'aggiornamento dei valori nel caso
+peggiore, ovvero quando e' finita l'unita' fisica e devo riaggiornare tutto.
+Per sapere quale reparto bisogna aggiornare controlliamo in che reparto e' stata
+consegnata l'unita' fisica utilizzata.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Somministrazione (GR, ML o Unitaria) & E & 1 & S \\
+        \hline
+        somministrazione (solido, liquido o unitaria) & R & 1 & S \\
+        \hline
+        Unita fisica (Contenitore, flacone o multiutilizzo fisico) & E & 1 & L \\
+        \hline
+        consegnate a & R & 1 & L \\
+        \hline
+        Consegna reparto & E & 1 & L \\
+        \hline
+        recapitata a & R & 1 & L \\
+        \hline
+        Reparto & E & 1 & L \\
+        \hline
+        contenitore, flacone o multiutilizzo fisico & R & 1 & L \\
+        hline
+        Confezione (Contenitore, flacone, multidose) & E & 1 & L \\
+        \hline
+        reparto confezione & R & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento valori ridondanza confezioni e unita' fisiche nel
+    caso peggiore.}
+    \label{tab:analisi-ridondanza-aggiornamento-confezioni-unita-fisiche}
+\end{table}
+Totale = 13 accessi per aggiornamento.
 
 \subsection{Media consumo di ogni farmaco per ogni reparto}
 
@@ -133,9 +179,6 @@ leggerne la quantita' utilizzata.
     \label{tab:accessi-media-consumo-reparto-red}
 \end{table}
 Totale $\simeq 60\,000$ accessi per query.
-
-\todo{Scrivere accessi aggiornamento media consumo reparto}
-\subsubsection{Aggiornamento}
 
 \subsection{Richieste farmaci non ancora completate}
 Abbiamo deciso di aggiungere un collegamento diretto tra consegna reparto e
@@ -178,6 +221,3 @@ direttamente le quantita' di confezioni nelle consegne reparto.
     \label{tab:accessi-richieste-farmaci-non-completate-red}
 \end{table}
 Totale $\simeq 40\,000$ accessi per query.
-
-\todo{Scrivere accessi aggiornamento richieste farmaci non completate}
-\subsubsection{Aggiornamento}
