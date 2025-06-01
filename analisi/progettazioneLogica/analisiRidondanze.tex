@@ -1,4 +1,5 @@
 
+\zexternaldocument{schemaNavigazione}
 \section{Analisi ridondanze}
 \todo{Fare analisi ridondanze}
 \subsection{Pazienti per codice colore}
@@ -20,27 +21,29 @@ rilevanti al calcolo, quindi Dimissione, Visita, Triage e relative relazioni.
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Dimissione & E & 1 & S \\
-        \hline
         Visita & E & 1 & S \\
+        \hline
+        Contenere & R & 1 & S \\
+        \hline
+        Dimissione & E & 1 & S \\
         \hline
         valutata tramite & R & 1 & S \\
         \hline
         Triage & E & 1 & S \\
         \hline
-        effettua triage & R & 1 & S \\
+        effettuare & R & 1 & S \\
         \hline
-        Colore & E & 1 & L \\
+        gravita & R & 1 & S \\
         \hline
     \end{tabular}
     \caption{Accessi per numero pazienti correnti per colore.}
     \label{tab:accessi-aggiornamento-gravita-non-red}
 \end{table}
-Totale 12 accessi per aggiornamento.
+Totale 14 accessi per aggiornamento.
 
 
 \subsubsection{Con Ridondanza}
-Con la ridondanza il procedimento richiede di guardare tutte le gravita' e
+Con la ridondanza il procedimento \ref{tab:accessi-lettura-gravita-non-red} richiede di guardare tutta la tabella Colore e
 leggere il totale.
 
 \begin{table}[H]
@@ -66,27 +69,55 @@ Nella seguente tabella sono considerate sommate entrambe le situazioni.
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Dimissione & R & 1 & S \\
+        Visita & E & 1 & S \\
         \hline
-        Visita & E & 1 & SL \\
+        Contenere & R & 1 & S \\
         \hline
         valutata tramite & R & 1 & S \\
         \hline
         Triage & E & 1 & S \\
         \hline
-        gravita & R & 1 & L \\
+        gravita & R & 1 & S \\
+        \hline
+        Colore & E & 1 & L \\
         \hline
         Colore & E & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Aggiornamento numero pazienti correnti per colore con ridondanza.}
+    \caption{Aggiornamento numero pazienti correnti per colore con ridondanza: Registrazione nuova visita}
     \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
 \end{table}
-Totale = 12 accessi per aggiornamento.
+Totale = 13 accessi per aggiornamento
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Dimissione & R & 1 & S \\
+        \hline
+        Visita & E & 1 & L \\
+        \hline
+        valutata tramite & R & 1 & L \\
+        \hline
+        Triage & E & 1 & L \\
+        \hline
+        gravita & R & 1 & L \\
+        \hline
+        Colore & E & 1 & L \\
+        \hline
+        Colore & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento numero pazienti correnti per colore con ridondanza: dimissione di un paziente}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+\end{table}
+Totale = 9 accessi per aggiornamento.
 
 \subsubsection{Conclusione}
 Si decide di implementare la ridondanza a causa della maggiore efficienza che
-garantisce.
+garantisce (27 accessi totali fra aggiornamenti e query contro 300 000 ca).
 
 \subsection{Quantita' utilizzata unita' fisica} \label{sec:ridondanza-quantita-unita-fisica}
 Abbiamo deciso di aggiungere il parametro quantita' utilizzata in tutti i tipi
@@ -94,14 +125,19 @@ di unita' fisica. Questo rende molto piu' veloce il calcolo di confezioni
 utilizzate dai reparti, dopo vedremo perche'.
 
 \subsection{Relazione reparto confezione} \label{sec:ridondanza-relazione-reparto-confezione}
-Abbiamo deciso di aggiungere un collegamento diretto tra reparto e confezione
-che contiene un parametro "quantita' utilizzata". Questo serve per non dover
+Abbiamo deciso di aggiungere un' associazione tra reparto e confezione
+che contiene un parametro "quantita' utilizzata", ovvero il numero di confezioni di una data tipologia usate da un 
+reparto, in tutta la storia del db. Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
-sapere quali confezioni ha utilizzato uno specifico reparto.
+sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
 
-\subsection{Costo aggiornamento ridondanze}
-Quando viene aggiunta una somministrazione bisogna aggiungere all'unita' fisica
-utilizzata il numero di utilizzi e se gli utilizzi sono uguali alla quantita'
+\subsection{Costo ridondanze}
+Le due ridondanze proposte impattano più query precedentemente descritte.
+Valutiamo i costi nel dettaglio, partendo dal costo di aggiornamento per l'aggiunta
+di una nuova somministrazione\newline
+\subsubsection{Inserimento nuova somministrazione}
+Quando viene aggiunta una somministrazione bisogna aggiornare il numero di utilizzi 
+dell'unita' fisica utilizzata e se gli utilizzi sono uguali alla quantita'
 della confezione allora aggiorniamo la relazione confezione reparto aggiungendo
 1 al numero di confezioni usate.
 Di seguito la tabella degli accessi per l'aggiornamento dei valori nel caso
@@ -120,6 +156,12 @@ consegnata l'unita' fisica utilizzata.
         \hline
         Unita fisica (Contenitore, flacone o multiutilizzo fisico) & E & 1 & L \\
         \hline
+        Unita fisica (Contenitore, flacone o multiutilizzo fisico) & E & 1 & S \\
+        \hline
+        (Contenitore, flacone o multiutilizzo) fisico & E & 1 & L \\
+        \hline
+        Confezione (Contenitore, flacone o multiutilizzo fisico) & E & 1 & L \\
+        \hline
         consegnate a & R & 1 & L \\
         \hline
         Consegna reparto & E & 1 & L \\
@@ -128,9 +170,7 @@ consegnata l'unita' fisica utilizzata.
         \hline
         Reparto & E & 1 & L \\
         \hline
-        contenitore, flacone o multiutilizzo fisico & R & 1 & L \\
-        hline
-        Confezione (Contenitore, flacone, multidose) & E & 1 & L \\
+        reparto confezione & R & 1 & L \\
         \hline
         reparto confezione & R & 1 & S \\
         \hline
@@ -139,9 +179,11 @@ consegnata l'unita' fisica utilizzata.
     caso peggiore.}
     \label{tab:analisi-ridondanza-aggiornamento-confezioni-unita-fisiche}
 \end{table}
-Totale = 13 accessi per aggiornamento.
+Totale = 16 accessi per aggiornamento.
 
-\subsection{Media consumo di ogni farmaco per ogni reparto}
+Ora vediamo come cambiano i costi delle query con le ridondanze
+
+\subsection{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}
 
 \subsubsection{Senza ridondanza}
 Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
@@ -152,8 +194,8 @@ senza aggiornamento di parametri particolari.
 
 \subsubsection{Con ridondanza}
 Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
-ci basta accedere a tutte le confezioni collegate a un determinato reparto e
-leggerne la quantita' utilizzata.
+ci basta accedere all' associazione reparto_confezione dato un determinato reparto e
+leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}

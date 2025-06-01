@@ -1,3 +1,4 @@
+\zexternaldocument{stimaVolumi}
 \section{Schema di navigazione}
 \subsection{Calcolo affluenza per colore}
 Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
@@ -113,7 +114,7 @@ Non è riportato alcun calcolo del costo nè schema di navigazione
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
 Le richieste non ancora completate sono richieste per le quali la somma delle
 unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
-\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} e
+\texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} associate e
 da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
 con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
 esplicita farmaci}.
@@ -124,9 +125,12 @@ esplicita farmaci}.
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
 
-Multidose, flacone e contenitore li guardo 2 volte, la prima volta li leggo
-tutti da richiesta esplicita farmaci, la seconda volta leggo solo quelli
-specifici delle consegne.
+Multidose, flacone e contenitore li guardo 2 volte. La prima volta li leggo
+tutti da richiesta esplicita farmaci, sono le confezioni facenti parte della richiesta.
+La seconda volta leggo solo quelli specifici delle consegne associate alla richiesta.
+Gli accessi di volumi come consegnate a, multiutilizzo,flacone, contenitore fisico sono 
+calcolati stimando quante unità fisiche facciano parte di consegne che sono associate a richieste 
+esplicite.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
