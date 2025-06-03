@@ -118,6 +118,7 @@ Totale = 9 accessi per aggiornamento.
 \subsubsection{Conclusione}
 Si decide di implementare la ridondanza a causa della maggiore efficienza che
 garantisce (27 accessi totali fra aggiornamenti e query contro 300 000 ca).
+\todo{ricalcolare tenendo conto della frequenza}
 
 \subsection{Quantita' utilizzata unita' fisica} \label{sec:ridondanza-quantita-unita-fisica}
 Abbiamo deciso di aggiungere il parametro quantita' utilizzata in tutti i tipi
@@ -194,7 +195,7 @@ senza aggiornamento di parametri particolari.
 
 \subsubsection{Con ridondanza}
 Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
-ci basta accedere all' associazione reparto_confezione dato un determinato reparto e
+ci basta accedere all' associazione reparto\_confezione dato un determinato reparto e
 leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
 \begin{table}[H]
     \centering
