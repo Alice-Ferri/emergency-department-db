@@ -184,7 +184,8 @@ Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
 
 \subsubsection{Determinare confezioni mancanti:}
 L'operazione è molto simile a " Visualizzazione richieste di farmaci non ancora completate del tutto", ma non ci servirà sapere solo
-quali richieste sono ancora incomplete ma anche cosa manca per completarle. \ref{tab:accessi-visualizzazione-richieste-non-completate}
+quali richieste sono ancora incomplete ma anche quante unità per confezione mancano per completarle.\ref{tab:accessi-visualizzazione-richieste-non-completate}\newline
+In ogni caso lo schema di navigazione è lo stesso così come i costi degli accessi.
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
@@ -194,8 +195,9 @@ quali richieste sono ancora incomplete ma anche cosa manca per completarle. \ref
 
 
 \subsubsection{Contare quantità disponibile nel magazzino per confezione}
-Prendiamo le confezioni della tabella risultante dalla prima operazione e vi associamo le unità fisiche.
-Escluderemo quelle che sono associate a un'entità consegna reparto (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
+Prendiamo tutte le confezioni e vi associamo le unità fisiche.
+Escluderemo le unità che sono associate a un'entità consegna reparto
+(vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
 
 \begin{figure}[H]
@@ -224,12 +226,12 @@ Consegnate a           & A     & 30000   & L \\
 \hline
 \end{tabular}
 
-Totale 115\,000 accessi
+Totale 115\,000 accessi\newline 
 
 \subsubsection{Controllare disponibilità}
-Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
-Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita rimasta da soddisfare. Se il numero di tuple
-rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.\newline
+Associamo a ogni confezione per ogni richiesta esplicita la quantità rimasta in magazzino e verifichiamo se quest'ultima è maggiore
+della quantità necessaria per quella specifica confezione. Se per tutte le confezioni ancora da soddisfare per una richiesta la quantità
+in magazzino è soddisfabile allora la richiesta è soddisfabile.\newline
 \smallskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione\newline

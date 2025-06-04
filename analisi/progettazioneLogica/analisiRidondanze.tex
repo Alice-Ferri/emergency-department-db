@@ -359,7 +359,54 @@ Si decide di mantenere la ridondanza in quanto più conveniente
 
 
 
+\subsection{Richieste completate}
+È stato pensato di contrassegnare quali richieste esplicite di farmaci sono state completate e quali no.
+Questo per semplificare le query "Visualizzazione richieste di farmaci non ancora completate del tutto" e "Visualizzazione richieste
+esplicite di farmaci completamente soddisfabili"
 
+\subsubsection{Senza ridondanza}
+Il costo delle due query senza ridondanza è quello calcolato nella sezione 3.3. \todo{aggiungere riferimenti}
+Quindi rispettivamente 51\,000 accessi per visualizzare le richieste di farmaci incomplete e 161\,000 per visualizzare le richieste 
+soddisfabili.\newline
+Siccome ci tornerà utile dopo, la registrazione di una nuova consegna\_reparto associata a una richiesta esplcita ha il seguente costo:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        effettua consegna & A & 1 & S \\
+        \hline
+        recapitata a & A & 1 & S \\
+        \hline
+        consegnate a & A & 30\,000 / 1\,300 = 23 & S \\
+        \hline
+        consegna\_reparto & E & 1 & S \\
+        \hline
+        soddisfatta con consegne & A & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per registrazione di una consegna per una richiesta di farmaci}
+    \label{tab:accessi-creazione-consegna}
+\end{table}
+
+Totale = 54 accessi
+
+\subsubsection{Con ridondanza}
+\emph{Visualizzazione richieste di farmaci non ancora completate del tutto}\newline
+Con la ridondanza possiamo limitarci a selezionare le richieste non contrassegnate
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Richiesta esplicita farmaci & E & 300 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per visualizzazione richieste incomplete di farmaci}
+    \label{tab:accessi-creazione-consegna}
+\end{table}
 
 
 
