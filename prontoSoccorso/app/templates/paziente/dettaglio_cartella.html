@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartella Clinica - {{ paziente.nome }} {{ paziente.cognome }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container my-5">
+    <h2>Cartella Clinica di {{ paziente.nome }} {{ paziente.cognome }}</h2>
+
+    {% if cartella %}
+      <p><strong>Data apertura:</strong> {{ cartella.data_apertura }}</p>
+      <p><strong>Note:</strong><br>{{ cartella.note|linebreaks }}</p>
+
+      <hr>
+      <h4 class="mt-4">Visite e Triage</h4>
+
+      {% if visite %}
+        <div class="accordion mt-3" id="accordionVisite">
+          {% for visita in visite %}
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapse{{ forloop.counter }}" aria-expanded="false"
+                        aria-controls="collapse{{ forloop.counter }}">
+                    Visita del {{ visita.data_ingresso|date:"d/m/Y H:i" }}&nbsp;&nbsp;
+                    {% with visita.triage.gravita as gravita %}
+                        {% if gravita == "rosso" %}
+                            <td><span class="badge bg-danger">{{ gravita|title }}</span></td>
+                        {% elif gravita == "giallo" %}
+                            <td><span class="badge bg-warning text-dark">{{ gravita|title }}</span></td>
+                        {% elif gravita == "verde" %}
+                            <td><span class="badge bg-success">{{ gravita|title }}</span></td>
+                        {% elif gravita == "bianco" %}
+                            <td><span class="badge bg-light text-dark">{{ gravita|title }}</span></td>
+                        {% else %}
+                            <td><span class="badge bg-secondary">{{ gravita|title }}</span></td>
+                        {% endif %}
+                    {% endwith %}
+                </button>
+              </h2>
+              <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse"
+                   aria-labelledby="heading{{ forloop.counter }}" data-bs-parent="#accordionVisite">
+                <div class="accordion-body">
+                  <p><strong>Note triage:</strong> {{ visita.triage.note }}</p>
+                  <p><strong>Infermiere:</strong> {{ visita.triage.infermiere }}</p>
+      
+                  {% if visita.prescrizioni.all %}
+                    <h6 class="mt-3">Esami Prescritti:</h6>
+                    <ul class="list-group">
+                      {% for esame in visita.prescrizioni.all %}
+                        <li class="list-group-item">
+                          <strong>{{ esame.nome_esame }}</strong><br>
+                          Prescritto da: {{ esame.medico }}<br>
+                          Data prescrizione: {{ esame.data_prescrizione|date:"d/m/Y" }}<br>
+                          {% if esame.data_esecuzione %}
+                            Eseguito il: {{ esame.data_esecuzione|date:"d/m/Y" }}<br>
+                            Referto: <a href="{{ esame.referto.url }}" target="_blank">Visualizza referto</a>
+                          {% else %}
+                            <em>In attesa di esecuzione</em>
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <p class="text-muted">Nessun esame prescritto.</p>
+                  {% endif %}
+                  {% if visita.diagnosi %}
+                    <h6 class="mt-4">Diagnosi</h6>
+                    <div class="border rounded p-2 mb-2">
+                      <p><strong>Data:</strong> {{ visita.diagnosi.data|date:"d/m/Y H:i" }}</p>
+                      <p><strong>Medico:</strong> {{ visita.diagnosi.medico }}</p>
+                      <p><strong>Note:</strong><br>{{ visita.diagnosi.note|linebreaks }}</p>
+                    </div>
+                  {% else %}
+                    <p class="text-muted">Nessuna diagnosi registrata.</p>
+                  {% endif %}
+
+                  {% if visita.dimissione %}
+                    <h6 class="mt-3">Dimissione</h6>
+                    <div class="border rounded p-2">
+                      <p><strong>Data:</strong> {{ visita.dimissione.data|date:"d/m/Y H:i" }}</p>
+                      <p><strong>Medico:</strong> {{ visita.dimissione.medico }}</p>
+                      <p><strong>Note:</strong><br>{{ visita.dimissione.note|linebreaks }}</p>
+                    </div>
+                  {% else %}
+                    <p class="text-muted">Il paziente non è ancora stato dimesso.</p>
+                  {% endif %}
+                  {% if visita.procedure_terapeutiche.all %}
+                  <h6 class="mt-4">Procedure Terapeutiche e Somministrazioni</h6>
+
+                  {% for procedura in visita.procedure_terapeutiche.all %}
+                    <div class="card my-2">
+                      <div class="card-header">
+                        <strong>{{ procedura.nome }}</strong> – Prescritta da {{ procedura.medico }} il {{ procedura.data_ora_creazione|date:"d/m/Y H:i" }}
+                      </div>
+                      <div class="card-body">
+                        {% if procedura.somministrazioni.all %}
+                          <details>
+                            <summary class="mb-2">💉 Somministrazioni effettuate ({{ procedura.somministrazioni.count }})</summary>
+                            <ul class="list-group mt-2">
+                              {% for somm in procedura.somministrazioni.all %}
+                                <li class="list-group-item">
+                                  Farmaco: {{ somm.unita_fisica.confezione.formato.farmaco.nome }}<br>
+                                  Formato: {{ somm.unita_fisica.confezione.formato.nome }}<br>
+                                  Infermiere: {{ somm.infermiere }}<br>
+                                  Data/Ora: {{ somm.data_ora|date:"d/m/Y H:i" }}
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </details>
+                        {% else %}
+                          <p class="text-muted">Nessuna somministrazione registrata.</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                {% else %}
+                  <p class="text-muted">Nessuna procedura terapeutica per questa visita.</p>
+                {% endif %}
+
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">Nessuna visita registrata per questo paziente.</p>
+      {% endif %}
+      
+    {% else %}
+      <p>Non esiste una cartella clinica per questo paziente.</p>
+    {% endif %}
+
+    <a href="{% url 'lista_pazienti' %}" class="btn btn-primary mt-4">Torna alla lista pazienti</a>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

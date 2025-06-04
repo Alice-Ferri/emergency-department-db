@@ -1,0 +1,30 @@
+import sys
+import os
+import django
+from populateVisiteTriage import run as populateVisiteTriage
+from populateDiagnosiDimissioni import run as populateDiagnosiDimissioni
+from populateFarmaci import run as populateFarmaci
+from populateFarmaciMagazzino import run as populateFarmaciMagazzino
+from populateInfermieri import run as populateInfermieri
+from populateMedici import run as populateMedici
+from populatePazienti import run as populatePazienti
+from populatePrescrizioniEsami import run as populatePrescrizioniEsami
+from populateProcedureSomministrazioni import run as populateProcedureSomministrazioni
+from populateSpecializzazioni import run as populateSpecializzazioni
+
+
+if __name__ == "__main__":
+    # Configura Django
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
+    django.setup()
+    populateSpecializzazioni()
+    populateMedici()
+    populateInfermieri()
+    populatePazienti()
+    populateFarmaci()
+    populateFarmaciMagazzino()
+    populateVisiteTriage()
+    populateDiagnosiDimissioni()
+    populatePrescrizioniEsami()
+    populateProcedureSomministrazioni()

@@ -1,0 +1,80 @@
+from django.shortcuts import render, get_object_or_404
+from .models import *
+from django.db.models import Count, Prefetch
+
+def home(request):
+    return render(request, 'home.html')
+
+def lista_pazienti(request):
+    pazienti = Paziente.objects.all()
+    return render(request, 'paziente/lista.html', {'pazienti': pazienti})
+
+def dettaglio_cartella(request, paziente_id):
+    paziente = get_object_or_404(Paziente, pk=paziente_id)
+    try:
+        cartella = paziente.cartellaclinica
+
+        # Prefetch su visita -> procedura terapeutica -> somministrazioni
+        procedure_qs = ProceduraTerapeutica.objects.prefetch_related('somministrazioni')
+        visite = (
+            Visita.objects
+            .filter(cartella_clinica=cartella)
+            .select_related('triage__infermiere')
+            .prefetch_related(Prefetch('procedure_terapeutiche', queryset=procedure_qs))
+            .order_by('-data_ingresso')
+        )
+    except CartellaClinica.DoesNotExist:
+        cartella = None
+        visite = []
+
+    return render(request, 'paziente/dettaglio_cartella.html', {
+        'paziente': paziente,
+        'cartella': cartella,
+        'visite': visite,
+    })
+
+
+def lista_medici(request):
+    # Recupera tutti i medici, prefetch delle specializzazioni per ottimizzare le query
+    medici = Medico.objects.prefetch_related('specializzazioni').all()
+    return render(request, 'medico/lista.html', {'medici': medici})
+
+def pazienti_per_gravita(request):
+    # Filtra visite senza dimissioni
+    visite_senza_diagnosi = Visita.objects.filter(dimissione__isnull=True)
+
+    # Conta per codice gravità
+    gravita_counts = visite_senza_diagnosi.values('triage__gravita').annotate(totale=Count('id'))
+
+    # Converti in dizionario: {'rosso': 5, 'verde': 3, ...}
+    dati = {item['triage__gravita']: item['totale'] for item in gravita_counts}
+
+    # Per assicurare che tutti i colori siano mostrati anche se 0
+    tutti_codici = ['bianco', 'verde', 'giallo', 'rosso']
+    contatori = {codice: dati.get(codice, 0) for codice in tutti_codici}
+
+    return render(request, 'paziente/pazienti_per_gravita.html', {'contatori': contatori})
+
+def struttura_farmaci(request):
+    # Prefetch UnitaFisica dalla Confezione usando il related_name corretto
+    confezioni_con_unita = Prefetch(
+        'confezioni',
+        queryset=Confezione.objects.prefetch_related('unita_fisiche')
+    )
+
+    formati_con_confezioni = Prefetch(
+        'formati',
+        queryset=Formato.objects.prefetch_related(confezioni_con_unita)
+    )
+
+    farmaci = Farmaco.objects.prefetch_related(formati_con_confezioni)
+
+    # Calcolo unità
+    for farmaco in farmaci:
+        for formato in farmaco.formati.all():
+            for confezione in formato.confezioni.all():
+                unita = confezione.unita_fisiche.all()
+                confezione.numero_unita = len(unita)
+                confezione.numero_esaurite = sum(u.esaurita for u in unita)
+
+    return render(request, 'farmaco/struttura_farmaci.html', {'farmaci': farmaci})

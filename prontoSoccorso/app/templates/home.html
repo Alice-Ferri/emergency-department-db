@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Portale Pronto Soccorso</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h1 class="mb-4 text-center">Portale Pronto Soccorso</h1>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <a href="{% url 'lista_pazienti' %}" class="btn btn-primary w-100">
+                Lista Pazienti
+            </a>
+            <small class="text-muted">Visualizza tutti i pazienti registrati.</small>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'lista_medici' %}" class="btn btn-success w-100">
+                Lista Medici
+            </a>
+            <small class="text-muted">Visualizza i medici e le loro specializzazioni.</small>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'pazienti_per_gravita' %}" class="btn btn-warning w-100">
+                Pazienti in Pronto Soccorso
+            </a>
+            <small class="text-muted">Riepilogo pazienti attivi per codice gravità.</small>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'struttura_farmaci' %}" class="btn btn-info w-100">
+                Struttura Farmaci
+            </a>
+            <small class="text-muted">Consulta farmaci, formati, confezioni e unità fisiche.</small>
+        </div>
+
+        <div class="col-md-6">
+            <a href="/admin/" class="btn btn-dark w-100">
+                Admin Django
+            </a>
+            <small class="text-muted">Accedi al pannello di amministrazione.</small>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
