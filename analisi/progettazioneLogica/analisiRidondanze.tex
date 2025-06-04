@@ -172,7 +172,7 @@ al giorno. Conseguentemente, le dimissioni saranno anche esse circa 200 al giorn
         \hline
     \end{tabular}
     \caption{Costo operazioni senza ridondanza}
-    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+    \label{tab:costo-nonridondanza-codice-colore}
 \end{table}
 Totale = 28\,881\,400\newline
 \emph{Con ridondanza}
@@ -190,7 +190,7 @@ Totale = 28\,881\,400\newline
         \hline
     \end{tabular}
     \caption{Costo operazioni con ridondanza}
-    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+    \label{tab:costo-ridondanza-codice-colore}
 \end{table}
 Totale = 6\,680\newline
 
@@ -210,7 +210,33 @@ accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
 
 
-\subsubsection{Inserimento nuova somministrazione}
+\subsubsection{Senza ridondanza}
+\emph{Inserimento di una nuova somministrazione}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+         \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        costituita da & A & 1 & S \\
+        \hline
+        Somministrazione (GR, ML o Unitaria) & E & 1 & S \\
+        \hline
+        somministrazione (solido, liquido o unitaria) & R & 1 & S \\
+        \hline
+        \end{tabular}
+    \caption{Costo di aggiunta di una nuova somministrazione senza ridondanza}
+    \label{tab:inserire-somministrazione-nored}
+\end{table}
+Totale = 6 accessi\newline
+
+\emph{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
+Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
+vede in \ref{tab:accessi-media-consumo-reparto}
+
+
+\subsubsection{Con ridondanza}
+\emph{Inserimento di una nuova somministrazione}
 Quando viene aggiunta una somministrazione bisogna aggiornare la quantità consumata
 dell'unita' fisica utilizzata. Inoltre, bisogna controllare se questa è uguale alla quantita' massima
 nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiungendo
@@ -218,8 +244,10 @@ nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiun
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-         \hline
+        \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        costituita da & A & 1 & S \\
         \hline
         Somministrazione (GR, ML o Unitaria) & E & 1 & S \\
         \hline
@@ -263,15 +291,8 @@ associazione "confezione reparto"
     \label{tab:analisi-ridondanza-aggiornamento-confezioni-unita-fisiche}
 \end{table}
 Totale = 7 accessi per query + costo della prima parte della query (9)\newline
-\todo{riaggiungere indentazione}
-L'aggiunta di queste ridondanze semplificherebbe la seguente query
-\subsubsection{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}
 
-\emph{Senza ridondanza}\newline
-Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
-vede in \ref{tab:accessi-media-consumo-reparto}
-
-\emph{Con ridondanza}\newline
+\emph{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
 Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
 ci basta accedere all' associazione reparto\_confezione dato un determinato reparto e
 leggerne la quantita' utilizzata, e usare questo valore per i calcoli.\newline
@@ -290,13 +311,83 @@ Realisticamente parlando il volume sarà un minore perchè un reparto non avrà 
         Confezione & E & 60000 & L \\
         \hline
     \end{tabular}
-    \caption{Accessi per media consumo di ogni farmaco per ogni reparto con ridondanza.}
+    \caption{Accessi per media consumo di ogni farmaco per ogni reparto con ridondanza}
     \label{tab:accessi-media-consumo-reparto-red}
 \end{table}
 Totale $\simeq 120\,000$ accessi per query.
 
-\todo{Valutare frequenza}
+\subsubsection{Conclusione}
+Valutiamo la ridondanza tenendo conto della frequenza con cui si svolgono le operazioni. Si stimano circa 2 somministrazioni per
+paziente al giorno e 200 pazienti presenti nella struttura ogni giorno\newline
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/settimana} & \textbf{totale costo settimanale} \\
+        \hline
+        Media consumo settimanale di ogni confezione di farmaco per ogni reparto & 720\,000 & 1  & 720\,000 \\
+        \hline
+        Inserimento somministrazione & 6 & 2\,800 & 16\,800 \\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni senza ridondanza}
+    \label{tab:costo-no-ridondanza-confezioni-reparto}
+\end{table}
+Totale = 736\,000 accessi a settimana\newline
+Vediamo con la ridondanza. Stimiamo che circa ogni 10 somministrazioni sia necessario aggiornare il parametro "quantità usata" nell'associazione
+confezione\_reparto. Quindi delle 2\,800 somministrazioni settimanali il 90\% (2520) consterà 9, il restante 10\% 16\newline
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/settimana} & \textbf{totale costo settimanale} \\
+        \hline
+        Media consumo settimanale di ogni confezione di farmaco per ogni reparto & 120\,000 & 1  & 120\,000 \\
+        \hline
+        Inserimento somministrazione senza aggiornamento associazione & 9 & 2\,520 & 22\,680 \\
+        \hline
+        Inserimento somministrazione con aggiornamento associazione & 16 & 280 & 4\,480 \\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni con ridondanza}
+    \label{tab:costo-ridondanza-confezioni-reparto}
+\end{table}
+Totale = 147\,160 accessi a settimana\newline
+Si decide di mantenere la ridondanza in quanto più conveniente
 \todo{Scrivere che ora il calcolo non è più assoluto ma approssimato?}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 \subsection{Confezioni in consegna reparto}
