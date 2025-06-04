@@ -120,34 +120,31 @@ Si decide di implementare la ridondanza a causa della maggiore efficienza che
 garantisce (27 accessi totali fra aggiornamenti e query contro 300 000 ca).
 \todo{ricalcolare tenendo conto della frequenza}
 
-\subsection{Quantita' utilizzata unita' fisica} \label{sec:ridondanza-quantita-unita-fisica}
-Abbiamo deciso di aggiungere il parametro quantita' utilizzata in tutti i tipi
-di unita' fisica. Questo rende molto piu' veloce il calcolo di confezioni
-utilizzate dai reparti, dopo vedremo perche'.
 
-\subsection{Relazione reparto confezione} \label{sec:ridondanza-relazione-reparto-confezione}
-Abbiamo deciso di aggiungere un' associazione tra reparto e confezione
+
+
+
+
+\subsection{Quantita' consumata unita' fisica e associazione reparto confezione} \label{sec:ridondanza-quantita-unita-fisica}
+Abbiamo deciso di aggiungere il parametro "quantita' consumata" in tutti i tipi
+di unita' fisica, per evitare di dover accedere alle somministrazioni per sapere se una scatola è finita o no.
+Inoltre abbiamo deciso di aggiungere un' associazione tra reparto e confezione
 che contiene un parametro "quantita' utilizzata", ovvero il numero di confezioni di una data tipologia usate da un 
 reparto, in tutta la storia del db. Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
 
-\subsection{Costo ridondanze}
-Le due ridondanze proposte impattano più query precedentemente descritte.
-Valutiamo i costi nel dettaglio, partendo dal costo di aggiornamento per l'aggiunta
-di una nuova somministrazione\newline
+
 \subsubsection{Inserimento nuova somministrazione}
-Quando viene aggiunta una somministrazione bisogna aggiornare il numero di utilizzi 
-dell'unita' fisica utilizzata e se gli utilizzi sono uguali alla quantita'
-della confezione allora aggiorniamo la relazione confezione reparto aggiungendo
+Quando viene aggiunta una somministrazione bisogna aggiornare la quantità consumata
+dell'unita' fisica utilizzata. Inoltre, bisogna controllare se questa è uguale alla quantita' massima
+nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiungendo
 1 al numero di confezioni usate.
-Di seguito la tabella degli accessi per l'aggiornamento dei valori nel caso
-peggiore, ovvero quando e' finita l'unita' fisica e devo riaggiornare tutto.
-Per sapere quale reparto bisogna aggiornare controlliamo in che reparto e' stata
-consegnata l'unita' fisica utilizzata.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
@@ -163,6 +160,19 @@ consegnata l'unita' fisica utilizzata.
         \hline
         Confezione (Contenitore, flacone o multiutilizzo fisico) & E & 1 & L \\
         \hline
+        \end{tabular}
+    \caption{Costo di aggiunta di una nuova somministrazione con controllo della quantità massima nella confezione}
+    \label{tab:analisi-ridondanza-aggiornamento-unita-fisiche}
+\end{table}
+Totale = 9 accessi per query\newline
+C'è da considerare però anche l'eventualità in cui si deve aggiornare l'attributo "quantità utilizzata" nella nuova
+associazione "confezione reparto"
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
         consegnate a & R & 1 & L \\
         \hline
         Consegna reparto & E & 1 & L \\
@@ -176,24 +186,19 @@ consegnata l'unita' fisica utilizzata.
         reparto confezione & R & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Aggiornamento valori ridondanza confezioni e unita' fisiche nel
-    caso peggiore.}
+    \caption{Costi aggiuntivi se è necessario aggiornare la quantità di confezioni usata da un reparto}
     \label{tab:analisi-ridondanza-aggiornamento-confezioni-unita-fisiche}
 \end{table}
-Totale = 16 accessi per aggiornamento.
+Totale = 7 accessi per query + costo della prima parte della query (9)\newline
+\todo{riaggiungere indentazione}
+L'aggiunta di queste ridondanze semplificherebbe la seguente query
+\subsubsection{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}
 
-Ora vediamo come cambiano i costi delle query con le ridondanze
-
-\subsection{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}
-
-\subsubsection{Senza ridondanza}
+\emph{Senza ridondanza}\newline
 Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
 vede in \ref{tab:accessi-media-consumo-reparto}
 
-L'aggiornamento richiede semplicemente l'aggiunta delle entita' e relazioni
-senza aggiornamento di parametri particolari.
-
-\subsubsection{Con ridondanza}
+\emph{Con ridondanza}\newline
 Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
 ci basta accedere all' associazione reparto\_confezione dato un determinato reparto e
 leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
@@ -205,23 +210,19 @@ leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
         \hline
         Reparto & E & 12 & L \\
         \hline
-        reparto contenitore & R & 7500 & L \\
+        reparto confezione & R & 5000 & L \\
         \hline
-        reparto flacone & R & 7500 & L \\
-        \hline
-        reparto multidose & R & 15000 & L \\
-        \hline
-        Contenitore & E & 7500 & L \\
-        \hline
-        Flacone & E & 7500 & L \\
-        \hline
-        Multidose & E & 15000 & L \\
+        Confezione & E & 5000 & L \\
         \hline
     \end{tabular}
-    \caption{Accessi per media consumo di ogni farmaco per ogni reparto.}
+    \caption{Accessi per media consumo di ogni farmaco per ogni reparto con ridondanza.}
     \label{tab:accessi-media-consumo-reparto-red}
 \end{table}
-Totale $\simeq 60\,000$ accessi per query.
+Totale $\simeq 10\,000$ accessi per query.
+
+\todo{Valutare frequenza}
+\todo{Continuare correzione da qui}
+
 
 \subsection{Richieste farmaci non ancora completate}
 Abbiamo deciso di aggiungere un collegamento diretto tra consegna reparto e

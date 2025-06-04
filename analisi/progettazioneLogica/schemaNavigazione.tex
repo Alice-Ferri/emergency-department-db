@@ -111,7 +111,7 @@ la logica rimane la stessa.\newline
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
 
-\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
+\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}\label{sec:richieste-incomplete}
 Le richieste non ancora completate sono richieste per le quali la somma delle
 unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
 \texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} associate e
@@ -238,7 +238,8 @@ Non è riportato alcun calcolo del costo nè schema di navigazione
 
 \subsection{Visualizzare turni personale sanitario}
 Per visualizzare i turni di uno specifico membro del personale si devono
-filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.
+filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.\newline
+Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
 \subsubsection{Tabella degli accessi}
 \todo{Check turni value}
 \begin{table}[H]
@@ -247,19 +248,23 @@ filtrare i \texttt{turni} per ID del membro del personale e poi leggere il repar
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Assegnazione turno & R & 980 & L \\
+        Personale\_sanitario & E & 1 & L \\
         \hline
-        Turni & E & 980 & L \\
+        Assegnazione turno & R & 7 & L \\
         \hline
-        Assegnazione reparto & R & 980 & L \\
+        Turni & E & 7 & L \\
         \hline
-        Reparto & E & 980 & L \\
+        Assegnazione reparto & R & 7 & L \\
+        \hline
+        Reparto & E & 7 & L \\
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione turni del personale sanitario.}
     \label{tab:accessi-visualizzazione-turni}
 \end{table}
-Totale = 3920 accessi per query.
+Totale = 29 accessi per query.
+
+\todo{Schema navigazione}
 
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
