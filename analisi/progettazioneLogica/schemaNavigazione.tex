@@ -224,7 +224,7 @@ Consegnate a           & A     & 30000   & L \\
 \hline
 \end{tabular}
 
-Totale 115\,000 accessi per query
+Totale 115\,000 accessi
 
 \subsubsection{Controllare disponibilità}
 Combiniamo la tabella ottenuta dalla prima sotto operazione con quella della seconda per corrispondenza sulla confezione. 
@@ -232,7 +232,9 @@ Filtriamo solo le tuple la cui quantità in magazzino è maggiore della quantita
 rimaste (confezioni soddisfabili) è uguale al numero di tuple della prima tabella (confezioni richieste) allora la suddetta richiesta è soddisfabile.\newline
 \smallskip
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
-Non è riportato alcun calcolo del costo nè schema di navigazione
+Non è riportato alcun calcolo del costo nè schema di navigazione\newline
+
+Totale = 51\,000 + 115\,000 = 161\,000 accessi per query
 
 
 
