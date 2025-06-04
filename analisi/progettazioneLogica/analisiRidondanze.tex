@@ -1,7 +1,6 @@
 
 \zexternaldocument{schemaNavigazione}
 \section{Analisi ridondanze}
-\todo{Fare analisi ridondanze}
 \subsection{Pazienti per codice colore}
 Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per un
 determinato colore. Questo permette di velocizzare estremamente il calcolo
@@ -14,33 +13,60 @@ gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red}.
 
 L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
 rilevanti al calcolo, quindi Dimissione, Visita, Triage e relative relazioni.
-\todo{effetua triage non esiste come quantita'}
+Gli aggiornamenti inerenti a questa query sono la registrazione di una nuova visita, e anche di un nuovo triage, e la registrazione di una dimissione.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
+        Paziente & E & 1 & L \\
+        \hline
+        registrato & R & 1 & L \\
+        \hline
+        Cartella\_clinica & E & 1 & L \\    
+        \hline
+        Contenere & R & 1 & S \\    
+        \hline
         Visita & E & 1 & S \\
-        \hline
-        Contenere & R & 1 & S \\
-        \hline
-        Dimissione & E & 1 & S \\
         \hline
         valutata tramite & R & 1 & S \\
         \hline
         Triage & E & 1 & S \\
         \hline
-        effettuare & R & 1 & S \\
+        Effettuare & R & 1 & S \\
         \hline
         gravita & R & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Accessi per numero pazienti correnti per colore.}
-    \label{tab:accessi-aggiornamento-gravita-non-red}
+    \caption{Aggiornamento numero pazienti correnti per colore senza ridondanza: Registrazione nuova visita per paziente già registrato}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-nored}
 \end{table}
-Totale 14 accessi per aggiornamento.
+Totale 15 accessi per aggiornamento
 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Paziente & E & 1 & L \\
+        \hline
+        registrato & R & 1 & L \\
+        \hline
+        Cartella\_clinica & E & 1 & L \\
+        \hline
+        contenere & R & 120\,000 / 120\,000 = 1 & L \\  
+        \hline
+        Visita & E & 1 & L \\ 
+        \hline
+        Dimissione & R & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Aggiornamento numero pazienti correnti per colore senza ridondanza: dimissione di un paziente}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-nored}
+\end{table}
+Totale 7 accessi per aggiornamento
 
 \subsubsection{Con Ridondanza}
 Con la ridondanza il procedimento \ref{tab:accessi-lettura-gravita-non-red} richiede di guardare tutta la tabella Colore e
@@ -58,24 +84,29 @@ leggere il totale.
     \caption{Numero pazienti correnti per colore con ridondanza.}
     \label{tab:analisi-ridondanza-lettura-gravita-red}
 \end{table}
-Totale = 5 accessi per query.
-
-L'aggiornamento richiede semplicemente una scrittura su colore ogni volta che
-viene aggiunto un triage e un'altra scrittura quando viene fatta una dimissione.
-Nella seguente tabella sono considerate sommate entrambe le situazioni.
+Totale = 5 accessi per query.\newline
+La ridondanza però va ad alterare anche i costi di aggiornamento.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Visita & E & 1 & S \\
+        Paziente & E & 1 & L \\
         \hline
-        Contenere & R & 1 & S \\
+        registrato & R & 1 & L \\
+        \hline
+        Cartella\_clinica & E & 1 & L \\    
+        \hline
+        Contenere & R & 1 & S \\    
+        \hline
+        Visita & E & 1 & S \\
         \hline
         valutata tramite & R & 1 & S \\
         \hline
         Triage & E & 1 & S \\
+        \hline
+        Effettuare & R & 1 & S \\
         \hline
         gravita & R & 1 & S \\
         \hline
@@ -87,7 +118,7 @@ Nella seguente tabella sono considerate sommate entrambe le situazioni.
     \caption{Aggiornamento numero pazienti correnti per colore con ridondanza: Registrazione nuova visita}
     \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
 \end{table}
-Totale = 13 accessi per aggiornamento
+Totale = 18 accessi per aggiornamento
 
 \begin{table}[H]
     \centering
@@ -95,9 +126,17 @@ Totale = 13 accessi per aggiornamento
         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
-        Dimissione & R & 1 & S \\
+        Paziente & E & 1 & L \\
+        \hline
+        registrato & R & 1 & L \\
+        \hline
+        Cartella\_clinica & E & 1 & L \\
+        \hline
+        contenere & R & 120\,000 / 120\,000 = 1 & L \\ 
         \hline
         Visita & E & 1 & L \\
+        \hline
+        Dimissione & R & 1 & S \\
         \hline
         valutata tramite & R & 1 & L \\
         \hline
@@ -113,14 +152,50 @@ Totale = 13 accessi per aggiornamento
     \caption{Aggiornamento numero pazienti correnti per colore con ridondanza: dimissione di un paziente}
     \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
 \end{table}
-Totale = 9 accessi per aggiornamento.
+Totale = 13 accessi per aggiornamento.
 
 \subsubsection{Conclusione}
+Guardando la tabella dei volumi vediamo che in 2 anni sono state svolte 150\,000 visite, quindi circa 200 visite
+al giorno. Conseguentemente, le dimissioni saranno anche esse circa 200 al giorno.\newline
+\emph{Senza ridondanza}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
+        \hline
+        Affluenza persone per codice & 300\,800 & 96  & 28\,877\,000 \\
+        \hline
+        Registrazione nuova visita & 15 & 200 & 3\,000 \\
+        \hline
+        Dimissione paziente & 7 & 200 & 1\,400 \\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni senza ridondanza}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+\end{table}
+Totale = 28\,881\,400\newline
+\emph{Con ridondanza}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
+        \hline
+        Affluenza persone per codice & 5 & 96  & 480 \\
+        \hline
+        Registrazione nuova visita & 18 & 200 & 3\,600 \\
+        \hline
+        Dimissione paziente & 13 & 200 & 2\,600 \\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni con ridondanza}
+    \label{tab:analisi-ridondanza-aggiornamento-gravita-red}
+\end{table}
+Totale = 6\,680\newline
+
 Si decide di implementare la ridondanza a causa della maggiore efficienza che
-garantisce (27 accessi totali fra aggiornamenti e query contro 300 000 ca).
-\todo{ricalcolare tenendo conto della frequenza}
-
-
+garantisce.
 
 
 
@@ -143,9 +218,7 @@ nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiun
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
-        \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-        \hline
+         \hline
         \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
         \hline
         Somministrazione (GR, ML o Unitaria) & E & 1 & S \\
@@ -201,7 +274,9 @@ vede in \ref{tab:accessi-media-consumo-reparto}
 \emph{Con ridondanza}\newline
 Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
 ci basta accedere all' associazione reparto\_confezione dato un determinato reparto e
-leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
+leggerne la quantita' utilizzata, e usare questo valore per i calcoli.\newline
+Il volume di "reparto confezione" è stimato essere di 60000 unità, una per ogni coppia reparto - confezione. 
+Realisticamente parlando il volume sarà un minore perchè un reparto non avrà mai usato tutti un farmaco per ogni tipo di confezione.  
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -210,33 +285,35 @@ leggerne la quantita' utilizzata, e usare questo valore per i calcoli.
         \hline
         Reparto & E & 12 & L \\
         \hline
-        reparto confezione & R & 5000 & L \\
+        reparto confezione & R & 60000 & L \\
         \hline
-        Confezione & E & 5000 & L \\
+        Confezione & E & 60000 & L \\
         \hline
     \end{tabular}
     \caption{Accessi per media consumo di ogni farmaco per ogni reparto con ridondanza.}
     \label{tab:accessi-media-consumo-reparto-red}
 \end{table}
-Totale $\simeq 10\,000$ accessi per query.
+Totale $\simeq 120\,000$ accessi per query.
 
 \todo{Valutare frequenza}
-\todo{Continuare correzione da qui}
+\todo{Scrivere che ora il calcolo non è più assoluto ma approssimato?}
 
 
-\subsection{Richieste farmaci non ancora completate}
-Abbiamo deciso di aggiungere un collegamento diretto tra consegna reparto e
-confezione con il parametro quantita.
+\subsection{Confezioni in consegna reparto}
+Abbiamo deciso di aggiungere un' associazione tra consegna reparto e
+confezione con un parametro quantità.
+
+Questa ridondanza ci viene utile per la query \ref{sec:richieste-incomplete}\newline
 \subsubsection{Senza ridondanza}
 Senza ridondanza abbiamo un numero di accessi di $\simeq 51\,000$, vedi \ref{tab:accessi-visualizzazione-richieste-non-completate}.
-Per aggiornamento basta aggiungere le varie entita' e relazioni senza dover
-aggiornare nessun parametro particolare.
 
 \subsubsection{Con ridondanza}
-Con la ridondanza la prima parte rimane invariata, mente per vedere quante
-confezioni sono state ricevute non leggo piu' le unita' fisiche ma leggo
-direttamente le quantita' di confezioni nelle consegne reparto.
-\todo{check this values}
+Con la ridondanza la prima parte rimane invariata, mente per vedere quante unità per
+confezione sono state ricevute non leggo piu' le unita' fisiche ma leggo
+direttamente le quantita' di confezioni dall'associazione "confezioni in consegna".\newline
+È stato stimato che ogni consegna\_reparto, contiene unità fisiche che fanno riferimento a circa 12 diverse confezioni.
+Perciò il volume di "confezioni in consegna" è di 1300 * 12 = $\simeq 15\,000$
+\todo{check this description}
 % Non mi tornano gil accessi a multidose, flacone e contenitore, come fanno ad
 % essere cosi tante se ci sono 1700 richieste di confezioni, in totale dovrei
 % guardare 1700 confezioni no?? 
@@ -250,15 +327,15 @@ direttamente le quantita' di confezioni nelle consegne reparto.
         \hline
         Di confezioni & R & 1\,700 & L \\
         \hline
+        Confezioni & E & 1\,700 & L \\
+        \hline
         Soddisfatta con consegne & R & 300 & L \\
         \hline
         Consegna reparto & R & 300 & L \\
         \hline
-        MULTIDOSE & E & 15\,000 + 3\,500 & L \\
+        confezioni in consegna & R & 3\,600 & L \\
         \hline
-        FLACONE & E & 7\,500 + 1\,750 & L \\
-        \hline
-        CONTENITORE & E & 7\,500 + 1\,750 & L \\
+        Confezione & R & 3\,600 & L \\
         \hline
     \end{tabular}
     \caption{Accessi per richieste farmaci non ancora completate.}
