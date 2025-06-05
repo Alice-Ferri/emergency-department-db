@@ -25,6 +25,12 @@ class Specializzazione(models.Model):
     def __str__(self):
         return self.nome
 
+class Reparto(models.Model):
+    nome = models.CharField(max_length=100, unique=True)
+
+    def __str__(self):
+        return self.nome
+
 class Medico(models.Model):
     nome = models.CharField(max_length=50)
     cognome = models.CharField(max_length=50)
@@ -223,3 +229,14 @@ class Somministrazione(models.Model):
 
     def __str__(self):
         return f"Somministrazione {self.unita_fisica.id_unita} - {self.procedura.nome}"
+
+
+class RichiestaEsplicitaFarmaci(models.Model):
+    medico = models.ForeignKey(Medico, on_delete=models.CASCADE, related_name='richieste_farmaci')
+    data_ora = models.DateTimeField()
+
+
+class DiConfezioni(models.Model):
+    richiesta = models.ForeignKey(RichiestaEsplicitaFarmaci, on_delete=models.CASCADE, related_name='di_confezioni')
+    confezione = models.ForeignKey(Confezione, on_delete=models.CASCADE, related_name='di_confezioni')
+    quantita = models.PositiveIntegerField()

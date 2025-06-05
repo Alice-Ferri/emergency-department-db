@@ -18,5 +18,8 @@ admin.site.register(ProceduraTerapeutica)
 admin.site.register(PrescrizioneEsame)
 admin.site.register(Visita)
 admin.site.register(CartellaClinica)
-
+admin.site.register(Reparto)
+admin.site.register(Ordine)
+admin.site.register(RichiestaEsplicitaFarmaci)
+admin.site.register(DiConfezioni)
 

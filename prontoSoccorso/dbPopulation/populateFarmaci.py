@@ -1,6 +1,11 @@
 import os
 import django
 import sys
+
+# Setup Django
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
+django.setup()
 from app.models import Farmaco, Formato, Confezione
 
 def run():
@@ -72,8 +77,4 @@ def run():
     print("✅ Farmaci, formati e confezioni caricati. Le unità fisiche saranno generate solo dagli ordini chiusi.")
 
 if __name__ == "__main__":
-    # Setup Django
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
-    django.setup()
     run()

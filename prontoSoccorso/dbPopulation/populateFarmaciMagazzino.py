@@ -5,6 +5,11 @@ import django
 from datetime import datetime, timedelta
 from django.utils import timezone
 
+# Setup Django
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
+django.setup()
+
 from app.models import Magazziniere, Ordine, OrdineConfezione, Confezione, UnitaFisica
 
 def run():
@@ -74,9 +79,4 @@ def run():
     print("✅ Ordini popolati con unità fisiche solo se lo stato è 'chiuso'.")
 
 if __name__ == "__main__":
-
-    # Setup Django
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
-    django.setup()
     run()

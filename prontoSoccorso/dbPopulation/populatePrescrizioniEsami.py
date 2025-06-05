@@ -4,6 +4,11 @@ import random
 import django
 from datetime import timedelta
 from django.utils import timezone
+
+# Setup Django
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
+django.setup()
 from app.models import Visita, Medico, PrescrizioneEsame
 
 def run():
@@ -72,8 +77,4 @@ def run():
     print("Prescrizioni esami popolati con successo.")
 
 if __name__ == "__main__":
-    # Setup Django
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
-    django.setup()
     run()

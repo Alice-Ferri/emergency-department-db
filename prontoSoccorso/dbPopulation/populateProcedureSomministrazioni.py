@@ -4,6 +4,10 @@ import random
 import sys
 from datetime import datetime, timedelta
 
+# Setup Django
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
+django.setup()
 from app.models import Visita, Dimissione, ProceduraTerapeutica, Somministrazione, UnitaFisica, Medico, Infermiere
 
 def run():
@@ -22,8 +26,6 @@ def run():
             # Genera una data randomica tra triage e dimissione (o adesso se dimissione non presente)
             if dimissione_data and triage_data and triage_data < dimissione_data:
                 delta = dimissione_data - triage_data
-                print(dimissione_data)
-                print(triage_data)
                 seconds_offset = random.randint(60, int(delta.total_seconds()))  # almeno 1 minuto dopo il triage, 1 prima della dimissione
                 data_ora = triage_data + timedelta(seconds=seconds_offset)
             else:
@@ -53,8 +55,6 @@ def run():
                     # Genera una data randomica tra triage e dimissione (o adesso se dimissione non presente)
                     if dimissione_data and data_ora and data_ora < dimissione_data:
                         delta = dimissione_data - data_ora
-                        print(dimissione_data)
-                        print(data_ora)
                         seconds_offset = random.randint(60, int(delta.total_seconds()))  # almeno 1 minuto dopo il triage, 1 prima della dimissione
                         data_ora = data_ora + timedelta(seconds=seconds_offset)
                     else:
@@ -77,9 +77,4 @@ def run():
     print(f"💉 {num_somministrazioni} somministrazioni associate a visite con dimissione.")
 
 if __name__ == "__main__":
-
-    # Setup Django
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'prontoSoccorso.settings')
-    django.setup()
     run()
