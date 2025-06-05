@@ -22,4 +22,4 @@ admin.site.register(Reparto)
 admin.site.register(Ordine)
 admin.site.register(RichiestaEsplicitaFarmaci)
 admin.site.register(DiConfezioni)
-
+admin.site.register(ConsegnaReparto)

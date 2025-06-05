@@ -453,10 +453,11 @@ che non hanno più bisogno di essere ricontrollate. Si stima che in un dato mome
 \end{table}
 Totale = 512 accessi\newline
 La seconda parte della query invece rimane invariata.\newline
-Totale costo della query = 512 + 115\,000 = 115\,512 accessi
-\emph{Inserimento di una nuova consegna_reparto per una richiesta esplicita di farmaci}\newline
+Totale costo della query = 512 + 115\,000 = 115\,512 accessi\newline
+\emph{Inserimento di una nuova consegna\_reparto per una richiesta esplicita di farmaci}\newline
 Con la ridondanza l'operazione di inserimento di una consegna deve anche controllare se la richiesta è stata completata. Dopo aver fatto 
-l'inserimento reperisco tutte le consegne\_reparto per quella richiesta e confronto le confezioni consegnate con quelle richieste\newline
+l'inserimento reperisco tutte le consegne\_reparto per quella richiesta e confronto le confezioni consegnate con quelle richieste. Se non
+rimangono confezioni da consegnare per quella richiesta la posso contrassegnare come completata\newline
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -474,118 +475,91 @@ l'inserimento reperisco tutte le consegne\_reparto per quella richiesta e confro
         soddisfatta con consegne & A & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Accessi per inserimento di una nuova consegna reparto associata a una richiesta esplicita di farmaci, caso di aggiornamento dell'attributo completata}
+    \caption{Aggiunta della consegna}
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        richiesta esplcita farmaci & E & 1 & L \\
+        \hline
+        di confezioni & A & 1700 / 300 = 6 & L \\
+        \hline
+        multiutilizzo & E & 3 & L \\
+        \hline
+        contenitore & E & 2 & L \\ 
+        \hline
+        flacone & E & 1 & L \\
+        \hline
+        soddisfatta con consegne & A & 1 & L \\
+        \hline
+        consegna\_reparto & E & 1 & L \\
+        \hline
+        consegnate a & A & 30\,000 / 1\,300 = 23 & L \\
+        \hline
+        multiutilizzo fisico & E & 12 & L \\
+        \hline
+        flacone fisico & E & 6 & L \\
+        \hline
+        contenitore fisico & E & 5 & L \\
+        \hline
+        multiutilizzo fisico & A & 12 & L \\
+        \hline
+        flacone fisico & A & 6 & L \\
+        \hline
+        contenitore fisico & A & 5 & L \\
+        \hline
+        multiutilizzo & E & 12 & L \\
+        \hline
+        contenitore & E & 6 & L \\ 
+        \hline
+        flacone & E & 5 & L \\
+        \hline
+        richiesta esplcita farmaci & E & 1 & L \\
+        \hline 
+        richiesta esplcita farmaci & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Controllo e aggiornamento della ridondanza}
     \label{tab:accessi-nuova-consegna-reparto-red}
 \end{table}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\subsection{Confezioni in consegna reparto}
-Abbiamo deciso di aggiungere un' associazione tra consegna reparto e
-confezione con un parametro quantità.
-
-Questa ridondanza ci viene utile per la query \ref{sec:richieste-incomplete}\newline
-\subsubsection{Senza ridondanza}
-Senza ridondanza abbiamo un numero di accessi di $\simeq 32\,000$, vedi \ref{tab:accessi-visualizzazione-richieste-non-completate}.
-
-\subsubsection{Con ridondanza}
-Con la ridondanza la prima parte rimane invariata, mente per vedere quante unità per
-confezione sono state ricevute non leggo piu' le unita' fisiche ma leggo
-direttamente le quantita' di confezioni dall'associazione "confezioni in consegna".\newline
-È stato stimato che ogni consegna\_reparto, contiene unità fisiche che fanno riferimento a circa 12 diverse confezioni.
-Perciò il volume di "confezioni in consegna" è di 1300 * 12 = $\simeq 15\,000$
-\todo{check this description}
-% Non mi tornano gil accessi a multidose, flacone e contenitore, come fanno ad
-% essere cosi tante se ci sono 1700 richieste di confezioni, in totale dovrei
-% guardare 1700 confezioni no?? 
+Totale = 164 accessi per query\newline
+\subsubsection{Conclusione}
+\emph{Senza ridondanza}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
         \hline
-        Richiesta esplicita farmaci & E & 300 & L \\
+        visualizzare le richieste di farmaci incomplete & 32\,000 & 1 & 32\,000 \\
         \hline
-        Di confezioni & R & 1\,700 & L \\
+        visualizzare le richieste di farmaci completamente soddisfabili & 147\,000 & 1 & 147\,000 \\
         \hline
-        Confezioni & E & 1\,700 & L \\
-        \hline
-        Soddisfatta con consegne & R & 300 & L \\
-        \hline
-        Consegna reparto & R & 300 & L \\
-        \hline
-        confezioni in consegna & R & 3\,600 & L \\
-        \hline
-        Confezione & R & 3\,600 & L \\
+        inserimento nuova consegna & 54 & 2 & 108 \\
         \hline
     \end{tabular}
-    \caption{Accessi per richieste farmaci non ancora completate.}
-    \label{tab:accessi-richieste-farmaci-non-completate-red}
+    \caption{Costo operazioni senza ridondanza}
+    \label{tab:costo-nonridondanza-richieste-completate}
 \end{table}
-Totale $\simeq 40\,000$ accessi per query.
-
-\subsection{Richieste farmaci completamente soddisfabili}
-Questa query come visto in precedenza e' molto simile alla visualizzazione delle
-richieste non ancora completate quindi il numero di accessi dopo l'aggiunta di
-ridondanze e' uguale a \ref{tab:accessi-richieste-farmaci-non-completate-red}.
-
-\subsection{Quantita' disponibile in magazzino per confezione}
-Per migliorare l'efficienza di questa query abbiamo deciso di aggiungere una
-relazione tra Consegna Reparto e Confezione con il parametro quantita e un
-parametro quantita' all'interno di Confezione che rappresenta il numero totale
-di confezioni acquistate.
-\todo{pensare ad aggiornamento per questa ridondanza}
-
-\subsubsection{Senza ridondanza}
-Senza ridondanza abbiamo un numero di accessi di $\simeq 115\,000$, vedi \ref{tab:accessi-confezioni-magazzino}.
-Per aggiornamento basta aggiungere le varie entita' e relazioni senza dover
-aggiornare nessun parametro particolare.
-
-\subsubsection{Con ridondanza}
-Con le ridondanze per contare il numero di confezioni disponibili nel magazzino
-basta fare la differenza tra la quantita' in confezione e la somma delle
-quantita' delle consegne reparto.
-
+Totale = 179\,108 accessi al giorno\newline
+\emph{Con ridondanza}\newline
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
-        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
         \hline
-        Confezione & E & 5000 & L \\
+        visualizzare le richieste di farmaci incomplete & 300 & 1 & 300 \\
         \hline
-        Confezione Consegna Reparto & R & $\sim 2500$ & L \\
-        % Ogni reparto ha 1300 / 12 consegne e nel caso peggiore ogni consegna
-        % e' collegata a 30000 / 1300 confezioni (~23 numero di unita' fisiche
-        % associate a una consegna, nel caso peggiore sono tutte confezioni diverse).
+        visualizzare le richieste di farmaci completamente soddisfabili & 115\,512 & 1 & 115\,512 \\
+        \hline
+        inserimento nuova consegna & 164 & 2 & 328 \\
         \hline
     \end{tabular}
-    \caption{Numero pazienti correnti per colore con ridondanza.}
-    \label{tab:analisi-ridondanza-confezioni-magazzino-red}
+    \caption{Costo operazioni con ridondanza}
+    \label{tab:costo-ridondanza-richieste-completate}
 \end{table}
-Totale $\simeq 7500$ accessi.
+Totale = 116\,140 accessi al giorno\newline
+
+Si decide di mantenere la ridondanza.
