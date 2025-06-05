@@ -39,6 +39,31 @@ def lista_medici(request):
     medici = Medico.objects.prefetch_related('specializzazioni').all()
     return render(request, 'medico/lista.html', {'medici': medici})
 
+def lista_infermieri(request):
+    # Recupera tutti i medici, prefetch delle specializzazioni per ottimizzare le query
+    infermieri = Infermiere.objects.all()
+    return render(request, 'infermiere/lista.html', {'infermieri': infermieri})
+
+def lista_tecnici(request):
+    # Recupera tutti i medici, prefetch delle specializzazioni per ottimizzare le query
+    medici = Tecnico.objects.prefetch_related('specializzazioni').all()
+    return render(request, 'tecnico/lista.html', {'tecnici': medici})
+
+def turni_medico(request, medico_id):
+    medico = get_object_or_404(Medico, pk=medico_id)
+    turni = medico.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    return render(request, 'medico/turni.html', {'medico': medico, 'turni': turni})
+
+def turni_infermiere(request, infermiere_id):
+    infermiere = get_object_or_404(Infermiere, pk=infermiere_id)
+    turni = infermiere.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    return render(request, 'infermiere/turni.html', {'infermiere': infermiere, 'turni': turni})
+
+def turni_tecnico(request, tecnico_id):
+    tecnico = get_object_or_404(Medico, pk=tecnico_id)
+    turni = tecnico.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    return render(request, 'tecnico/turni.html', {'tecnico': tecnico, 'turni': turni})
+
 def pazienti_per_gravita(request):
     # Filtra visite senza dimissioni
     visite_senza_diagnosi = Visita.objects.filter(dimissione__isnull=True)

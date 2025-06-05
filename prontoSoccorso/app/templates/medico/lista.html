@@ -29,7 +29,7 @@
         </thead>
         <tbody>
             {% for medico in medici %}
-            <tr>
+            <tr style="cursor:pointer;" onclick="window.location.href='{% url 'turni_medico' medico.id %}'">
               <td>{{ medico.nome }}</td>
               <td>{{ medico.cognome }}</td>
               <td>{{ medico.codice_fiscale }}</td>

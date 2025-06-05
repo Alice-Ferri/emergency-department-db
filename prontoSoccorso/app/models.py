@@ -240,3 +240,28 @@ class DiConfezioni(models.Model):
     richiesta = models.ForeignKey(RichiestaEsplicitaFarmaci, on_delete=models.CASCADE, related_name='di_confezioni')
     confezione = models.ForeignKey(Confezione, on_delete=models.CASCADE, related_name='di_confezioni')
     quantita = models.PositiveIntegerField()
+
+class Turno(models.Model):
+    GIORNI_SETTIMANA = [
+        ('Lun', 'Lunedì'),
+        ('Mar', 'Martedì'),
+        ('Mer', 'Mercoledì'),
+        ('Gio', 'Giovedì'),
+        ('Ven', 'Venerdì'),
+        ('Sab', 'Sabato'),
+        ('Dom', 'Domenica'),
+    ]
+    giorno = models.CharField(max_length=3, choices=GIORNI_SETTIMANA)
+    ora_inizio = models.TimeField()
+    ora_fine = models.TimeField()
+
+    reparto = models.ForeignKey('Reparto', on_delete=models.CASCADE, related_name='turni')
+
+    # Si puo' controllare solo lato applicativo che effettivamente solo uno del personale sia assegnato.
+    medico = models.ForeignKey('Medico', on_delete=models.CASCADE, related_name='turni', null=True, blank=True)
+    infermiere = models.ForeignKey('Infermiere', on_delete=models.CASCADE, related_name='turni', null=True, blank=True)
+    tecnico = models.ForeignKey('Tecnico', on_delete=models.CASCADE, related_name='turni', null=True, blank=True)
+
+    def __str__(self):
+        assegnato_a = self.medico or self.infermiere or self.tecnico
+        return f"{self.giorno} {self.ora_inizio} - {self.ora_fine} - {assegnato_a} - {self.reparto}"

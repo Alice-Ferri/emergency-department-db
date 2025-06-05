@@ -25,6 +25,11 @@ urlpatterns = [
     path('pazienti/', views.lista_pazienti, name='lista_pazienti'),
     path('pazienti/<int:paziente_id>/', views.dettaglio_cartella, name='dettaglio_cartella'),
     path('medici/', views.lista_medici, name='lista_medici'),
+    path('tecnici/', views.lista_tecnici, name='lista_tecnici'),
+    path('infermieri/', views.lista_infermieri, name='lista_infermieri'),
+    path('medici/<int:medico_id>/turni/', views.turni_medico, name='turni_medico'),
+    path('infermieri/<int:infermiere_id>/turni/', views.turni_infermiere, name='turni_infermiere'),
+    path('tecnici/<int:tecnico_id>/turni/', views.turni_tecnico, name='turni_tecnico'),
     path('pazienti-in-pronto-soccorso/', views.pazienti_per_gravita, name='pazienti_per_gravita'),
     path('farmaci/struttura/', views.struttura_farmaci, name='struttura_farmaci'),
 ]

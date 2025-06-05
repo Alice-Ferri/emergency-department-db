@@ -17,6 +17,9 @@ from populatePrescrizioniEsami import run as populatePrescrizioniEsami
 from populateProcedureSomministrazioni import run as populateProcedureSomministrazioni
 from populateSpecializzazioni import run as populateSpecializzazioni
 from populateReparti import run as populateReparti
+from populateRichiesteEsplicite import run as populateRichiesteEsplicite
+from populateTurni import run as populateTurni
+from populateTecnici import run as populateTecnici
 
 
 if __name__ == "__main__":
@@ -24,6 +27,8 @@ if __name__ == "__main__":
     populateSpecializzazioni()
     populateMedici()
     populateInfermieri()
+    populateTecnici()
+    populateTurni()
     populatePazienti()
     populateFarmaci()
     populateFarmaciMagazzino()
@@ -31,3 +36,4 @@ if __name__ == "__main__":
     populateDiagnosiDimissioni()
     populatePrescrizioniEsami()
     populateProcedureSomministrazioni()
+    populateRichiesteEsplicite()

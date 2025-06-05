@@ -27,6 +27,20 @@
         </div>
 
         <div class="col-md-6">
+            <a href="{% url 'lista_infermieri' %}" class="btn btn-danger w-100">
+                Lista Infermieri
+            </a>
+            <small class="text-muted">Visualizza gli infermieri e i loro turni.</small>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'lista_tecnici' %}" class="btn btn-secondary w-100">
+                Lista Tecnici
+            </a>
+            <small class="text-muted">Visualizza i tecnici e le loro specializzazioni.</small>
+        </div>
+
+        <div class="col-md-6">
             <a href="{% url 'pazienti_per_gravita' %}" class="btn btn-warning w-100">
                 Pazienti in Pronto Soccorso
             </a>
