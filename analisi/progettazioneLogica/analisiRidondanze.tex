@@ -563,3 +563,134 @@ Totale = 179\,108 accessi al giorno\newline
 Totale = 116\,140 accessi al giorno\newline
 
 Si decide di mantenere la ridondanza.
+
+\subsection{Scatole in magazzino}
+Si è deciso di aggiungere un parametro "scatoleMagazzino" all' entità Confezione. Queste sarebbero le scatole
+di quel tipo di confezione presenti in magazzino.\newline
+
+\subsubsection{Senza ridondanza}
+La ridondanza avrebbe un effetto sulla seconda parte della query " visualizzare le richieste di farmaci
+soddisfabili", dove dobbiamo guardare la disponibilità in magazzino per le confezioni. Al momento, il costo della query è di 
+115\,512 accessi per esecuzione.\newline 
+Il costo per l'inserimento di una nuova unità fisica è il seguente:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        recapitate confezioni & A & 1 & S \\
+        \hline
+        (contenitore, flacone, multiutilizzo) fisico & A & 1 & S \\
+        \hline
+        Unità fisica & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per registrazione nuova unità fisica}
+    \label{tab:accessi-unita-fisica-nored}
+\end{table}
+Totale = 6 accessi per query\newline
+
+\subsubsection{Con ridondanza}
+Avendo la ridondanza non è più necessario contare tutte le singole unità fisiche presenti in magazzino per confezione qu(esta parte della query costava
+115\,000 accessi)
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Confezioni & E & 5\,000 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per disponibilità confezioni in magazzino}
+    \label{tab:accessi-confezioni-magazzino-red}
+\end{table}
+Totale = 5\,000 accessi per query\newline
+Combinato alla parte precedente della query (contare quante confezioni mancano per soddisfare le richieste incomplete).
+Il totale sarebbe: 5\,000 + 512 = 5\,512 accessi per query.\newline
+
+
+Il costo per aggiungere una nuova unità fisica ora comporta anche l'aggiornamento della disponibilità nel magazzino
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        recapitate confezioni & A & 1 & S \\
+        \hline
+        (contenitore, flacone, multiutilizzo) fisico & A & 1 & S \\
+        \hline
+        Unità fisica & E & 1 & S \\
+        \hline
+        Confezione & E & 1 & L \\
+        \hline
+        Confezione & E & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per aggiunta di una nuova unità fisica in magazzino}
+    \label{tab:accessi-confezioni-magazzino-red}
+\end{table}
+Totale = 9 accessi per query\newline
+
+Così come la registrazione di una nuova consegna\_reparto comporta l'aggiornamento della disponibilità in magazzino come operazione aggiuntiva
+da svolgere tutte le volte.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Unità fisica & E & 23 & L \\
+        \hline
+        (contenitore, flacone, multiutilizzo) fisico & A & 23 & L \\
+        \hline
+        Confezione & E & 23 & L \\
+        \hline
+        Confezione & E & 23 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per aggiornare disponibilità in magazzino a seguito di consegna di unità fisiche. Mediamente, una consegna\_reparto
+    comprende 23 unità fisiche}
+    \label{tab:accessi-confezioni-magazzino-red}
+\end{table}
+Totale = 115 accessi per query
+
+\subsubsection{Conclusione}
+\emph{Senza ridondanza}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
+        \hline
+        visualizzare le richieste di farmaci completamente soddisfabili & 115\,512 & 1 & 115\,512 \\
+        \hline
+        aggiungere una nuova unità fisica & 6 & 55 & 330\\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni senza ridondanza}
+    \label{tab:costo-nonridondanza-quantita-magazzino}
+\end{table}
+Totale = 115\,842 accessi al giorno\newline
+\emph{Con ridondanza}\newline
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/giorno} & \textbf{totale costo giornaliero} \\
+        \hline
+        visualizzare le richieste di farmaci completamente soddisfabili & 5\,512 & 1 & 5\,512 \\
+        \hline
+        aggiungere una nuova unità fisica & 9 & 55 & 495\\
+        \hline
+        aggiornare quantità in magazzino dopo consegna & 115 & 2 & 230 \\
+        \hline
+    \end{tabular}
+    \caption{Costo operazioni con ridondanza}
+    \label{tab:costo-ridondanza-quantita-magazzino}
+\end{table}
+Totale = 6\,237 accessi al giorno\newline
+
+Si decide di mantenere la ridondanza.
