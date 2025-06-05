@@ -236,7 +236,7 @@ vede in \ref{tab:accessi-media-consumo-reparto}
 
 
 \subsubsection{Con ridondanza}
-\emph{Inserimento di una nuova somministrazione}
+\emph{Inserimento di una nuova somministrazione}\newline
 Quando viene aggiunta una somministrazione bisogna aggiornare la quantità consumata
 dell'unita' fisica utilizzata. Inoltre, bisogna controllare se questa è uguale alla quantita' massima
 nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiungendo
@@ -366,9 +366,9 @@ esplicite di farmaci completamente soddisfabili"
 
 \subsubsection{Senza ridondanza}
 Il costo delle due query senza ridondanza è quello calcolato nella sezione 3.3. \todo{aggiungere riferimenti}
-Quindi rispettivamente 51\,000 accessi per visualizzare le richieste di farmaci incomplete e 161\,000 per visualizzare le richieste 
+Quindi rispettivamente 32\,000 accessi per visualizzare le richieste di farmaci incomplete e 147\,000 per visualizzare le richieste 
 soddisfabili.\newline
-Siccome ci tornerà utile dopo, la registrazione di una nuova consegna\_reparto associata a una richiesta esplcita ha il seguente costo:
+Di seguito è mostrato il costo per la registrazione di una nuova consegna\_reparto associata a una richiesta esplicita; ci servirà per dopo.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -405,10 +405,78 @@ Con la ridondanza possiamo limitarci a selezionare le richieste non contrassegna
         \hline
     \end{tabular}
     \caption{Accessi per visualizzazione richieste incomplete di farmaci}
-    \label{tab:accessi-creazione-consegna}
+    \label{tab:accessi-richieste-incomplete-red}
 \end{table}
-
-
+Totale = 300 accessi per query\newline
+\emph{Visualizzazione richieste
+esplicite di farmaci completamente soddisfabili}\newline
+Le operazioni da svolgere per completare la prima parte della query (contare quante unità per confezione mancano per soddisfare una data
+richiesta, da fare per tutte le richieste) rimangono invariate; tuttavia possiamo escludere a priori le richieste esplicite contrassegnate come completate,
+che non hanno più bisogno di essere ricontrollate. Si stima che in un dato momento nel pronto soccorso ci siano circa 1-2 richieste ancora incomplete.\newline
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Richiesta esplicita farmaci & E & 300 & L \\
+        \hline
+        Di confezioni & A & (1700 / 300) = $\sim 6$ * 2 = $\sim 12$ & L \\
+        \hline
+        soddisfatta con consegne & A & (300 / 300) = 1 * 2 = 2 & L \\
+        \hline
+        consegna reparto & E & 2 & L \\
+        \hline
+        consegnate a & A & (30\,000 / 1\,300) = $\sim 23$ * 2 = 46 & L \\
+        \hline
+        multiutilizzo fisico & E & 23 & L \\
+        \hline
+        flacone fisico & E & 12 & L \\
+        \hline
+        contenitore fisico & E & 11 & L \\
+        \hline
+        multiutilizzo fisico & A & 23 & L \\
+        \hline
+        flacone fisico & A & 12 & L \\
+        \hline
+        contenitore fisico & A & 11 & L \\
+        \hline
+        multidose & E & 6 + 23 = 29 & L \\
+        \hline
+        flacone & E & 3 + 12 = 15 & L \\
+        \hline
+        contenitore & E & 3 + 11 = 14 & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per visualizzazione richieste di farmaci soddisfabili}
+    \label{tab:accessi-richieste-soddisfabili-red}
+\end{table}
+Totale = 512 accessi\newline
+La seconda parte della query invece rimane invariata.\newline
+Totale costo della query = 512 + 115\,000 = 115\,512 accessi
+\emph{Inserimento di una nuova consegna_reparto per una richiesta esplicita di farmaci}\newline
+Con la ridondanza l'operazione di inserimento di una consegna deve anche controllare se la richiesta è stata completata. Dopo aver fatto 
+l'inserimento reperisco tutte le consegne\_reparto per quella richiesta e confronto le confezioni consegnate con quelle richieste\newline
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        effettua consegna & A & 1 & S \\
+        \hline
+        recapitata a & A & 1 & S \\
+        \hline
+        consegnate a & A & 30\,000 / 1\,300 = 23 & S \\
+        \hline
+        consegna\_reparto & E & 1 & S \\
+        \hline
+        soddisfatta con consegne & A & 1 & S \\
+        \hline
+    \end{tabular}
+    \caption{Accessi per inserimento di una nuova consegna reparto associata a una richiesta esplicita di farmaci, caso di aggiornamento dell'attributo completata}
+    \label{tab:accessi-nuova-consegna-reparto-red}
+\end{table}
 
 
 
@@ -443,7 +511,7 @@ confezione con un parametro quantità.
 
 Questa ridondanza ci viene utile per la query \ref{sec:richieste-incomplete}\newline
 \subsubsection{Senza ridondanza}
-Senza ridondanza abbiamo un numero di accessi di $\simeq 51\,000$, vedi \ref{tab:accessi-visualizzazione-richieste-non-completate}.
+Senza ridondanza abbiamo un numero di accessi di $\simeq 32\,000$, vedi \ref{tab:accessi-visualizzazione-richieste-non-completate}.
 
 \subsubsection{Con ridondanza}
 Con la ridondanza la prima parte rimane invariata, mente per vedere quante unità per
