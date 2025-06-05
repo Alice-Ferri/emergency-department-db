@@ -127,7 +127,14 @@ esplicita farmaci}.
 
 Multidose, flacone e contenitore li guardo 2 volte. La prima volta li leggo
 tutti da richiesta esplicita farmaci, sono le confezioni facenti parte della richiesta.
-La seconda volta leggo solo quelli specifici delle consegne associate alla richiesta.
+La seconda volta leggo solo quelli specifici delle consegne associate alla richiesta.\newline
+Ci sono delle associazioni che sono collegate alle entità padre confezione e unità fisica. Si è comunque deciso di
+riportare le sottoentità per chiarezza, cercando di mantenere le stesse proporzioni fra sottentità che si evincono dalla tabella dei volumi.
+Notiamo che:
+\begin{itemize}
+    \item di confezioni / confezione = 1\,700 / 5\,000 = 0.34 => il 34\% delle confezioni ha un'associazione di confezioni, cioè 1700 tuple
+    \item 
+\end{itemize}
 Gli accessi di volumi come consegnate a, multiutilizzo,flacone, contenitore fisico sono 
 calcolati stimando quante unità fisiche facciano parte di consegne che sono associate a richieste 
 esplicite.
@@ -139,31 +146,43 @@ esplicite.
         \hline
         Richiesta esplicita farmaci & E & 300 & L \\
         \hline
-        Di confezioni & R & 1\,700 & L \\
+        Di confezioni & A & 1\,700 & L \\
         \hline
-        Soddisfatta con consegne & R & 300 & L \\
+        MULTIDOSE & E & 850 & L \\
         \hline
-        Consegna reparto & R & 300 & L \\
+        FLACONE & E & 425 & L \\
         \hline
-        Consegnate a & R & 7\,000 & L \\
+        CONTENITORE & E & 425 & L \\
         \hline
-        multiutilizzo fisico & R & 3\,500 & L \\
+        Soddisfatta con consegne & A & 300 & L \\
         \hline
-        flacone fisico & R & 1\,750 & L \\
+        Consegna reparto & A & 300 & L \\
         \hline
-        contenitore fisico & R & 1\,750 & L \\
+        Consegnate a & A & 30\,000 / 1\,300 = 23 * 300 = 7\,000 & L \\
         \hline
-        MULTIDOSE & E & 15\,000 + 3\,500 & L \\
+        multiutilizzo fisico & E & 3\,500 & L \\
         \hline
-        FLACONE & E & 7\,500 + 1\,750 & L \\
+        flacone fisico & E & 1\,750 & L \\
         \hline
-        CONTENITORE & E & 7\,500 + 1\,750 & L \\
+        contenitore fisico & E & 1\,750 & L \\
+        \hline
+        multiutilizzo fisico & A & 3\,500 & L \\
+        \hline
+        flacone fisico & A & 1\,750 & L \\
+        \hline
+        contenitore fisico & A & 1\,750 & L \\
+        \hline
+        MULTIDOSE & E & 3\,500 & L \\
+        \hline
+        FLACONE & E & 1\,750 & L \\
+        \hline
+        CONTENITORE & E & 1\,750 & L \\
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
     \label{tab:accessi-visualizzazione-richieste-non-completate}
 \end{table}
-Totale $ \simeq 51\,000$  accessi per query.
+Totale $ \simeq 32\,000$  accessi per query.
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
 Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
@@ -204,7 +223,7 @@ Raggruppiamo per confezione e contiamo le occorrenze.\newline
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili2.png}
     \caption{Schema di navigazione per contare disponibilità in magazzino per confezione. Lo schema mostra il percorso da seguire per calcolare
-    la disponibilità di una generica confezione. Come dice il testo possiamo ottimizzare il processo calcolando solo la disponibilità delle confezioni che ci servono}
+    la disponibilità di una generica confezione.}
     \label{nav:disponibilita-per-confezione-magazzino}
 \end{figure}
 
@@ -231,12 +250,11 @@ Totale 115\,000 accessi\newline
 \subsubsection{Controllare disponibilità}
 Associamo a ogni confezione per ogni richiesta esplicita la quantità rimasta in magazzino e verifichiamo se quest'ultima è maggiore
 della quantità necessaria per quella specifica confezione. Se per tutte le confezioni ancora da soddisfare per una richiesta la quantità
-in magazzino è soddisfabile allora la richiesta è soddisfabile.\newline
-\smallskip
+in magazzino è maggiore di quella richiesta allora la richiesta esplicita è soddisfabile.\smallskip\newline
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione\newline
 
-Totale = 51\,000 + 115\,000 = 161\,000 accessi per query
+Totale = 32\,000 + 115\,000 = 161\,000 accessi per query
 
 
 
