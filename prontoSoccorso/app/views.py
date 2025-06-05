@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import *
-from django.db.models import Count, Prefetch
+from django.db.models import Count, Prefetch, Case, When, Value, IntegerField
 
 def home(request):
     return render(request, 'home.html')
@@ -49,19 +49,33 @@ def lista_tecnici(request):
     medici = Tecnico.objects.prefetch_related('specializzazioni').all()
     return render(request, 'tecnico/lista.html', {'tecnici': medici})
 
+GIORNI_ORDINE = {
+    'Lun': 1,
+    'Mar': 2,
+    'Mer': 3,
+    'Gio': 4,
+    'Ven': 5,
+    'Sab': 6,
+    'Dom': 7,
+}
+ordine_giorni = Case(
+    *[When(giorno=key, then=Value(val)) for key, val in GIORNI_ORDINE.items()],
+    output_field=IntegerField()
+)
+
 def turni_medico(request, medico_id):
     medico = get_object_or_404(Medico, pk=medico_id)
-    turni = medico.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    turni = medico.turni.select_related('reparto').annotate(ordine_giorno=ordine_giorni).order_by('ordine_giorno', 'ora_inizio')
     return render(request, 'medico/turni.html', {'medico': medico, 'turni': turni})
 
 def turni_infermiere(request, infermiere_id):
     infermiere = get_object_or_404(Infermiere, pk=infermiere_id)
-    turni = infermiere.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    turni = infermiere.turni.select_related('reparto').annotate(ordine_giorno=ordine_giorni).order_by('ordine_giorno', 'ora_inizio')
     return render(request, 'infermiere/turni.html', {'infermiere': infermiere, 'turni': turni})
 
 def turni_tecnico(request, tecnico_id):
     tecnico = get_object_or_404(Medico, pk=tecnico_id)
-    turni = tecnico.turni.select_related('reparto').all().order_by('giorno', 'ora_inizio')
+    turni = tecnico.turni.select_related('reparto').annotate(ordine_giorno=ordine_giorni).order_by('ordine_giorno', 'ora_inizio')
     return render(request, 'tecnico/turni.html', {'tecnico': tecnico, 'turni': turni})
 
 def pazienti_per_gravita(request):

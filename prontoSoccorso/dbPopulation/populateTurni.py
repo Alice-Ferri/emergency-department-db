@@ -26,9 +26,12 @@ def run():
 
     def assegna_turni(personale, ruolo):
         for persona in personale:
-            num_turni = random.randint(2, 5)
-            for _ in range(num_turni):
-                giorno = random.choice(giorni)
+            skip = random.randint(0, 6)
+            for i in range(7):
+                # 6 turni a settimana
+                if i == skip:
+                    continue
+                giorno = giorni[i]
                 ora_inizio, ora_fine = random.choice(fasce_orarie)
                 reparto = random.choice(reparti)
 

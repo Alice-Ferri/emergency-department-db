@@ -17,3 +17,6 @@ def deleteVisiteTriage():
     Visita.objects.all().delete()
 
     print(f"🗑️ {visite_da_eliminare} visite (e relativi triage) eliminate con successo.")
+
+if __name__ == "__main__":
+    deleteVisiteTriage()
