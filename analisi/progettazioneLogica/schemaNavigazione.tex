@@ -112,13 +112,12 @@ Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, 
 Non è riportato alcun calcolo del costo nè schema di navigazione
 
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}\label{sec:richieste-incomplete}
-Le richieste non ancora completate sono richieste per le quali la somma delle
+Le richieste non ancora completate sono richieste per le quali, per ogni confezione richiesta, la somma delle
 unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
 \texttt{richiesta di farmaco} si accede a tutte le \texttt{consegne reparto} associate e
-da li' si contano tutte le \texttt{unita' fisiche} e si confronta questo numero
-con la quantita' di \texttt{confezioni} richieste nella \texttt{richiesta
+da li' si contano tutte le \texttt{unita' fisiche} raggruppando per \texttt{Confezione}. Si confronta questo numero
+con la quantita' di \texttt{unità fisiche} per \texttt{confezione} nella \texttt{richiesta
 esplicita farmaci}.
-\todo{riscrivere}
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
@@ -130,10 +129,10 @@ Multidose, flacone e contenitore li guardo 2 volte. La prima volta li leggo
 tutti da richiesta esplicita farmaci, sono le confezioni facenti parte della richiesta.
 La seconda volta leggo solo quelli specifici delle consegne associate alla richiesta.\newline
 Ci sono delle associazioni che sono collegate alle entità padre confezione e unità fisica. Si è comunque deciso di
-riportare le sottoentità per chiarezza, cercando di mantenere le stesse proporzioni fra sottentità che si evincono dalla tabella dei volumi.
-Notiamo che:
+riportare le sottoentità per chiarezza, cercando di mantenere le stesse proporzioni fra sottentità che si evincono dalla tabella dei volumi.\newline
+Notiamo anche che:
 \begin{itemize}
-    \item di confezioni / confezione = 1\,700 / 5\,000 = 0.34 => il 34\% delle confezioni ha un'associazione di confezioni, cioè 1700 tuple
+    \item il rapprto di confezioni / confezione = 1\,700 / 5\,000 = 0.34 =\> il 34\% delle confezioni ha un'associazione di confezioni, cioè 1700 tuple
     \item 
 \end{itemize}
 Gli accessi di volumi come consegnate a, multiutilizzo,flacone, contenitore fisico sono 
@@ -263,8 +262,13 @@ Totale = 32\,000 + 115\,000 = 161\,000 accessi per query
 Per visualizzare i turni di uno specifico membro del personale si devono
 filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.\newline
 Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/schemi_navigazione/turni.png}
+    \caption{Schema di navigazione per ricavare i turni di un membro del personale sanitario}
+    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
+\end{figure}
 \subsubsection{Tabella degli accessi}
-\todo{Check turni value}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -286,9 +290,6 @@ Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
     \label{tab:accessi-visualizzazione-turni}
 \end{table}
 Totale = 29 accessi per query.
-
-\todo{Schema navigazione}
-
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
 si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
