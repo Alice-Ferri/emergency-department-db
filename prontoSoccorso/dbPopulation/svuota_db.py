@@ -1,6 +1,7 @@
 import os
 import django
 import sys
+import shutil
 
 # Setup Django
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -15,8 +16,24 @@ from app.models import (
     Reparto, Specializzazione, Confezione, Formato, Farmaco
 )
 
+def elimina_file_referti():
+    print("🗑️ Eliminazione file referti...")
+    for esame in PrescrizioneEsame.objects.all():
+        if esame.referto and esame.referto.name and esame.referto.storage.exists(esame.referto.name):
+            try:
+                esame.referto.delete(save=False)
+            except Exception as e:
+                print(f"Errore nell'eliminazione di {esame.referto.name}: {e}")
+    
+    # Rimuove la directory 'media/referti/' se esiste
+    referti_dir = os.path.join("media", "referti")
+    if os.path.exists(referti_dir):
+        shutil.rmtree(referti_dir, ignore_errors=True)
+
 def run():
     print("❗ Eliminazione dati in corso...")
+
+    elimina_file_referti()
 
     # Ordine importante: dai figli ai genitori
     Somministrazione.objects.all().delete()
@@ -54,7 +71,7 @@ def run():
 
     Magazziniere.objects.all().delete()
 
-    print("✅ Tutti i dati sono stati eliminati.")
+    print("✅ Tutti i dati e i file referti sono stati eliminati.")
 
 if __name__ == '__main__':
     run()

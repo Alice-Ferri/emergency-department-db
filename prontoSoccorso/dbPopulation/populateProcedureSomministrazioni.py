@@ -19,7 +19,7 @@ def run():
     num_somministrazioni = 0
 
     for visita in visite:
-        if (not hasattr(visita, 'dimissione') and random.random() < .7) or hasattr(visita, 'dimissione'):
+        if (hasattr(visita, 'dimissione') or random.random() < .7):
             medico = random.choice(Medico.objects.all())
             triage_data = visita.data_ingresso
             dimissione_data = visita.dimissione.data if hasattr(visita, 'dimissione') else None
