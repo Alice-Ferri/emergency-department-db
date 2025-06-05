@@ -34,6 +34,7 @@ urlpatterns = [
     path('farmaci/struttura/', views.struttura_farmaci, name='struttura_farmaci'),
     path('richieste-esplicite/', views.lista_richieste_esplicite, name='lista_richieste_esplicite'),
     path('richiesta-esplicita/<int:pk>/', views.dettaglio_richiesta_esplicita, name='dettaglio_richiesta_esplicita'),
+    path('richieste/non_soddisfatte/', views.richieste_non_soddisfatte, name='richieste_non_soddisfatte'),
 ]
 
 # Questo non si dovrebbe fare e puo risultare lento, ci vorrebbe un web server dedicato

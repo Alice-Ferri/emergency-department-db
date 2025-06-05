@@ -17,16 +17,29 @@ def run():
     magazzinieri = list(Magazziniere.objects.all())
     reparti = list(Reparto.objects.all())
     richieste = list(RichiestaEsplicitaFarmaci.objects.all())
-    unita_disponibili = list(UnitaFisica.objects.filter(consegna_reparto__isnull=True, esaurita=False))
+    unita_disponibili_base = list(UnitaFisica.objects.filter(consegna_reparto__isnull=True, esaurita=False))
 
-    if not magazzinieri or not reparti or not unita_disponibili:
+    if not magazzinieri or not reparti or not unita_disponibili_base:
         print("⚠️  Dati insufficienti per generare le consegne.")
         return
 
-    for _ in range(5):  # Genera 5 consegne
+    for _ in range(10):
         magazziniere = random.choice(magazzinieri)
         reparto = random.choice(reparti)
         richiesta = random.choice(richieste) if random.random() < 0.5 else None
+
+        # Se la consegna è per una richiesta esplicita, limita le unità a quelle delle confezioni richieste
+        if richiesta:
+            confezioni_richieste = richiesta.di_confezioni.values_list('confezione_id', flat=True)
+            unita_filtrate = [u for u in unita_disponibili_base if u.confezione_id in confezioni_richieste]
+        else:
+            unita_filtrate = unita_disponibili_base[:]
+
+        if not unita_filtrate:
+            print("⛔ Nessuna unità adatta disponibile per questa consegna.")
+            continue
+
+        unita_per_consegna = random.sample(unita_filtrate, min(3, len(unita_filtrate)))
 
         consegna = ConsegnaReparto.objects.create(
             magazziniere=magazziniere,
@@ -34,14 +47,13 @@ def run():
             richiesta_esplicita=richiesta
         )
 
-        # Assegna da 1 a 3 unità fisiche non ancora consegnate
-        unita_per_consegna = random.sample(unita_disponibili, min(3, len(unita_disponibili)))
         for unita in unita_per_consegna:
             unita.consegna_reparto = consegna
             unita.save()
-            unita_disponibili.remove(unita)
+            unita_disponibili_base.remove(unita)
 
-        print(f"✅ Creata consegna di {len(unita_per_consegna)} unità a {reparto.nome} da {magazziniere.nome} {magazziniere.cognome}")
+        print(f"✅ Creata consegna di {len(unita_per_consegna)} unità a {reparto.nome} da {magazziniere.nome} {magazziniere.cognome}"
+              + (f" (richiesta {richiesta.id})" if richiesta else ""))
 
 if __name__ == "__main__":
     run()

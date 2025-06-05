@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from .models import *
-from django.db.models import Count, Prefetch, Case, When, Value, IntegerField
+from django.db.models import Count, Prefetch, Case, When, Value, IntegerField, Sum
+from django.shortcuts import render
 
 def home(request):
     return render(request, 'home.html')
@@ -126,3 +127,58 @@ def lista_richieste_esplicite(request):
 def dettaglio_richiesta_esplicita(request, pk):
     richiesta = get_object_or_404(RichiestaEsplicitaFarmaci.objects.select_related('medico', 'reparto').prefetch_related('di_confezioni__confezione__formato__farmaco', 'di_confezioni__confezione__formato'), pk=pk)
     return render(request, 'richieste_esplicite/dettaglio.html', {'richiesta': richiesta})
+
+def richieste_non_soddisfatte(request):
+    """
+    Elenco delle richieste esplicite **non completamente soddisfatte**.
+    Per ciascuna richiesta calcola quante confezioni mancano.
+    """
+    richieste_out = []
+
+    richieste = (
+        RichiestaEsplicitaFarmaci.objects
+        .select_related('medico', 'reparto')
+        .prefetch_related(
+            'di_confezioni__confezione__formato__farmaco',
+            'consegne__unita_fisiche_consegnate__confezione',
+        )
+        .order_by('-data_ora')
+    )
+
+    for req in richieste:
+        items = []
+        incompleta = False
+
+        # tutte le confezioni richieste con la relativa quantità
+        for rc in req.di_confezioni.all():
+            conf          = rc.confezione
+            qta_richiesta = rc.quantita
+
+            # quante unità sono state consegnate per quella confezione
+            qta_consegnata = (
+                req.consegne
+                   .filter(unita_fisiche_consegnate__confezione=conf)
+                   .aggregate(tot=Sum('unita_fisiche_consegnate__quantita_utilizzata'))['tot'] or 0
+            )
+
+            qta_mancante   = max(qta_richiesta - qta_consegnata, 0)
+            if qta_mancante:
+                incompleta = True
+
+            items.append({
+                "confezione": conf,
+                "farmaco":    conf.formato.farmaco,
+                "formato":    conf.formato,
+                "richiesta":  qta_richiesta,
+                "consegnata": qta_consegnata,
+                "mancante":   qta_mancante,
+            })
+
+        if incompleta:
+            richieste_out.append({"req": req, "items": items})
+
+    return render(
+        request,
+        'richieste_esplicite/richieste_non_soddisfatte.html',
+        {'richieste': richieste_out},
+    )
