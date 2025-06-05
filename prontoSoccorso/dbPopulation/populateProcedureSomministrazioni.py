@@ -61,12 +61,13 @@ def run():
                         # fallback: dopo triage, entro 2 ore
                         data_ora = data_ora + timedelta(minutes=random.randint(10, 120))
 
-                    Somministrazione.objects.create(
+                    somministrazione = Somministrazione.objects.create(
                         procedura=procedura,
                         unita_fisica=unita,
                         infermiere=infermiere,
                         data_ora=data_ora
                     )
+                    somministrazione.save()
                     num_somministrazioni += 1
                 except Exception as e:
                     print(f"Errore nella somministrazione: {e}")

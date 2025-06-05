@@ -136,7 +136,6 @@ def richieste_non_soddisfatte(request):
     for richiesta in tutte_richieste:
         soddisfatta = True
         dettagli_confezioni = []
-
         for item in richiesta.di_confezioni.all():
             confezione = item.confezione
             quantita_richiesta = item.quantita
@@ -177,7 +176,7 @@ def richieste_soddisfabili(request):
     for richiesta in tutte_richieste:
         soddisfabile = True
         dettagli_confezioni = []
-
+        confezioni_soddifatte = 0
         for item in richiesta.di_confezioni.all():
             confezione = item.confezione
             quantita_richiesta = item.quantita
@@ -197,7 +196,9 @@ def richieste_soddisfabili(request):
 
             quantita_rimanente = max(quantita_richiesta - unita_consegnate, 0)
 
-            if unita_magazzino < quantita_rimanente or quantita_rimanente == 0:
+            if quantita_rimanente == 0:
+                confezioni_soddifatte += 1
+            if unita_magazzino < quantita_rimanente:
                 soddisfabile = False
 
             dettagli_confezioni.append({
@@ -208,7 +209,8 @@ def richieste_soddisfabili(request):
                 'in_magazzino': unita_magazzino,
             })
 
-        if soddisfabile:
+        print(confezioni_soddifatte, len(richiesta.di_confezioni.all()))
+        if soddisfabile and confezioni_soddifatte < len(richiesta.di_confezioni.all()):
             richieste_info.append({
                 'richiesta': richiesta,
                 'dettagli': dettagli_confezioni

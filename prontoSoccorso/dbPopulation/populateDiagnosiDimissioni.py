@@ -57,8 +57,6 @@ def run():
         if not hasattr(visita, 'dimissione') and random.random() < 0.7:
             medico_dim = random.choice(medici)
             data_dim = visita.data_ingresso + timedelta(days=random.randint(1, 7))
-            print(data_dim)
-            print(visita.data_ingresso)
             Dimissione.objects.create(
                 visita=visita,
                 medico=medico_dim,
