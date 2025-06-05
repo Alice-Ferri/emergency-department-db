@@ -117,3 +117,12 @@ def struttura_farmaci(request):
                 confezione.numero_esaurite = sum(u.esaurita for u in unita)
 
     return render(request, 'farmaco/struttura_farmaci.html', {'farmaci': farmaci})
+
+
+def lista_richieste_esplicite(request):
+    richieste = RichiestaEsplicitaFarmaci.objects.select_related('medico', 'reparto').order_by('-data_ora')
+    return render(request, 'richieste_esplicite/lista.html', {'richieste': richieste})
+
+def dettaglio_richiesta_esplicita(request, pk):
+    richiesta = get_object_or_404(RichiestaEsplicitaFarmaci.objects.select_related('medico', 'reparto').prefetch_related('di_confezioni__confezione__formato__farmaco', 'di_confezioni__confezione__formato'), pk=pk)
+    return render(request, 'richieste_esplicite/dettaglio.html', {'richiesta': richiesta})
