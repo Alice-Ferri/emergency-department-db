@@ -45,6 +45,60 @@ def run():
                     ]
                 }
             ]
+        },
+        {
+            "nome": "Amoxicillina",
+            "codice": "F003",
+            "produttore": "AntibioMed",
+            "principio_attivo": "Amoxicillina",
+            "formati": [
+                {
+                    "nome": "Capsula 500mg",
+                    "confezioni": [
+                        {"codice_aic": "AIC005", "numero_utilizzi": 12}
+                    ]
+                },
+                {
+                    "nome": "Sospensione orale 250mg/5ml",
+                    "confezioni": [
+                        {"codice_aic": "AIC006", "numero_utilizzi": 25}
+                    ]
+                }
+            ]
+        },
+        {
+            "nome": "Omeprazolo",
+            "codice": "F004",
+            "produttore": "GastroPharm",
+            "principio_attivo": "Omeprazolo",
+            "formati": [
+                {
+                    "nome": "Capsula 20mg",
+                    "confezioni": [
+                        {"codice_aic": "AIC007", "numero_utilizzi": 14}
+                    ]
+                }
+            ]
+        },
+        {
+            "nome": "Loratadina",
+            "codice": "F005",
+            "produttore": "AllerBio",
+            "principio_attivo": "Loratadina",
+            "formati": [
+                {
+                    "nome": "Compressa 10mg",
+                    "confezioni": [
+                        {"codice_aic": "AIC008", "numero_utilizzi": 10}
+                    ]
+                },
+                {
+                    "nome": "Sciroppo 5mg/5ml",
+                    "confezioni": [
+                        {"codice_aic": "AIC009", "numero_utilizzi": 20}
+                    ]
+                }
+            ]
         }
     ]
 

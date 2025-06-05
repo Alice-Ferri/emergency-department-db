@@ -49,6 +49,11 @@ python3 manage.py runserver
 
 ## Comandi utili
 
+- Svuotare il db:
+    ```
+    python3 dbPopulation/svuota_db.py
+    ```
+
 - Creare superuser admin (per accedere all'admin Django)
     ```
     python3 manage.py createsuperuser

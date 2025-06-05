@@ -3,6 +3,8 @@ import os
 import random
 import django
 from datetime import timedelta
+from django.core.files.base import ContentFile
+from django.utils.text import slugify  # visto che usi slugify nel path
 from django.utils import timezone
 
 # Setup Django
@@ -43,38 +45,25 @@ def run():
 
             data_prescrizione = visita.data_ingresso + timedelta(hours=random.randint(0, 6))
 
-            # Simula data di esecuzione e referto nel 70% dei casi
-            if random.random() < 0.7:
-                data_esecuzione = data_prescrizione + timedelta(hours=random.randint(1, 12))
-                
-                # Estraggo anno, mese, giorno da data_esecuzione per la cartella
-                anno = data_esecuzione.year
-                mese = f"{data_esecuzione.month:02d}"
-                giorno = f"{data_esecuzione.day:02d}"
+            # Determina se aggiungere referto: sempre se c'è dimissione, altrimenti 70%
+            ha_dimissione = hasattr(visita, 'dimissione')
+            aggiungi_referto = ha_dimissione or random.random() < 0.7
 
-                # Percorso cartella con anno/mese/giorno
-                dir_path = f"referti/{anno}/{mese}/{giorno}"
-                referto_filename = f"referto_{visita.id}_{medico.id}_{nome_esame.replace(' ', '_')}.txt"
-                referto_path = f"{dir_path}/{referto_filename}"
-
-                # Crea file finto di referto
-                os.makedirs(os.path.dirname(f"media/{referto_path}"), exist_ok=True)
-                with open(f"media/{referto_path}", "w") as f:
-                    f.write(f"Referto per {nome_esame} effettuato il {data_esecuzione.strftime('%Y-%m-%d %H:%M')}")
-            else:
-                data_esecuzione = None
-                referto_path = None
-
-            PrescrizioneEsame.objects.create(
+            prescrizione = PrescrizioneEsame(
                 visita=visita,
                 medico=medico,
                 nome_esame=nome_esame,
                 data_prescrizione=data_prescrizione,
-                data_esecuzione=data_esecuzione,
-                referto=referto_path
             )
+            if aggiungi_referto:
+                data_esecuzione = data_prescrizione + timedelta(hours=random.randint(1, 12))
+                contenuto = f"Referto per {nome_esame} effettuato il {data_esecuzione.strftime('%Y-%m-%d %H:%M')}"
+                filename = f"referto_{visita.id}_{medico.id}_{slugify(nome_esame)}.txt"
+                prescrizione.referto.save(filename, ContentFile(contenuto))
+                prescrizione.data_esecuzione = data_esecuzione
+            prescrizione.save()
 
-    print("Prescrizioni esami popolati con successo.")
+    print("✅ Prescrizioni esami popolati con successo.")
 
 if __name__ == "__main__":
     run()

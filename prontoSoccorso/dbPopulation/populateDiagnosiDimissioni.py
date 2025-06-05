@@ -54,11 +54,9 @@ def run():
             diagnosi_create_count += 1
 
         # Per la dimissione, facciamo che il 70% delle visite hanno dimissione
-        if not hasattr(visita, 'dimissione') and random.random() < 0.7:
+        if not hasattr(visita, 'dimissione') and random.random() < 0.6:
             medico_dim = random.choice(medici)
             data_dim = visita.data_ingresso + timedelta(days=random.randint(1, 7))
-            print(data_dim)
-            print(visita.data_ingresso)
             Dimissione.objects.create(
                 visita=visita,
                 medico=medico_dim,

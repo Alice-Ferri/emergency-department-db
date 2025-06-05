@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from .models import *
-from django.db.models import Count, Prefetch, Case, When, Value, IntegerField
+from django.db.models import Count, Prefetch, Case, When, Value, IntegerField, Sum
+from django.shortcuts import render
 
 def home(request):
     return render(request, 'home.html')
@@ -117,3 +118,104 @@ def struttura_farmaci(request):
                 confezione.numero_esaurite = sum(u.esaurita for u in unita)
 
     return render(request, 'farmaco/struttura_farmaci.html', {'farmaci': farmaci})
+
+
+def lista_richieste_esplicite(request):
+    richieste = RichiestaEsplicitaFarmaci.objects.select_related('medico', 'reparto').order_by('-data_ora')
+    return render(request, 'richieste_esplicite/lista.html', {'richieste': richieste})
+
+def dettaglio_richiesta_esplicita(request, pk):
+    richiesta = get_object_or_404(RichiestaEsplicitaFarmaci.objects.select_related('medico', 'reparto').prefetch_related('di_confezioni__confezione__formato__farmaco', 'di_confezioni__confezione__formato'), pk=pk)
+    return render(request, 'richieste_esplicite/dettaglio.html', {'richiesta': richiesta})
+
+def richieste_non_soddisfatte(request):
+    richieste_info = []
+
+    tutte_richieste = RichiestaEsplicitaFarmaci.objects.prefetch_related('di_confezioni__confezione', 'medico', 'reparto')
+
+    for richiesta in tutte_richieste:
+        soddisfatta = True
+        dettagli_confezioni = []
+        for item in richiesta.di_confezioni.all():
+            confezione = item.confezione
+            quantita_richiesta = item.quantita
+
+            # Unità già consegnate per questa richiesta e confezione
+            unita_consegnate = UnitaFisica.objects.filter(
+                confezione=confezione,
+                consegna_reparto__richiesta_esplicita=richiesta
+            ).count()
+
+            quantita_rimanente = max(quantita_richiesta - unita_consegnate, 0)
+
+            print(quantita_rimanente)
+
+            if quantita_rimanente > 0:
+                soddisfatta = False
+
+            dettagli_confezioni.append({
+                'confezione': confezione,
+                'richiesta': quantita_richiesta,
+                'consegnate': unita_consegnate,
+                'da_consegnare': quantita_rimanente,
+            })
+
+        if not soddisfatta:
+            richieste_info.append({
+                'richiesta': richiesta,
+                'dettagli': dettagli_confezioni
+            })
+
+    return render(request, 'richieste_esplicite/richieste_non_soddisfatte.html', {'richieste_info': richieste_info})
+
+def richieste_soddisfabili(request):
+    richieste_info = []
+
+    tutte_richieste = RichiestaEsplicitaFarmaci.objects.prefetch_related('di_confezioni__confezione', 'medico', 'reparto')
+
+    for richiesta in tutte_richieste:
+        soddisfabile = True
+        dettagli_confezioni = []
+        confezioni_soddifatte = 0
+        for item in richiesta.di_confezioni.all():
+            confezione = item.confezione
+            quantita_richiesta = item.quantita
+
+            # Unità in magazzino
+            unita_magazzino = UnitaFisica.objects.filter(
+                confezione=confezione,
+                esaurita=False,
+                consegna_reparto__isnull=True
+            ).count()
+
+            # Unità già consegnate per questa richiesta e confezione
+            unita_consegnate = UnitaFisica.objects.filter(
+                confezione=confezione,
+                consegna_reparto__richiesta_esplicita=richiesta
+            ).count()
+
+            quantita_rimanente = max(quantita_richiesta - unita_consegnate, 0)
+
+            if quantita_rimanente == 0:
+                confezioni_soddifatte += 1
+            if unita_magazzino < quantita_rimanente:
+                soddisfabile = False
+
+            dettagli_confezioni.append({
+                'confezione': confezione,
+                'richiesta': quantita_richiesta,
+                'consegnate': unita_consegnate,
+                'da_consegnare': quantita_rimanente,
+                'in_magazzino': unita_magazzino,
+            })
+
+        print(confezioni_soddifatte, len(richiesta.di_confezioni.all()))
+        if soddisfabile and confezioni_soddifatte < len(richiesta.di_confezioni.all()):
+            richieste_info.append({
+                'richiesta': richiesta,
+                'dettagli': dettagli_confezioni
+            })
+
+    return render(request, 'richieste_esplicite/richieste_soddisfabili.html', {'richieste_info': richieste_info})
+
+

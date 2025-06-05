@@ -193,6 +193,14 @@ class UnitaFisica(models.Model):
     quantita_utilizzata = models.PositiveIntegerField(default=0)
     esaurita = models.BooleanField(default=False)
     ordine = models.ForeignKey(Ordine, on_delete=models.CASCADE, related_name='unita_fisiche')
+    consegna_reparto = models.ForeignKey(
+        'ConsegnaReparto',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='unita_fisiche_consegnate'
+    )
+
 
     def __str__(self):
         return f"Unità {self.id_unita} - Lotto {self.lotto} - Scad. {self.scadenza}"
@@ -233,6 +241,7 @@ class Somministrazione(models.Model):
 
 class RichiestaEsplicitaFarmaci(models.Model):
     medico = models.ForeignKey(Medico, on_delete=models.CASCADE, related_name='richieste_farmaci')
+    reparto = models.ForeignKey(Reparto, null=True, on_delete=models.CASCADE, related_name='richieste_farmaci')
     data_ora = models.DateTimeField()
 
 
@@ -265,3 +274,19 @@ class Turno(models.Model):
     def __str__(self):
         assegnato_a = self.medico or self.infermiere or self.tecnico
         return f"{self.giorno} {self.ora_inizio} - {self.ora_fine} - {assegnato_a} - {self.reparto}"
+
+class ConsegnaReparto(models.Model):
+    magazziniere = models.ForeignKey(Magazziniere, on_delete=models.CASCADE, related_name='consegne')
+    reparto = models.ForeignKey(Reparto, on_delete=models.CASCADE, related_name='consegne')
+    data_ora = models.DateTimeField(auto_now_add=True)
+    richiesta_esplicita = models.ForeignKey(
+        RichiestaEsplicitaFarmaci,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='consegne'
+    )
+
+    def __str__(self):
+        info_richiesta = f" (richiesta {self.richiesta_esplicita.id})" if self.richiesta_esplicita else ""
+        return f"Consegna a {self.reparto} da {self.magazziniere}{info_richiesta} - {self.data_ora}"

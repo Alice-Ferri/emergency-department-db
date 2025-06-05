@@ -20,6 +20,7 @@ from populateReparti import run as populateReparti
 from populateRichiesteEsplicite import run as populateRichiesteEsplicite
 from populateTurni import run as populateTurni
 from populateTecnici import run as populateTecnici
+from populateConsegneReparto import run as populateConsegneReparto
 
 
 if __name__ == "__main__":
@@ -37,3 +38,4 @@ if __name__ == "__main__":
     populatePrescrizioniEsami()
     populateProcedureSomministrazioni()
     populateRichiesteEsplicite()
+    populateConsegneReparto()
