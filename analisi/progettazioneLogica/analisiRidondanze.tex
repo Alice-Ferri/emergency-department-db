@@ -211,7 +211,7 @@ sapere quante unità fisiche di una data confezione ha utilizzato uno specifico 
 
 
 \subsubsection{Senza ridondanza}
-\emph{Inserimento di una nuova somministrazione}
+\textbf{Inserimento di una nuova somministrazione}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -230,13 +230,13 @@ sapere quante unità fisiche di una data confezione ha utilizzato uno specifico 
 \end{table}
 Totale = 6 accessi\newline
 
-\emph{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
+\textbf{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
 Senza ridondanza il numero di accessi per query e' di $\sim 720\,000$ come si
 vede in \ref{tab:accessi-media-consumo-reparto}
 
 
 \subsubsection{Con ridondanza}
-\emph{Inserimento di una nuova somministrazione}\newline
+\textbf{Inserimento di una nuova somministrazione}\newline
 Quando viene aggiunta una somministrazione bisogna aggiornare la quantità consumata
 dell'unita' fisica utilizzata. Inoltre, bisogna controllare se questa è uguale alla quantita' massima
 nella confezione. Se è così aggiorniamo la relazione confezione reparto incrementando il numero di confezioni usate.
@@ -291,7 +291,7 @@ associazione \texttt{confezione reparto}
 \end{table}
 Totale = 7 accessi per query + costo della prima parte della query (9)\newline
 
-\emph{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
+\textbf{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
 Se utilizziamo le ridondanze
 ci basta accedere all' associazione \texttt{deposita} dato un determinato reparto e
 leggerne la quantita' utilizzata, e usare questo valore per i calcoli.\newline
@@ -367,7 +367,8 @@ esplicite di farmaci completamente soddisfabili}
 Il costo delle due query senza ridondanza è quello calcolato nella sezione 3.3. \todo{aggiungere riferimenti}
 Quindi rispettivamente 32\,000 accessi per visualizzare le richieste di farmaci incomplete e 147\,000 per visualizzare le richieste 
 soddisfabili.\newline
-Di seguito è mostrato il costo per la registrazione di una nuova consegna\_reparto associata a una richiesta esplicita; ci servirà per dopo.
+Di seguito è mostrato il costo per la registrazione di una nuova consegna\_reparto associata a una richiesta esplicita; ci servirà per dopo.\newline
+Rapporto \texttt{consegnate a} / \texttt{consegna\_reparto} = 30\,000 / 1\,300 = 23
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -378,7 +379,7 @@ Di seguito è mostrato il costo per la registrazione di una nuova consegna\_repa
         \hline
         recapitata a & A & 1 & S \\
         \hline
-        consegnate a & A & 30\,000 / 1\,300 = 23 & S \\
+        consegnate a & A & 23 & S \\
         \hline
         consegna\_reparto & E & 1 & S \\
         \hline
@@ -392,7 +393,7 @@ Di seguito è mostrato il costo per la registrazione di una nuova consegna\_repa
 Totale = 54 accessi
 
 \subsubsection{Con ridondanza}
-\emph{Visualizzazione richieste di farmaci non ancora completate del tutto}\newline
+\textbf{Visualizzazione richieste di farmaci non ancora completate del tutto}\newline
 Con la ridondanza possiamo limitarci a selezionare le richieste non contrassegnate
 \begin{table}[H]
     \centering
@@ -407,11 +408,17 @@ Con la ridondanza possiamo limitarci a selezionare le richieste non contrassegna
     \label{tab:accessi-richieste-incomplete-red}
 \end{table}
 Totale = 300 accessi per query\newline
-\emph{Visualizzazione richieste
+\textbf{Visualizzazione richieste
 esplicite di farmaci completamente soddisfabili}\newline
 Le operazioni da svolgere per completare la prima parte della query (contare quante unità per confezione mancano per soddisfare una data
 richiesta, da fare per tutte le richieste) rimangono invariate; tuttavia possiamo escludere a priori le richieste esplicite contrassegnate come completate,
 che non hanno più bisogno di essere ricontrollate. Si stima che in un dato momento nel pronto soccorso ci siano circa 1-2 richieste ancora incomplete.\newline
+Si elencano i seguenti rapporti:
+\begin{itemize}
+    \item \texttt{di confenzioni} / \texttt{richiesta esplicita di farmaci} = 1\,700 / 300 = $\sim 6$
+    \item \texttt{richiesta esplcita di farmaci}  / \texttt{soddisfatta con consegne} = 300 / 300 = 1
+    \item \texttt{consegnate a} / \texttt{consegna\_reparto} = 30\,000 / 1\,300 = $\sim 23$
+\end{itemize}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -420,13 +427,13 @@ che non hanno più bisogno di essere ricontrollate. Si stima che in un dato mome
         \hline
         Richiesta esplicita farmaci & E & 300 & L \\
         \hline
-        Di confezioni & A & (1700 / 300) = $\sim 6$ * 2 = $\sim 12$ & L \\
+        Di confezioni & A & 6 * 2 = 12 & L \\
         \hline
-        soddisfatta con consegne & A & (300 / 300) = 1 * 2 = 2 & L \\
+        soddisfatta con consegne & A & 1 * 2 = 2 & L \\
         \hline
         consegna reparto & E & 2 & L \\
         \hline
-        consegnate a & A & (30\,000 / 1\,300) = $\sim 23$ * 2 = 46 & L \\
+        consegnate a & A & 23 * 2 = 46 & L \\
         \hline
         multiutilizzo fisico & E & 23 & L \\
         \hline
@@ -451,9 +458,9 @@ che non hanno più bisogno di essere ricontrollate. Si stima che in un dato mome
     \label{tab:accessi-richieste-soddisfabili-red}
 \end{table}
 Totale = 512 accessi\newline
-La seconda parte della query invece rimane invariata.\newline
+La seconda parte della query invece rimane invariata (conteggio disponibilità magazzino).\newline
 Totale costo della query = 512 + 115\,000 = 115\,512 accessi\newline
-\emph{Inserimento di una nuova consegna\_reparto per una richiesta esplicita di farmaci}\newline
+\textbf{Inserimento di una nuova consegna\_reparto per una richiesta esplicita di farmaci}\newline
 Con la ridondanza l'operazione di inserimento di una consegna deve anche controllare se la richiesta è stata completata. Dopo aver fatto 
 l'inserimento reperisco tutte le consegne\_reparto per quella richiesta e confronto le confezioni consegnate con quelle richieste. Se non
 rimangono confezioni da consegnare per quella richiesta la posso contrassegnare come completata\newline
@@ -512,8 +519,6 @@ rimangono confezioni da consegnare per quella richiesta la posso contrassegnare 
         contenitore & E & 6 & L \\ 
         \hline
         flacone & E & 5 & L \\
-        \hline
-        richiesta esplcita farmaci & E & 1 & L \\
         \hline 
         richiesta esplcita farmaci & E & 1 & S \\
         \hline
@@ -521,10 +526,9 @@ rimangono confezioni da consegnare per quella richiesta la posso contrassegnare 
     \caption{Controllo e aggiornamento della ridondanza}
     \label{tab:accessi-nuova-consegna-reparto-red}
 \end{table}
-
 Totale = 164 accessi per query\newline
 \subsubsection{Conclusione}
-\emph{Senza ridondanza}
+\textbf{Senza ridondanza}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -542,7 +546,7 @@ Totale = 164 accessi per query\newline
     \label{tab:costo-nonridondanza-richieste-completate}
 \end{table}
 Totale = 179\,108 accessi al giorno\newline
-\emph{Con ridondanza}\newline
+\textbf{Con ridondanza}\newline
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -562,15 +566,14 @@ Totale = 179\,108 accessi al giorno\newline
 Totale = 116\,140 accessi al giorno\newline
 
 Si decide di mantenere la ridondanza.
-
 \subsection{Scatole in magazzino}
-Si è deciso di aggiungere un parametro "scatoleMagazzino" all' entità Confezione. Queste sarebbero le scatole
+Si è deciso di aggiungere un parametro \say{scatoleMagazzino} all' entità Confezione. Queste sarebbero le scatole
 di quel tipo di confezione presenti in magazzino.\newline
 
 \subsubsection{Senza ridondanza}
-La ridondanza avrebbe un effetto sulla seconda parte della query " visualizzare le richieste di farmaci
-soddisfabili", dove dobbiamo guardare la disponibilità in magazzino per le confezioni. Al momento, il costo della query è di 
-115\,512 accessi per esecuzione.\newline 
+La ridondanza avrebbe un effetto sulla seconda parte della query \say{visualizzare le richieste di farmaci
+soddisfabili}, dove dobbiamo guardare la disponibilità in magazzino per le confezioni. Al momento, il costo della query è di 
+115\,512 accessi per esecuzione (di cui 115\,000 sono per verificare la disponibilità del magazzino).\newline 
 Il costo per l'inserimento di una nuova unità fisica è il seguente:
 \begin{table}[H]
     \centering
@@ -591,8 +594,7 @@ Il costo per l'inserimento di una nuova unità fisica è il seguente:
 Totale = 6 accessi per query\newline
 
 \subsubsection{Con ridondanza}
-Avendo la ridondanza non è più necessario contare tutte le singole unità fisiche presenti in magazzino per confezione qu(esta parte della query costava
-115\,000 accessi)
+Avendo la ridondanza non è più necessario contare tutte le singole unità fisiche presenti in magazzino per confezione
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -657,7 +659,7 @@ da svolgere tutte le volte.
 Totale = 115 accessi per query
 
 \subsubsection{Conclusione}
-\emph{Senza ridondanza}
+\textbf{Senza ridondanza}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -673,7 +675,7 @@ Totale = 115 accessi per query
     \label{tab:costo-nonridondanza-quantita-magazzino}
 \end{table}
 Totale = 115\,842 accessi al giorno\newline
-\emph{Con ridondanza}\newline
+\textbf{Con ridondanza}\newline
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
