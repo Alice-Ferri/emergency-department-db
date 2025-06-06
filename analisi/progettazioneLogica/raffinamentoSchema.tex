@@ -1,5 +1,4 @@
 \section{Raffinamento dello schema}
-\todo{Fare raffinamento dello schema (eliminazione di identificatori esterni, attributi composti e gerarchie, scelta delle chiavi)}
 In questa sezione sono trasformati e eliminati gli aspetti non supportati dal modello logico; come le gerarchie, gli identificatori esterni e la scelta delle chiavi primarie.
 Inoltre è tenuto in considerazione lo studio delle ridondanze, in modo tale da modificare il modello secondo le analisi effettuate.
 
@@ -59,7 +58,141 @@ le entità vengono trasformate in tabelle, in cui l’identificatore scelto per 
 La traduzione delle associazioni modifica la struttura delle relazioni tra le entità. 
 Infatti anche se le associazioni binarie di tipo molti a molti seguiranno la traduzione standard e implicheranno quindi la nascita di una nuova relazione avente come chiave le chiavi importate delle due entità che ne sono legate, le informazioni
 relative alle associazioni binarie uno a molti potranno essere inglobate all’interno di una delle relazioni già
-codificate per le entità legate dall’associazione, evitando l’introduzione di una nuova relazione.
+codificate per le entità legate dall’associazione, evitando l’introduzione di una nuova relazione. Traduzione:
+
+\begin{itemize}
+    \item \textbf{Cartella\_Clinica} (\underline{idCartella}, CF)\\
+    \hspace*{1em}AK: CF
+
+    \item \textbf{Colore} (\underline{nome}, nPazienti)
+
+    \item \textbf{Confezione} (\underline{aic}, nome, scatoleMagazzino, tipologiaConfezione, giorniValiditàDaApertura, pesoMaxGr, capacitàMaxMl, utilizziTot, codice\_farmaco, nome\_formato)\\
+    \hspace*{1em}FK: codice\_farmaco REFERENCES Farmaco\\
+    \hspace*{1em}FK: nome\_formato REFERENCES Formato
+
+    \item \textbf{Confezioni\_In\_Ordine} (\underline{ID\_ORDINE}, \underline{aic\_confezione}, quantità\_ordinata)\\
+    \hspace*{1em}FK: ID\_ORDINE REFERENCES Ordine\\
+    \hspace*{1em}FK: aic\_confezione REFERENCES Confezione
+
+    \item \textbf{Confezioni\_In\_Reparto} (\underline{nome\_reparto}, \underline{aic\_confezione}, quantità\_utilizzata)\\
+    \hspace*{1em}FK: nome\_reparto REFERENCES Reparto\\
+    \hspace*{1em}FK: aic\_confezione REFERENCES Confezione
+
+    \item \textbf{Consegna\_Reparto} (\underline{ID\_CONSEGNA}, CF\_Magazz, dataOra, nome\_reparto, Sod\_CF\_Med, Sod\_dataOra, ID\_RICHIESTA)\\
+    \hspace*{1em}AK: CF\_Magazz, dataOra\\
+    \hspace*{1em}FK: CF\_Magazz REFERENCES Magazziniere\\
+    \hspace*{1em}FK: nome\_reparto REFERENCES Reparto\\
+    \hspace*{1em}FK: Sod\_CF\_Med, Sod\_dataOra REFERENCES Soddisfacimento(CF\_Med, dataOra)\\
+    \hspace*{1em}FK: ID\_RICHIESTA REFERENCES Richiesta
+
+    \item \textbf{Contiene} (\underline{codice\_farmaco}, \underline{atc\_principio})\\
+    \hspace*{1em}FK: atc\_principio REFERENCES Principio\_Atc\\
+    \hspace*{1em}FK: codice\_farmaco REFERENCES Farmaco
+
+    \item \textbf{Coordinatrice\_Infermieristica} (username, password, \underline{CF}, nome, cognome)\\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Diagnosi} (\underline{ID\_VISITA}, data, descrizione, CF\_Med)\\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visita(ID\_VISITA), CF\_Med REFERENCES Medico
+
+    \item \textbf{Dimissione} (\underline{ID\_VISITA}, data, note, CF\_Med) \\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visita(ID\_VISITA), CF\_Med REFERENCES Medico(CF) 
+
+    \item \textbf{Esame} (\underline{ID\_ESAME}, dataOraCreazione, ID\_VIS, nome, dataOraProgrammataEsecuzione, CF\_Med, in\_reparto) \\
+    \hspace*{1em}AK: ID\_VIS, dataOraCreazione \\
+    \hspace*{1em}FK: ID\_VIS REFERENCES Visita(ID\_VIS), CF\_Med REFERENCES Medico(CF)
+
+    \item \textbf{Esecuzione} (\underline{ID\_ESAME}, dataOraEsecuzione, referto, CF\_Tec) \\
+    \hspace*{1em}FK: ID\_ESAME REFERENCES Esame(ID\_ESAME), CF\_Tec REFERENCES TecnicoSanitario(CF)
+
+    \item \textbf{Farmaco} (\underline{codice\_farmaco}, nome, nome\_produttore) \\
+    \hspace*{1em}AK: nome\_produttore, nome \\
+    \hspace*{1em}FK: nome\_produttore REFERENCES Produttore(nome)
+
+    \item \textbf{Forma\_Farmaceutica} (\underline{nome}, somministrazione)
+
+    \item \textbf{Formato} (\underline{codice\_farmaco}, \underline{nome}, tipologiaFormato, nome\_forma\_farmaceutica) \\
+    \hspace*{1em}FK: codice\_farmaco REFERENCES Farmaco(codice\_farmaco), nome\_forma\_farmaceutica REFERENCES Forma\_Farmaceutica(nome)
+
+    \item \textbf{Infermiere} (username, password, \underline{CF}, nome, cognome) \\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Magazziniere} (username, password, \underline{CF}, nome, cognome) \\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Medico} (username, password, \underline{CF}, nome, cognome) \\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Ordine} (\underline{ID\_ORDINE}, CF\_Magazz, dataOraInvio, tipologiaOrdine, dataOraConsegna) \\
+    \hspace*{1em}AK: CF\_Magazz, dataOraInvio \\
+    \hspace*{1em}FK: CF\_Magazz REFERENCES Magazziniere(CF)
+
+    \item \textbf{Paziente} (username, password, \underline{CF}, cognome, nome, dataNascita) \\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Principio\_Attivo} (\underline{atc}, nome) \\
+    \hspace*{1em}AK: nome
+
+    \item \textbf{Procedura\_Terapeutica} (\underline{ID\_PROCEDURA}, dataOraCreazione, ID\_VISITA, nome, note, CF\_Med) \\
+    \hspace*{1em}AK: ID\_VISITA, dataOraCreazione \\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visita(ID\_VIS), CF\_Med REFERENCES Medico(CF)
+
+    \item \textbf{Produttore} (\underline{nome})
+
+    \item \textbf{Quantita\_Confezioni\_Richieste} (\underline{aic\_confezione}, \underline{ID\_RICHIESTA}, quantità) \\
+    \hspace*{1em}FK: aic\_confezione REFERENCES Confezione(aic), ID\_RICHIESTA REFERENCES Richiesta\_Esplicita\_Farmaci(ID\_RICHIESTA)
+
+    \item \textbf{Reparto} (\underline{nome})
+
+    \item \textbf{Richiesta\_Esplicita\_Farmaci} (\underline{ID\_RICHIESTA}, CF\_Med, dataOra, nome\_reparto, completata) \\
+    \hspace*{1em}AK: CF\_Med, dataOra \\
+    \hspace*{1em}FK: CF\_Med REFERENCES Medico(CF), nome\_reparto REFERENCES Reparto(nome)
+
+    \item \textbf{Somministrare} (\underline{ID\_PROCEDURA}, dataOraEsecuzione, CF\_Inferm) \\
+    \hspace*{1em}FK: ID\_PROCEDURA REFERENCES Procedura\_Terapeutica(ID\_PROCEDURA), CF\_Inferm REFERENCES Infermiere(CF)
+
+    \item \textbf{Somministrazione} (\underline{ID\_PROCEDURA}, \underline{dataOra}, tipologiaSomministrazione, doseGr, doseMl, velocitàMl\_h, quantità, id\_unità) \\
+    \hspace*{1em}FK: ID\_PROCEDURA REFERENCES Procedura\_Terapeutica(ID\_PROCEDURA)
+
+    \item \textbf{specializzAccettate} (\underline{nome\_specializz}, \underline{nome\_reparto}) \\
+    \hspace*{1em}FK: nome\_specializz REFERENCES Specializzazioni(nome), nome\_reparto REFERENCES Reparto(nome)
+
+    \item \textbf{Specializzato\_Med} (\underline{nome\_specializz}, \underline{CF\_Med}) \\
+    \hspace*{1em}FK: nome\_specializz REFERENCES Specializzazioni(nome), CF\_Med REFERENCES Medico(CF)
+
+    \item \textbf{Specializzato\_Tec} (\underline{nome\_specializz}, \underline{CF\_Tec}) \\
+    \hspace*{1em}FK: nome\_specializz REFERENCES Specializzazioni(nome), CF\_Tec REFERENCES Tecnico\_Sanitario(CF)
+
+    \item \textbf{Specializzazioni} (\underline{nome}, tipo)
+
+    \item \textbf{Tecnico\_Sanitario} (username, password, \underline{CF}, nome, cognome) \\
+    \hspace*{1em}AK: username
+
+    \item \textbf{Triage} (\underline{ID\_VISITA}, dataOra, CF\_Inferm, note, colore) \\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visita(ID\_VISITA), CF\_Inferm REFERENCES Infermiere(CF)
+
+    \item \textbf{Turno\_Inferm} (\underline{giorno}, \underline{oraInizio}, CF\_Inferm, oraFine, CF\_Cord, nome\_reparto) \\
+    \hspace*{1em}FK: CF\_Inferm REFERENCES Infermiere(CF), CF\_Cord REFERENCES Coordinatrice\_Infermieristica(CF), nome\_reparto REFERENCES Reparto(nome)
+
+    \item \textbf{Turno\_Med} (\underline{CF\_Med}, \underline{giorno}, \underline{oraInizio}, oraFine, CF\_Cord, nome\_reparto) \\
+    \hspace*{1em}FK: CF\_Med REFERENCES Medico(CF), CF\_Cord REFERENCES Coordinatrice\_Infermieristica(CF), nome\_reparto REFERENCES Reparto(nome)
+
+    \item \textbf{Turno\_Tec} (\underline{CF\_Tec}, \underline{giorno}, \underline{oraInizio}, oraFine, CF\_Cord, nome\_reparto) \\
+    \hspace*{1em}FK: CF\_Tec REFERENCES Tecnico\_Sanitario(CF), CF\_Cord REFERENCES Coordinatrice\_Infermieristica(CF), nome\_reparto REFERENCES Reparto(nome)
+
+    \item \textbf{Unita\_Fisica} (\underline{id}, lotto, dataScadenza, tipologiaUnitaFisica, dataApertura, aic\_confezione, ID\_CONSEGNA, ID\_ORDINE) \\
+    \hspace*{1em}FK: aic\_confezione REFERENCES Confezione(aic), ID\_CONSEGNA REFERENCES Consegna\_Reparto(ID\_CONSEGNA), ID\_ORDINE REFERENCES Ordine(ID\_ORDINE)
+
+    \item \textbf{Via\_di\_Somministrazione} (\underline{nome})
+
+    \item \textbf{Visita} (\underline{ID\_VISITA}, idCartella, dataIngresso) \\
+    \hspace*{1em}AK: idCartella, dataIngresso \\
+    \hspace*{1em}FK: idCartella REFERENCES Cartella\_Clinica(idCartella)
+\end{itemize}
+
+
+
+
 
 
 \begin{figure}[H]
@@ -73,7 +206,8 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{img/logico/pazientiPersonale.png}
+    \includegraphics[width=\textwidth]{img/logico/pazientiReparti.png}
     \caption{Modello logico di pazienti, personale e reparti}
     \label{fig:pazienti_reparti}
 \end{figure}
+
