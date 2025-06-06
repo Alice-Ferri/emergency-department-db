@@ -3,17 +3,17 @@
 \section{Analisi ridondanze}
 \subsection{Pazienti per codice colore}
 Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per un
-determinato colore. Questo permette di velocizzare estremamente il calcolo
+determinato colore del triage. Questo permette di velocizzare estremamente il calcolo
 dell'affluenza di persone in base al codice di emergenza.
 
 \subsubsection{Senza Ridondanza}
 Senza la ridondanza il procedimento richiede di guardare tutte le visite,
 prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
-gravita'. Vedere \ref{tab:accessi-lettura-gravita-non-red}.
+gravita'. Vedere\ref{tab:accessi-lettura-gravita-non-red}.
 
-L'aggiornamento richiede semplicemente la creazione delle nuove entita' che sono
-rilevanti al calcolo, quindi Dimissione, Visita, Triage e relative relazioni.
-Gli aggiornamenti inerenti a questa query sono la registrazione di una nuova visita, e anche di un nuovo triage, e la registrazione di una dimissione.
+L'aggiornamento richiede semplicemente la creazione delle nuove entita' e relazioni che sono
+rilevanti al calcolo, quindi Dimissione, Visita, Triage\dots.
+Gli aggiornamenti affetti da questa ridondanza sono la registrazione di una nuova visita, e anche di un nuovo triage, e la registrazione di una dimissione.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -39,8 +39,8 @@ Gli aggiornamenti inerenti a questa query sono la registrazione di una nuova vis
         gravita & R & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Aggiornamento numero pazienti correnti per colore senza ridondanza: Registrazione nuova visita per paziente già registrato}
-    \label{tab:analisi-ridondanza-aggiornamento-gravita-nored}
+    \caption{Registrazione nuova visita per paziente già registrato senza ridondanza}
+    \label{tab:registrazione-visita-nored}
 \end{table}
 Totale 15 accessi per aggiornamento
 
@@ -63,8 +63,8 @@ Totale 15 accessi per aggiornamento
         Dimissione & R & 1 & S \\
         \hline
     \end{tabular}
-    \caption{Aggiornamento numero pazienti correnti per colore senza ridondanza: dimissione di un paziente}
-    \label{tab:analisi-ridondanza-aggiornamento-gravita-nored}
+    \caption{Dimissione di un paziente senza ridondanza}
+    \label{tab:dimissione-paziente-nored}
 \end{table}
 Totale 7 accessi per aggiornamento
 
@@ -157,7 +157,7 @@ Totale = 13 accessi per aggiornamento.
 \subsubsection{Conclusione}
 Guardando la tabella dei volumi vediamo che in 2 anni sono state svolte 150\,000 visite, quindi circa 200 visite
 al giorno. Conseguentemente, le dimissioni saranno anche esse circa 200 al giorno.\newline
-\emph{Senza ridondanza}
+\textbf{Senza ridondanza}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -175,7 +175,7 @@ al giorno. Conseguentemente, le dimissioni saranno anche esse circa 200 al giorn
     \label{tab:costo-nonridondanza-codice-colore}
 \end{table}
 Totale = 28\,881\,400\newline
-\emph{Con ridondanza}
+\textbf{Con ridondanza}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -201,10 +201,10 @@ garantisce.
 
 
 \subsection{Quantita' consumata unita' fisica e associazione reparto confezione} \label{sec:ridondanza-quantita-unita-fisica}
-Abbiamo deciso di aggiungere il parametro "quantita' consumata" in tutti i tipi
-di unita' fisica, per evitare di dover accedere alle somministrazioni per sapere se una scatola è finita o no.
+Abbiamo deciso di aggiungere il parametro \say{quantità consumata} in unita' fisica, 
+per evitare di dover leggere le somministrazioni per sapere se una scatola è finita o no.
 Inoltre abbiamo deciso di aggiungere un' associazione tra reparto e confezione
-che contiene un parametro "quantita' utilizzata", ovvero il numero di confezioni di una data tipologia usate da un 
+che contiene un parametro \say{quantità utilizzata}, ovvero il numero di confezioni di una data tipologia usate da un 
 reparto, in tutta la storia del db. Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
@@ -239,8 +239,7 @@ vede in \ref{tab:accessi-media-consumo-reparto}
 \emph{Inserimento di una nuova somministrazione}\newline
 Quando viene aggiunta una somministrazione bisogna aggiornare la quantità consumata
 dell'unita' fisica utilizzata. Inoltre, bisogna controllare se questa è uguale alla quantita' massima
-nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiungendo
-1 al numero di confezioni usate.
+nella confezione. Se è così aggiorniamo la relazione confezione reparto incrementando il numero di confezioni usate.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -266,8 +265,8 @@ nella confezione. Se è così aggiorniamo la relazione confezione reparto aggiun
     \label{tab:analisi-ridondanza-aggiornamento-unita-fisiche}
 \end{table}
 Totale = 9 accessi per query\newline
-C'è da considerare però anche l'eventualità in cui si deve aggiornare l'attributo "quantità utilizzata" nella nuova
-associazione "confezione reparto"
+Di seguito la casistica in cui si deve aggiornare l'attributo \texttt{quantità utilizzata} nella nuova
+associazione \texttt{confezione reparto}
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -293,11 +292,11 @@ associazione "confezione reparto"
 Totale = 7 accessi per query + costo della prima parte della query (9)\newline
 
 \emph{Media consumo settimanale di ogni confezione di farmaco per ogni reparto}\newline
-Se utilizziamo le ridondanze \ref{sec:ridondanza-quantita-unita-fisica} e \ref{sec:ridondanza-relazione-reparto-confezione}
-ci basta accedere all' associazione reparto\_confezione dato un determinato reparto e
+Se utilizziamo le ridondanze
+ci basta accedere all' associazione \texttt{deposita} dato un determinato reparto e
 leggerne la quantita' utilizzata, e usare questo valore per i calcoli.\newline
-Il volume di "reparto confezione" è stimato essere di 60000 unità, una per ogni coppia reparto - confezione. 
-Realisticamente parlando il volume sarà un minore perchè un reparto non avrà mai usato tutti un farmaco per ogni tipo di confezione.  
+Il volume di \texttt{deposita} è stimato essere di 60000 unità nel caso peggiore, una per ogni coppia reparto - confezione. 
+Realisticamente parlando il volume sarà un minore perchè un reparto non avrà mai usato ogni tipo di confezione.  
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -321,7 +320,7 @@ Valutiamo la ridondanza tenendo conto della frequenza con cui si svolgono le ope
 paziente al giorno e 200 pazienti presenti nella struttura ogni giorno\newline
 \begin{table}[H]
     \centering
-    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.2\textwidth}|p{0.4\textwidth}|p{0.2\textwidth}|}
         \hline
         \textbf{operazione} & \textbf{costo} & \textbf{frequenza volte/settimana} & \textbf{totale costo settimanale} \\
         \hline
@@ -335,7 +334,7 @@ paziente al giorno e 200 pazienti presenti nella struttura ogni giorno\newline
 \end{table}
 Totale = 736\,000 accessi a settimana\newline
 Vediamo con la ridondanza. Stimiamo che circa ogni 10 somministrazioni sia necessario aggiornare il parametro "quantità usata" nell'associazione
-confezione\_reparto. Quindi delle 2\,800 somministrazioni settimanali il 90\% (2520) consterà 9, il restante 10\% 16\newline
+confezione\_reparto. Quindi delle 2\,800 somministrazioni settimanali il 90\% (2520) costerà 9, il restante 10\% 16\newline
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -361,8 +360,8 @@ Si decide di mantenere la ridondanza in quanto più conveniente
 
 \subsection{Richieste completate}
 È stato pensato di contrassegnare quali richieste esplicite di farmaci sono state completate e quali no.
-Questo per semplificare le query "Visualizzazione richieste di farmaci non ancora completate del tutto" e "Visualizzazione richieste
-esplicite di farmaci completamente soddisfabili"
+Questo per semplificare le query \say{Visualizzazione richieste di farmaci non ancora completate del tutto} e \say{Visualizzazione richieste
+esplicite di farmaci completamente soddisfabili}
 
 \subsubsection{Senza ridondanza}
 Il costo delle due query senza ridondanza è quello calcolato nella sezione 3.3. \todo{aggiungere riferimenti}
