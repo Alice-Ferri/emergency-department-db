@@ -13,7 +13,7 @@ relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 \end{figure}
 \subsubsection{Tabella degli accessi}
 I valori di triage, gravita' e colore sono approssimati a 200 perche' ci
-aspettiamo un affluenza di circa 200 pazienti al giorno.
+aspettiamo un' affluenza di circa 200 pazienti al giorno.
 \begin{table}[H]
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
@@ -46,8 +46,8 @@ le consegne di medicinali ai vari reparti. \newline
 Questa query è particolarmente complessa però possiamo dividerla in due macrofasi:
 \begin{itemize}
     \item Raccolta delle informazioni: l'informazione del consumo è deducibile dalle somministrazioni. 
-    Dato un reparto dovremo risalire alle somministrazioni dei suoi farmaci e recuperare anche i dati della tipologia di confezione
-    \item Calcolo: una volta costruita una tabella contenente tutto ciò che ci serve possiamo raggruppare le tuple per reparto e confezione
+    Dato un reparto dovremo risalire alle somministrazioni delle sue unità fisiche e recuperare anche i dati della tipologia di confezione
+    \item Calcolo: una volta ottenuto tutto ciò che ci serve possiamo raggruppare le tuple per reparto e confezione
     e effettuare il calcolo numerico
 \end{itemize}
 \subsubsection{Raccolta delle informazioni:}
@@ -59,7 +59,7 @@ Dopodichè associamo anche i dati della confezione facendo sempre riferimento al
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/consumoFarmaci.png}
     \caption{Schema di navigazione per la raccolta di tutti i dati delle somministrazioni di medicinali consegnati ai reparti}
-    \label{nav:dati-consumi-farmaci}
+    \label{nav:media-consumo-reparto}
 \end{figure}
 
 \begin{tabular}{|l|c|c|c|}
@@ -67,23 +67,41 @@ Dopodichè associamo anche i dati della confezione facendo sempre riferimento al
 \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
 \hline
 Reparto                   & E     & 12        & L \\
+\hline
 recapitata a              & A     & 1300      & L \\
+\hline
 Consegna\_reparto         & E     & 1300      & L \\
+\hline
 consegnate a              & A     & 30000     & L \\
+\hline
 Contenitore fisico        & E     & 7500      & L \\
+\hline
 Flacone fisico            & E     & 7500      & L \\
+\hline
 Multutilizzo fisico       & E     & 15000     & L \\
+\hline
 Somministrazione solido   & A     & 50000     & L \\
+\hline
 Somministrazione liquido  & A     & 100000    & L \\
+\hline
 Somministrazione unitaria & A     & 150000    & L \\
+\hline
 Somministrazione solida   & E     & 50\,000   & L \\
+\hline
 Somministrazione liquida  & E     & 100\,000  & L \\
+\hline
 Somministrazione unitaria & E     & 150\,000  & L \\
+\hline
 multiutilizzo fisico      & A     & 15\,000   & L \\
+\hline
 flacone fisico            & A     & 7\,500    & L \\
+\hline
 contenitore fisico        & A     & 7\,500    & L \\
+\hline
 Multidose                 & E     & 15\,000   & L \\
+\hline
 Flacone                   & E     & 7\,500    & L \\
+\hline
 Contenitore               & E     & 7\,500    & L \\
 \hline
 \end{tabular}
@@ -96,8 +114,7 @@ Per ogni gruppo di tuple, sommiamo la quantità di medicinale impiegato nelle so
 poi dividiamo per la quantità totale  presente in ogni confezione e otteniamo il numero di unità fisiche, 
 per una data confezione e reparto, impiegato dall'inizio della storia del db. 
 Successivamente possiamo dividere questo valore per il numero di settimane da cui funziona il sistema e otteniamo il consumo medio
-settimanale di unità fisiche.\newline
-\medskip
+settimanale di unità fisiche.\medskip\newline
 Per calcolare il numero di settimane possiamo fare un semplice calcolo basandoci sulla data odierna e la data della somministrazione più vecchia.
 Si sottolinea che la spiegazione fornita sovrastante generalizza e non tiene conto delle gerarchie dell'entità Confezione, Unità fisica e Somministrazione. 
 Tuttavia la logica dietro al calcolo di unità fisiche impiegate per tipo di confezione e reparto non differisce tanto da una sottoentità all'altra delle gerarchie.
@@ -106,8 +123,7 @@ dopodichè dividerò questo valore per il parametro utilizziTot dell' entità mu
 tipo "flacone fisico" allora risalgo alle somministrazioni liquide, sommo tutte le occorrenze del parametro doseMl e divido per il parametro capacitàMaxMl dell'
 entità flacone. 
 Riassumendo, se sto considerando un contenitore fisico, un flacone fisico o un multiutilizzo fisico cambieranno i nomi dei parametri con cui dovrò lavorare ma 
-la logica rimane la stessa.\newline
-\bigskip
+la logica rimane la stessa.\bigskip\newline
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione
 
