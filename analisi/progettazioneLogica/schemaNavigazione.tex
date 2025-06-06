@@ -141,15 +141,15 @@ esplicita farmaci}.
     \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
 
-Multidose, flacone e contenitore li guardo 2 volte. La prima volta li leggo
-tutti da richiesta esplicita farmaci, sono le confezioni facenti parte della richiesta.
-La seconda volta leggo solo quelli specifici delle consegne associate alla richiesta.\newline
-Ci sono delle associazioni che sono collegate alle entità padre confezione e unità fisica. Si è comunque deciso di
+Multidose, flacone e contenitore li leggo 2 volte. La prima volta passando da \texttt{di confezioni}, 
+sono le confezioni facenti parte della richiesta.
+La seconda volta leggo solo le \texttt{confezioni} specifiche delle consegne associate alla richiesta.\newline
+Ci sono delle associazioni che sono collegate alle entità padre confezione e unità fisica ma si è comunque deciso di
 riportare le sottoentità per chiarezza, cercando di mantenere le stesse proporzioni fra sottentità che si evincono dalla tabella dei volumi.\newline
 Notiamo anche che:
 \begin{itemize}
-    \item il rapprto di confezioni / confezione = 1\,700 / 5\,000 = 0.34 =\> il 34\% delle confezioni ha un'associazione di confezioni, cioè 1700 tuple
-    \item 
+    \item il rapprto \texttt{di confezioni}/ \texttt{confezione} = 1\,700 / 5\,000 = 0.34. Circa il 34\% delle confezioni ha un'associazione di confezioni, cioè 1700 tuple
+    \item \texttt{consegnate a} / \texttt{consegna\_reparto} = $\simeq 23$ 
 \end{itemize}
 Gli accessi di volumi come consegnate a, multiutilizzo,flacone, contenitore fisico sono 
 calcolati stimando quante unità fisiche facciano parte di consegne che sono associate a richieste 
@@ -174,7 +174,7 @@ esplicite.
         \hline
         Consegna reparto & A & 300 & L \\
         \hline
-        Consegnate a & A & 30\,000 / 1\,300 = 23 * 300 = 7\,000 & L \\
+        Consegnate a & A & 23 * 300 = 7\,000 & L \\
         \hline
         multiutilizzo fisico & E & 3\,500 & L \\
         \hline
@@ -201,12 +201,12 @@ esplicite.
 Totale $ \simeq 32\,000$  accessi per query.
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili}
-Questa operazione permette al magazziniere di visualizzare le richieste esplicite di farmaci che possono essere soddisfatte
+Questa operazione permette al magazziniere di visualizzare le \texttt{richieste esplicite di farmaci} che possono essere soddisfatte
 immediatamente. Questo vuol dire che, per ogni confezione specificata nella richiesta, 
 nel magazzino è presente un numero di unità fisiche di quella confezione uguale o superiore alla quantità richiesta.
 Si deve tenere conto che alcune richieste possono già essere state soddisfatte parzialmente, ovvero il magazziniere ha svolto delle 
-consegne per soddisfare la richiesta ma queste consegne non coprivano tutti i farmaci richiesti. Quindi alla quantità totale richiesta
-per confezione andrà sottratto il quantitativo già consegnato. \newline
+consegne per soddisfare la richiesta ma queste consegne non coprivano tutti i farmaci richiesti. Quindi la quantità totale richiesta
+sarà considerata al netto del quantitativo già consegnato. \newline
 Per determinare se una richiesta è soddisfabile si faranno dunque le seguenti sotto operazioni:
 \begin{itemize}
     \item Determinare quali confezioni mancano e in che quantità per soddisfare la richiesta
@@ -218,7 +218,7 @@ Quindi la query restituirà solo le richieste che soddisfano questo requisito.\n
 Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
 
 \subsubsection{Determinare confezioni mancanti:}
-L'operazione è molto simile a " Visualizzazione richieste di farmaci non ancora completate del tutto", ma non ci servirà sapere solo
+L'operazione è molto simile a \say{Visualizzazione richieste di farmaci non ancora completate del tutto}, ma non ci servirà sapere solo
 quali richieste sono ancora incomplete ma anche quante unità per confezione mancano per completarle.\ref{tab:accessi-visualizzazione-richieste-non-completate}\newline
 In ogni caso lo schema di navigazione è lo stesso così come i costi degli accessi.
 \begin{figure}[H]
@@ -230,8 +230,8 @@ In ogni caso lo schema di navigazione è lo stesso così come i costi degli acce
 
 
 \subsubsection{Contare quantità disponibile nel magazzino per confezione}
-Prendiamo tutte le confezioni e vi associamo le unità fisiche.
-Escluderemo le unità che sono associate a un'entità consegna reparto
+Prendiamo tutte le \texttt{confezioni} e vi associamo le \texttt{unità fisiche}.
+Escluderemo le unità che sono associate a un'entità \texttt{consegna reparto}
 (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
 
@@ -249,14 +249,23 @@ Raggruppiamo per confezione e contiamo le occorrenze.\newline
 \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
 \hline
 Contenitore            & E     & 1250    & L \\
+\hline
 Flacone                & E     & 1250    & L \\
+\hline
 Multidose              & E     & 2500    & L \\
+\hline
 Contenitore fisico     & A     & 10000   & L \\
+\hline
 Flacone fisico         & A     & 10000   & L \\
+\hline
 Multutilizzo fisico    & A     & 20000   & L \\
+\hline
 Contenitore fisico     & E     & 10000   & L \\
+\hline
 Flacone fisico         & E     & 10000   & L \\
+\hline
 Multutilizzo fisico    & E     & 20000   & L \\
+\hline
 Consegnate a           & A     & 30000   & L \\
 \hline
 \end{tabular}
@@ -265,11 +274,10 @@ Totale 115\,000 accessi\newline
 
 \subsubsection{Controllare disponibilità}
 Associamo a ogni confezione per ogni richiesta esplicita la quantità rimasta in magazzino e verifichiamo se quest'ultima è maggiore
-della quantità necessaria per quella specifica confezione. Se per tutte le confezioni ancora da soddisfare per una richiesta la quantità
+della quantità necessaria per la richiesta. Se per tutte le confezioni facenti parte della richiesta la quantità
 in magazzino è maggiore di quella richiesta allora la richiesta esplicita è soddisfabile.\smallskip\newline
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
-Non è riportato alcun calcolo del costo nè schema di navigazione\newline
-
+Non è riportato alcun calcolo del costo nè schema di navigazione.\newline
 Totale = 32\,000 + 115\,000 = 161\,000 accessi per query
 
 
@@ -282,7 +290,7 @@ Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/turni.png}
     \caption{Schema di navigazione per ricavare i turni di un membro del personale sanitario}
-    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
+    \label{nav:visualizzazione-turni}
 \end{figure}
 \subsubsection{Tabella degli accessi}
 \begin{table}[H]
@@ -308,9 +316,9 @@ Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
 Totale = 29 accessi per query.
 \subsection{Registrare nuova prescrizione con farmaci}
 Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
-si deve aggiungere una nuova tupla per la \texttt{prescrizione} e N tuple per le
-\texttt{Somministrazioni}, in media c'e' 1 somministrazione per procedura
-terapeutica, vedi \ref{tab:volumi}.
+si deve fare una scrittura in \texttt{prescrizione} e tante scritture quante sono le
+\texttt{Somministrazioni}.
+Rapporto \texttt{costituita da} / \texttt{somministrazione} = 300\,000 / 300\,000 = 1, vedi \ref{tab:volumi}.
 \begin{figure}[H]
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/registrarePrescrizione.png}
@@ -342,7 +350,7 @@ terapeutica, vedi \ref{tab:volumi}.
 Totale $ \simeq 10$  accessi per query.
 
 \subsection{Visualizzare dati di un esame}
-La visualizzazione dei dati di un esame è un'operazione che può essere effettuata
+La visualizzazione dei dati di un \texttt{esame} è un'operazione che può essere effettuata
 da un paziente o da un medico. Si presuppone che il medico e il paziente visualizzino una
 lista di esami e possano selezionare una voce dalla lista. Quindi la query dovrà  selezionare
 l'esame richiesto a partire dal suo identificativo. Dopodichè si risale alla relazione "esecuzione"
