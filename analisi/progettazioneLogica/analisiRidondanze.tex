@@ -6,6 +6,13 @@ Una ridondanza che abbiamo scelto di introdurre e' il numero di pazienti per un
 determinato colore del triage. Questo permette di velocizzare estremamente il calcolo
 dell'affluenza di persone in base al codice di emergenza.
 
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/focusRidondanze/pazientiColore.png}
+    \caption{Ridondanza nPazienti per codice colore}
+    \label{rid:pazienti-colore}
+\end{figure}
+
 \subsubsection{Senza Ridondanza}
 Senza la ridondanza il procedimento richiede di guardare tutte le visite,
 prendere quelle che non hanno dimissione, andare a vedere il triage e la sua
@@ -208,7 +215,12 @@ che contiene un parametro \say{quantità utilizzata}, ovvero il numero di confez
 reparto, in tutta la storia del db. Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
-
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/focusRidondanze/quantitaConsumata.png}
+    \caption{Ridondanza quantità consumata in unità fisica}
+    \label{rid:pazienti-colore}
+\end{figure}
 
 \subsubsection{Senza ridondanza}
 \textbf{Inserimento di una nuova somministrazione}
@@ -362,6 +374,12 @@ Si decide di mantenere la ridondanza in quanto più conveniente
 È stato pensato di contrassegnare quali richieste esplicite di farmaci sono state completate e quali no.
 Questo per semplificare le query \say{Visualizzazione richieste di farmaci non ancora completate del tutto} e \say{Visualizzazione richieste
 esplicite di farmaci completamente soddisfabili}
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/focusRidondanze/completata.png}
+    \caption{Ridondanza completata in richiesta esplicita di farmaci}
+    \label{rid:richiesta-completata}
+\end{figure}
 
 \subsubsection{Senza ridondanza}
 Il costo delle due query senza ridondanza è quello calcolato nella sezione 3.3. \todo{aggiungere riferimenti}
@@ -569,6 +587,12 @@ Si decide di mantenere la ridondanza.
 \subsection{Scatole in magazzino}
 Si è deciso di aggiungere un parametro \say{scatoleMagazzino} all' entità Confezione. Queste sarebbero le scatole
 di quel tipo di confezione presenti in magazzino.\newline
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/focusRidondanze/scatoleMagazzino.png}
+    \caption{Ridondanza scatole(unità fisica) in magazzino per confezione}
+    \label{rid:scatole-confezione}
+\end{figure}
 
 \subsubsection{Senza ridondanza}
 La ridondanza avrebbe un effetto sulla seconda parte della query \say{visualizzare le richieste di farmaci
