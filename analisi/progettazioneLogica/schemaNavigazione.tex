@@ -5,16 +5,15 @@ Questa query, richiede di guardare tutte le \texttt{visite} e selezionare quelle
 senza \texttt{dimissione}, di queste visualizzarne i \texttt{triage} con i
 relativi codici \texttt{colore} e raggrupparli contando quanti sono per ogni
 \texttt{colore}.
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:affluenza-colore}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/affluenzaColore.png}
     \caption{Schema di navigazione per calcolare l'affluenza di pazienti per gravità triage}
-    \label{nav:affluenza-colore}
 \end{figure}
 \subsubsection{Tabella degli accessi}
 I valori di triage, gravita' e colore sono approssimati a 200 perche' ci
 aspettiamo un' affluenza di circa 200 pazienti al giorno.
-\begin{table}[H]
+\begin{table}[H] \label{tab:accessi-lettura-gravita-non-red}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
@@ -24,7 +23,7 @@ aspettiamo un' affluenza di circa 200 pazienti al giorno.
         \hline
         Dimissione & R & $\sim 150\,000$ & L \\
         \hline
-        Valutata tramite & R & 200 & L \\
+        Valutata tramite & R & $\sim 200$ & L \\
         \hline
         Triage & E & $\sim 200$ & L \\
         \hline
@@ -34,9 +33,8 @@ aspettiamo un' affluenza di circa 200 pazienti al giorno.
         \hline
     \end{tabular}
     \caption{Accessi per numero pazienti correnti per colore.}
-    \label{tab:accessi-lettura-gravita-non-red}
 \end{table}
-Totale $ \simeq $ 300\,800 accessi per query.
+Totale $ \simeq $ 300\,000 accessi per query.
 
 \subsection{Calcolo media del consumo di ogni farmaco per ogni reparto}
 I magazzinieri hanno la possibilità di visualizzare per ogni reparto e per ogni confezione
@@ -55,58 +53,59 @@ Per ogni reparto si risale a quali sono le unità fisiche che gli sono state rec
 alle somministrazioni che sono associate a ogni unità.
 Dopodichè associamo anche i dati della confezione facendo sempre riferimento all'unità fisica e raggruppiamo prima per reparto e poi per confezione. \newline
 
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:media-consumo-reparto}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/consumoFarmaci.png}
     \caption{Schema di navigazione per la raccolta di tutti i dati delle somministrazioni di medicinali consegnati ai reparti}
-    \label{nav:media-consumo-reparto}
 \end{figure}
 
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-\hline
-Reparto                   & E     & 12        & L \\
-\hline
-recapitata a              & A     & 1300      & L \\
-\hline
-Consegna\_reparto         & E     & 1300      & L \\
-\hline
-consegnate a              & A     & 30000     & L \\
-\hline
-Contenitore fisico        & E     & 7500      & L \\
-\hline
-Flacone fisico            & E     & 7500      & L \\
-\hline
-Multutilizzo fisico       & E     & 15000     & L \\
-\hline
-Somministrazione solido   & A     & 50000     & L \\
-\hline
-Somministrazione liquido  & A     & 100000    & L \\
-\hline
-Somministrazione unitaria & A     & 150000    & L \\
-\hline
-Somministrazione solida   & E     & 50\,000   & L \\
-\hline
-Somministrazione liquida  & E     & 100\,000  & L \\
-\hline
-Somministrazione unitaria & E     & 150\,000  & L \\
-\hline
-multiutilizzo fisico      & A     & 15\,000   & L \\
-\hline
-flacone fisico            & A     & 7\,500    & L \\
-\hline
-contenitore fisico        & A     & 7\,500    & L \\
-\hline
-Multidose                 & E     & 15\,000   & L \\
-\hline
-Flacone                   & E     & 7\,500    & L \\
-\hline
-Contenitore               & E     & 7\,500    & L \\
-\hline
-\end{tabular}
-\label{tab:accessi-media-consumo-reparto}
-
+\begin{table}[H] \label{tab:accessi-media-consumo-reparto}
+    \centering
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+        \hline
+        \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+        \hline
+        Reparto                   & E     & 12        & L \\
+        \hline
+        recapitata a              & A     & 1300      & L \\
+        \hline
+        Consegna\_reparto         & E     & 1300      & L \\
+        \hline
+        consegnate a              & A     & 30000     & L \\
+        \hline
+        Contenitore fisico        & E     & 7500      & L \\
+        \hline
+        Flacone fisico            & E     & 7500      & L \\
+        \hline
+        Multutilizzo fisico       & E     & 15000     & L \\
+        \hline
+        Somministrazione solido   & A     & 50000     & L \\
+        \hline
+        Somministrazione liquido  & A     & 100000    & L \\
+        \hline
+        Somministrazione unitaria & A     & 150000    & L \\
+        \hline
+        Somministrazione solida   & E     & 50\,000   & L \\
+        \hline
+        Somministrazione liquida  & E     & 100\,000  & L \\
+        \hline
+        Somministrazione unitaria & E     & 150\,000  & L \\
+        \hline
+        multiutilizzo fisico      & A     & 15\,000   & L \\
+        \hline
+        flacone fisico            & A     & 7\,500    & L \\
+        \hline
+        contenitore fisico        & A     & 7\,500    & L \\
+        \hline
+        Multidose                 & E     & 15\,000   & L \\
+        \hline
+        Flacone                   & E     & 7\,500    & L \\
+        \hline
+        Contenitore               & E     & 7\,500    & L \\
+        \hline
+    \end{tabular}
+    \caption{Accessi media del consumo di ogni farmaco per ogni reparto.}
+\end{table}
 Totale accessi per query: $\simeq 720\,000$
 
 \subsubsection{Calcolo:}
@@ -134,11 +133,10 @@ unita' fisiche consegnate e' minore della quantita' richiesta. Quindi per ogni
 da li' si contano tutte le \texttt{unita' fisiche} raggruppando per \texttt{Confezione}. Si confronta questo numero
 con la quantita' di \texttt{unità fisiche} per \texttt{confezione} nella \texttt{richiesta
 esplicita farmaci}.
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
     \caption{Schema di navigazione per ricavare confenzioni e quantità mancanti per completare la richiesta}
-    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
 \end{figure}
 
 Multidose, flacone e contenitore li leggo 2 volte. La prima volta passando da \texttt{di confezioni}, 
@@ -154,7 +152,7 @@ Notiamo anche che:
 Gli accessi di volumi come consegnate a, multiutilizzo,flacone, contenitore fisico sono 
 calcolati stimando quante unità fisiche facciano parte di consegne che sono associate a richieste 
 esplicite.
-\begin{table}[H]
+\begin{table}[H] \label{tab:accessi-visualizzazione-richieste-non-completate}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
@@ -196,7 +194,6 @@ esplicite.
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione richieste di farmaci non ancora completate.}
-    \label{tab:accessi-visualizzazione-richieste-non-completate}
 \end{table}
 Totale $ \simeq 32\,000$  accessi per query.
 
@@ -219,15 +216,9 @@ Ora andiamo a considerare le sotto operazioni nel dettaglio:\newline
 
 \subsubsection{Determinare confezioni mancanti:}
 L'operazione è molto simile a \say{Visualizzazione richieste di farmaci non ancora completate del tutto}, ma non ci servirà sapere solo
-quali richieste sono ancora incomplete ma anche quante unità per confezione mancano per completarle.\ref{tab:accessi-visualizzazione-richieste-non-completate}\newline
-In ogni caso lo schema di navigazione è lo stesso così come i costi degli accessi.
-\begin{figure}[H]
-    \centering{}
-    \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili.png}
-    \caption{Schema di navigazione per confezioni e quantità mancanti per completare la richiesta}
-    \label{nav:confezioni-quantita-mancanti-completamento-richiesta}
-\end{figure}
-
+quali richieste sono ancora incomplete ma anche quante unità per confezione mancano per completarle.\newline
+In ogni caso lo schema di navigazione è lo stesso così come i costi degli accessi,
+vedi \ref{nav:confezioni-quantita-mancanti-completamento-richiesta} e \ref{tab:accessi-visualizzazione-richieste-non-completate}.
 
 \subsubsection{Contare quantità disponibile nel magazzino per confezione}
 Prendiamo tutte le \texttt{confezioni} e vi associamo le \texttt{unità fisiche}.
@@ -235,42 +226,43 @@ Escluderemo le unità che sono associate a un'entità \texttt{consegna reparto}
 (vuol dire che sono state recapitate ad un reparto, escludendole otteniamo quelle ancora in magazzino). 
 Raggruppiamo per confezione e contiamo le occorrenze.\newline
 
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:disponibilita-per-confezione-magazzino}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/richiesteFarmaciSoddisfabili2.png}
     \caption{Schema di navigazione per contare disponibilità in magazzino per confezione. Lo schema mostra il percorso da seguire per calcolare
     la disponibilità di una generica confezione.}
-    \label{nav:disponibilita-per-confezione-magazzino}
 \end{figure}
 
-\label{tab:accessi-confezioni-magazzino}
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
-\hline
-Contenitore            & E     & 1250    & L \\
-\hline
-Flacone                & E     & 1250    & L \\
-\hline
-Multidose              & E     & 2500    & L \\
-\hline
-Contenitore fisico     & A     & 10000   & L \\
-\hline
-Flacone fisico         & A     & 10000   & L \\
-\hline
-Multutilizzo fisico    & A     & 20000   & L \\
-\hline
-Contenitore fisico     & E     & 10000   & L \\
-\hline
-Flacone fisico         & E     & 10000   & L \\
-\hline
-Multutilizzo fisico    & E     & 20000   & L \\
-\hline
-Consegnate a           & A     & 30000   & L \\
-\hline
-\end{tabular}
+\begin{table}[H] \label{tab:accessi-confezioni-magazzino}
+    \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
+    \hline
+    \textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+    \hline
+    Contenitore            & E     & 1250    & L \\
+    \hline
+    Flacone                & E     & 1250    & L \\
+    \hline
+    Multidose              & E     & 2500    & L \\
+    \hline
+    Contenitore fisico     & A     & 10000   & L \\
+    \hline
+    Flacone fisico         & A     & 10000   & L \\
+    \hline
+    Multutilizzo fisico    & A     & 20000   & L \\
+    \hline
+    Contenitore fisico     & E     & 10000   & L \\
+    \hline
+    Flacone fisico         & E     & 10000   & L \\
+    \hline
+    Multutilizzo fisico    & E     & 20000   & L \\
+    \hline
+    Consegnate a           & A     & 30000   & L \\
+    \hline
+    \end{tabular}
+    \caption{Accessi quantita' disponibile in magazzino per confezione.}
+\end{table}
 
-Totale 115\,000 accessi\newline 
+Totale 115\,000 accessi.\newline 
 
 \subsubsection{Controllare disponibilità}
 Associamo a ogni confezione per ogni richiesta esplicita la quantità rimasta in magazzino e verifichiamo se quest'ultima è maggiore
@@ -278,22 +270,20 @@ della quantità necessaria per la richiesta. Se per tutte le confezioni facenti 
 in magazzino è maggiore di quella richiesta allora la richiesta esplicita è soddisfabile.\smallskip\newline
 Quest'ultima parte consiste semplicemente nell'elaborazione di dati già letti, pertanto non comporta accessi aggiuntivi alle tabelle del db nè in lettura nè in scrittura.
 Non è riportato alcun calcolo del costo nè schema di navigazione.\newline
-Totale = 32\,000 + 115\,000 = 147\,000 accessi per query
-
+Totale = 32\,000 + 115\,000 = 147\,000 accessi per query \label{totale-accessi-richieste-soddisfabili}
 
 
 \subsection{Visualizzare turni personale sanitario}
 Per visualizzare i turni di uno specifico membro del personale si devono
 filtrare i \texttt{turni} per ID del membro del personale e poi leggere il reparto.\newline
 Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:visualizzazione-turni}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/turni.png}
     \caption{Schema di navigazione per ricavare i turni di un membro del personale sanitario}
-    \label{nav:visualizzazione-turni}
 \end{figure}
 \subsubsection{Tabella degli accessi}
-\begin{table}[H]
+\begin{table}[H] \label{tab:accessi-visualizzazione-turni}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
@@ -311,7 +301,6 @@ Rapporto Assegnazione turno/Personale\_sanitario = 980 / 140 = 7
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione turni del personale sanitario.}
-    \label{tab:accessi-visualizzazione-turni}
 \end{table}
 Totale = 29 accessi per query.
 \subsection{Registrare nuova prescrizione con farmaci}
@@ -319,14 +308,13 @@ Per aggiungere una nuova prescrizione che prevede la somministrazione di farmaci
 si deve fare una scrittura in \texttt{prescrizione} e tante scritture quante sono le
 \texttt{Somministrazioni}.
 Rapporto \texttt{costituita da} / \texttt{somministrazione} = 300\,000 / 300\,000 = 1, vedi \ref{tab:volumi}.
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:registrare-prescrizione}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/registrarePrescrizione.png}
     \caption{Schema di navigazione per registrare una nuova prescrizione}
-    \label{nav:registrare-prescrizione}
 \end{figure}
 \subsubsection{Tabella degli accessi}
-\begin{table}[H]
+\begin{table}[H] \label{tab:accessi-registrazione-procedura-terapeutica}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
@@ -344,7 +332,6 @@ Rapporto \texttt{costituita da} / \texttt{somministrazione} = 300\,000 / 300\,00
         \hline
     \end{tabular}
     \caption{Accessi registrazione procedura terapeutica.}
-    \label{tab:accessi-registrazione-procedura-terapeutica}
 \end{table}
 
 Totale $ \simeq 10$  accessi per query.
@@ -356,15 +343,14 @@ lista di esami e possano selezionare una voce dalla lista. Quindi la query dovr�
 l'esame richiesto a partire dal suo identificativo. Dopodichè si risale alla relazione "esecuzione"
 che contiene i dati relativi all'esecuzione dell'esame e permette di risalire a sua volta al tecnico che ha
 eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Reparto in cui questo si è svolto.
-\begin{figure}[H]
+\begin{figure}[H] \label{nav:dati-esame}
     \centering{}
     \includegraphics[width=\textwidth]{img/schemi_navigazione/visualizzazioneEsame.png}
     \caption{Schema di navigazione per la visualizzazione dei dati di un esame}
-    \label{nav:dati-esame}
 \end{figure}
 
 \subsubsection{Tabella degli accessi}
-\begin{table}[H]
+\begin{table}[H] \label{tab:accessi-visualizzazione-esame}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
         \hline
@@ -382,6 +368,5 @@ eseguito l'esame. In aggiunta sempre partendo dall'entità Esame risaliamo al Re
         \hline
     \end{tabular}
     \caption{Accessi visualizzazione dati di un esame.}
-    \label{tab:accessi-visualizzazione-esame}
 \end{table}
 Totale 5 accessi per query.

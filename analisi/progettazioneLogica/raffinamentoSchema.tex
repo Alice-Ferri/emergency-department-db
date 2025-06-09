@@ -35,20 +35,16 @@ Di conseguenza, si è scelto di collassare la gerarchia verso il basso, mantenen
 
 \subsection{Scelta delle chiavi primarie}
 Nella fase di progettazione concettuale sono stati individuati gli identificativi da usare nello schema. Nel caso di entità identificate esternamente si importa l’identificatore dell’entità identificante. In alcuni casi, inoltre, sono stati introdotti dei Tech ID come identificatori tecnici per garantire unicità e semplicità nella gestione di chiavi esterne complesse.
-\begin{figure}[H]
+\begin{figure}[H] \label{fig:farmaci_ordini-raffinato}
     \centering
     \includegraphics[width=\textwidth]{img/schemaNoGerarchie/farmaciOrdini.png}
     \caption{Schema di farmaci e ordini}
-    \label{fig:farmaci_ordini}
 \end{figure}
 
-\vspace{1em}
-
-\begin{figure}[H]
+\begin{figure}[H] \label{fig:pazienti_reparti-raffinato}
     \centering
     \includegraphics[width=\textwidth]{img/schemaNoGerarchie/pazientiPersonale.png}
     \caption{Schema di pazienti, personale e reparti}
-    \label{fig:pazienti_reparti}
 \end{figure}
 
 
@@ -216,7 +212,7 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     \centering
     \includegraphics[width=\textwidth]{img/logico/farmaciOrdini.png}
     \caption{Modello logico di farmaci e ordini}
-    \label{fig:farmaci_ordini}
+    \label{fig:farmaci_ordini-logico}
 \end{figure}
 
 \vspace{1em}
@@ -225,6 +221,6 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     \centering
     \includegraphics[width=\textwidth]{img/logico/pazientiPersonale.png}
     \caption{Modello logico di pazienti, personale e reparti}
-    \label{fig:pazienti_reparti}
+    \label{fig:pazienti_reparti-logico}
 \end{figure}
 
