@@ -36,7 +36,7 @@ WHERE completata = FALSE;
 \begin{verbatim}
 WITH TurniUnificati AS (
   SELECT
-    'Infermieri' AS ruolo,
+    "Infermieri" AS ruolo,
     t.CF_Inferm  AS CF_operatore,
     t.giorno,
     t.oraInizio,
@@ -48,7 +48,7 @@ WITH TurniUnificati AS (
   UNION ALL
 
   SELECT
-    'Medici'     AS ruolo,
+    "Medici"     AS ruolo,
     t.CF_Med     AS CF_operatore,
     t.giorno,
     t.oraInizio,
@@ -60,7 +60,7 @@ WITH TurniUnificati AS (
   UNION ALL
 
   SELECT
-    'Tecnici'    AS ruolo,
+    "Tecnici"    AS ruolo,
     t.CF_Tec     AS CF_operatore,
     t.giorno,
     t.oraInizio,
