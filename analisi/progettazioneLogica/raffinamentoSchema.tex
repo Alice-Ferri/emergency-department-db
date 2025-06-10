@@ -157,6 +157,7 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     
     \item \textbf{Somministrazioni} (\underline{ID\_PROCEDURA}, \underline{dataOra}, tipologiaSomministrazione, doseGr, doseMl, velocitàMl\_h, quantità, id\_unità) \\
     \hspace*{1em}FK: ID\_PROCEDURA REFERENCES Procedure\_terapeutiche (ID\_PROCEDURA)
+    \hspace*{1em}FK: ID\_unità REFERENCES Unità\_fisiche (id)
     
     \item \textbf{Specializzaccettate} (\underline{nome\_specializz}, \underline{nome\_reparto}) \\
     \hspace*{1em}FK: nome\_specializz REFERENCES Specializzazioni (nome) \\
@@ -177,7 +178,8 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     
     \item \textbf{Triage} (\underline{ID\_VISITA}, dataOra, CF\_Inferm, note, colore) \\
     \hspace*{1em}FK: ID\_VISITA REFERENCES Visite (ID\_VISITA) \\
-    \hspace*{1em}FK: CF\_Inferm REFERENCES Infermieri (CF)
+    \hspace*{1em}FK: CF\_Inferm REFERENCES Infermieri (CF) \\
+    \hspace*{1em}FK: colore REFERENCES Colori (nome)
     
     \item \textbf{Turni\_infermieri} (\underline{giorno}, \underline{oraInizio}, CF\_Inferm, oraFine, CF\_Cord, nome\_reparto) \\
     \hspace*{1em}FK: CF\_Inferm REFERENCES Infermieri (CF) \\

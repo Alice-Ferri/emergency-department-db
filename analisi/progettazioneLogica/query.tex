@@ -1,1 +1,145 @@
 \section{Query SQL per operazioni principali}
+In questa sezione tradurremo le singole operazioni elementari che abbiamo finora analizzato solo
+attraverso gli schemi di navigazione in query in linguaggio SQL.
+
+\subsection{Calcolo dell'affluenza di persone in base al codice di emergenza fornito dal triage} 
+
+\begin{verbatim}
+SELECT T.colore, COUNT(*) AS affluenza
+FROM Visite V
+JOIN Triage T ON V.ID_VISITA = T.ID_VISITA
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Dimissioni D
+    WHERE D.ID_VISITA = V.ID_VISITA
+)
+GROUP BY T.colore
+ORDER BY affluenza DESC;
+\end{verbatim}
+
+\subsection{Calcolo media del consumo di ogni farmaco da parte di tutti i reparti}
+\begin{verbatim}
+\end{verbatim}
+
+\subsection{Visualizzazione consegne esplicite di farmaci completamente soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'interno del magazzino, al netto delle consegne parziali gia' effettuate)}
+\begin{verbatim}
+\end{verbatim}
+
+\subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
+\begin{verbatim}
+SELECT *
+FROM Richieste_esplicite_farmaci
+WHERE completata = FALSE;
+\end{verbatim}
+
+\subsection{Visualizzare i turni di lavoro per una figura del personale sanitario}
+\begin{verbatim}
+WITH TurniUnificati AS (
+  SELECT
+    'Infermieri' AS ruolo,
+    t.CF_Inferm  AS CF_operatore,
+    t.giorno,
+    t.oraInizio,
+    t.oraFine,
+    t.CF_Cord,
+    t.nome_reparto
+  FROM Turni_infermieri AS t
+
+  UNION ALL
+
+  SELECT
+    'Medici'     AS ruolo,
+    t.CF_Med     AS CF_operatore,
+    t.giorno,
+    t.oraInizio,
+    t.oraFine,
+    t.CF_Cord,
+    t.nome_reparto
+  FROM Turni_medici AS t
+
+  UNION ALL
+
+  SELECT
+    'Tecnici'    AS ruolo,
+    t.CF_Tec     AS CF_operatore,
+    t.giorno,
+    t.oraInizio,
+    t.oraFine,
+    t.CF_Cord,
+    t.nome_reparto
+  FROM Turni_tecnici AS t
+)
+SELECT
+  ruolo,
+  CF_operatore,
+  giorno,
+  oraInizio,
+  oraFine,
+  CF_Cord,
+  nome_reparto
+FROM TurniUnificati
+WHERE CF_operatore = :cf_target
+ORDER BY giorno, oraInizio;
+\end{verbatim}
+
+\subsection{Registrazione di una nuova prescrizione per un paziente che comprenda la somministrazione di farmaci}
+\begin{verbatim}
+START TRANSACTION;
+
+INSERT INTO Procedure_terapeutiche (
+  ID_PROCEDURA,
+  dataOraCreazione,
+  ID_VISITA,
+  nome,
+  note,
+  CF_Med
+) VALUES (
+  NOW(),
+  dataOraCreazione,
+  (SELECT ID_VISITA 
+     FROM Visite 
+     WHERE CF_PAZIENTE = :cf_paziente 
+     ORDER BY dataVisita DESC 
+     LIMIT 1),
+  p_nome_procedura,
+  p_note,
+  p_cf_medico
+);
+
+SET @v_id_procedura = LAST_INSERT_ID();
+
+INSERT INTO Somministrazioni (
+  ID_PROCEDURA,
+  dataOra,
+  tipologiaSomministrazione,
+  doseGr,
+  doseMl,
+  velocita_aMl_h,
+  quantità,
+  id_unita
+) VALUES (
+  @v_id_procedura,
+  dataOra,   
+  tipologiaSomministrazione,  
+  doseGr,   
+  doseMl,   
+  velocita_Ml_h,   
+  quantità,   
+  id_unita    
+);
+
+COMMIT;
+\end{verbatim}
+
+\subsection{Visualizzazione dati di un esame (dove si deve svolgere, a che ora, per quelli svolti anche i dati sull'esecuzione)}
+\begin{verbatim}
+SELECT 
+  e.nome,
+  e.in_reparto,
+  e.dataOraProgrammataEsecuzione,
+  exe.dataOraEsecuzione,
+  exe.referto,
+FROM Esami e
+LEFT JOIN Esecuzioni exe ON e.ID_ESAME = exe.ID_ESAME
+WHERE e.ID_ESAME = id_esame;
+\end{verbatim}
