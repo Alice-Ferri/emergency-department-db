@@ -60,7 +60,7 @@ create table CONFEZIONI_IN_REPARTO (
 create table CONSEGNE_REPARTO (
      ID_CONSEGNA int not null auto_increment,
      CF_Magazz varchar(50) not null,
-     dataOra date not null,
+     dataOra datetime not null,
      nome_reparto varchar(50) not null,
      ID_RICHIESTA int,
      constraint ID_ID primary key (ID_CONSEGNA),
@@ -91,10 +91,10 @@ create table DIMISSIONI (
 
 create table ESAMI (
      ID_ESAME int not null auto_increment,
-     dataOraCreazione date not null,
+     dataOraCreazione datetime not null,
      ID_VIS int not null,
      nome varchar(50) not null,
-     dataOraProgrammataEsecuzione date not null,
+     dataOraProgrammataEsecuzione datetime not null,
      CF_Med varchar(50) not null,
      in_reparto varchar(50) not null,
      constraint ID primary key (ID_ESAME),
@@ -102,7 +102,7 @@ create table ESAMI (
 
 create table ESECUZIONI (
      ID_ESAME int not null,
-     dataOraEsecuzione date not null,
+     dataOraEsecuzione datetime not null,
      referto varchar(50),
      CF_Tec varchar(50) not null,
      constraint FKESE_ESA_ID primary key (ID_ESAME));
@@ -161,9 +161,9 @@ create table MEDICI (
 create table ORDINI (
      ID_ORDINE int not null auto_increment,
      CF_Magazz varchar(50) not null,
-     dataOraInvio date not null,
+     dataOraInvio datetime not null,
      tipologiaOrdine ENUM('aperto','chiuso') not null,
-     dataOraConsegna date,
+     dataOraConsegna datetime,
      constraint ID_ID primary key (ID_ORDINE),
      constraint IDORDINE unique (CF_Magazz, dataOraInvio));
 
@@ -185,7 +185,7 @@ create table PRINCIPI_ATTIVI (
 
 create table PROCEDURE_TERAPEUTICHE (
      ID_PROCEDURA int not null auto_increment,
-     dataOraCreazione date not null,
+     dataOraCreazione datetime not null,
      ID_VISITA int not null,
      nome varchar(50) not null,
      note varchar(200) not null,
@@ -210,7 +210,7 @@ create table REPARTI (
 create table RICHIESTE_ESPLICITE_FARMACI (
      ID_RICHIESTA int not null auto_increment,
      CF_Med varchar(50) not null,
-     dataOra date not null,
+     dataOra datetime not null,
      nome_reparto varchar(50) not null,
      completata boolean not null,
      constraint ID primary key (ID_RICHIESTA),
@@ -218,13 +218,13 @@ create table RICHIESTE_ESPLICITE_FARMACI (
 
 create table SOMMINISTRARE (
      ID_PROCEDURA int not null,
-     dataOraEsecuzione date not null,
+     dataOraEsecuzione datetime not null,
      CF_Inferm varchar(50) not null,
      constraint FKSOM_PRO_ID primary key (ID_PROCEDURA));
 
 create table SOMMINISTRAZIONI (
      ID_PROCEDURA int not null,
-     dataOra date not null,
+     dataOra datetime not null,
      tipologiaSomministrazione ENUM('unita_singole','solido','liquido') not null,
      doseGr int,
      doseMl int,
@@ -264,7 +264,7 @@ create table TECNICI_SANITARI (
 
 create table TRIAGE (
      ID_VISITA int not null,
-     dataOra date not null,
+     dataOra datetime not null,
      CF_Inferm varchar(50) not null,
      note varchar(200) not null,
      colore varchar(50) not null,
