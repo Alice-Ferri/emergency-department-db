@@ -11,6 +11,21 @@ FROM COLORI
 
 \subsection{Calcolo media del consumo di ogni farmaco da parte di tutti i reparti}
 \begin{verbatim}
+  WITH dataConsegnaPiuVecchia AS (
+	SELECT dataOra as 'dataConsegnaPiuVecchia'
+	FROM CONSEGNE_REPARTO
+	WHERE dataOra <= ALL(
+		SELECT dataOra
+		FROM CONSEGNE_REPARTO
+	)
+)
+
+SELECT R.nome as nomeReparto, CR.aic_confezione as confezione,  round(quantita_utilizzata / round(datediff(CURDATE(),dataConsegnaPiuVecchia) / 7)) as 'media consumo unità fisiche settimanali'
+FROM REPARTI R
+JOIN CONFEZIONI_IN_REPARTO CR ON (R.nome = CR.nome_reparto)
+JOIN dataConsegnaPiuVecchia DP;
+
+
 \end{verbatim}
 
 \subsection{Visualizzazione consegne esplicite di farmaci completamente soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'interno del magazzino, al netto delle consegne parziali gia' effettuate)}
