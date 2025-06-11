@@ -5,16 +5,8 @@ attraverso gli schemi di navigazione in query in linguaggio SQL.
 \subsection{Calcolo dell'affluenza di persone in base al codice di emergenza fornito dal triage} 
 
 \begin{verbatim}
-SELECT T.colore, COUNT(*) AS affluenza
-FROM Visite V
-JOIN Triage T ON V.ID_VISITA = T.ID_VISITA
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Dimissioni D
-    WHERE D.ID_VISITA = V.ID_VISITA
-)
-GROUP BY T.colore
-ORDER BY affluenza DESC;
+SELECT nome as 'codice colore', nPazienti
+FROM COLORI
 \end{verbatim}
 
 \subsection{Calcolo media del consumo di ogni farmaco da parte di tutti i reparti}
