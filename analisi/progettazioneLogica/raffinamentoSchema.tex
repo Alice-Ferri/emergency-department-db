@@ -18,9 +18,9 @@ differenti.
 Per queste gerarchie si è visto che nella maggior parte dei casi si vuole accedere all'entità padre e non a specifiche tipologie di
 sottoentità. Le associazioni ("somministrazione *", "* fisico", "impacchettato *")fra le sottoentità di questi concetti erano state 
 formulate per mantenere un vincolo di coerenza di tipologia
-(un' unità fisica di tipo "multidose fisico" fa riferimento a una confezione di tipo "multidose"\dots).
-Valutiamo di tenere una sola relazione per categoria e esprimere questi vincoli con dei controlli quando si inseriscono nuove tuple.
-Ragionamento analogo è fatto per somministrazione.
+(un' unità fisica di tipo "multidose fisico" fa riferimento a una confezione di tipo "multidose" e così via a seguire).
+Valutiamo di eseguire un collasso verso l'alto per tutte queste sottoentità 
+e esprimere questi vincoli con dei controlli sulla tipologia quando si inseriscono nuove tuple.
 
 \subsubsection{Ordine}
 Nel caso degli ordini si predilige l'accesso all'entità padre, perciò optiamo per un collasso verso l'alto.
