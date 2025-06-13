@@ -1,7 +1,6 @@
 \section{Query SQL per operazioni principali}
 In questa sezione tradurremo le singole operazioni elementari che abbiamo finora analizzato solo
 attraverso gli schemi di navigazione in query in linguaggio SQL. \newline
-attraverso gli schemi di navigazione in query in linguaggio SQL. \newline
 
 \noindent
 \begin{minipage}{\textwidth}
@@ -11,28 +10,10 @@ attraverso gli schemi di navigazione in query in linguaggio SQL. \newline
   FROM COLORI
 \end{lstlisting}
 \end{minipage}
-\noindent
-\begin{minipage}{\textwidth}
-\subsection{Calcolo dell'affluenza di persone in base al codice di emergenza fornito dal triage}
-\begin{lstlisting}
-  SELECT nome as 'codice colore', nPazienti
-  FROM COLORI
-\end{lstlisting}
-\end{minipage}
 
-\noindent
-\begin{minipage}{\textwidth}
 \noindent
 \begin{minipage}{\textwidth}
 \subsection{Calcolo media del consumo di ogni farmaco da parte di tutti i reparti}
-\begin{lstlisting}
-WITH dataConsegnaPiuVecchia AS (
-  SELECT dataOra as 'dataConsegnaPiuVecchia'
-  FROM CONSEGNE_REPARTO
-  WHERE dataOra <= ALL (
-    SELECT dataOra
-    FROM CONSEGNE_REPARTO
-  )
 \begin{lstlisting}
 WITH dataConsegnaPiuVecchia AS (
   SELECT dataOra as 'dataConsegnaPiuVecchia'
@@ -49,11 +30,8 @@ JOIN CONFEZIONI_IN_REPARTO CR ON (R.nome = CR.nome_reparto)
 JOIN dataConsegnaPiuVecchia DP;
 \end{lstlisting}
 \end{minipage}
-\end{lstlisting}
-\end{minipage}
 
 \subsection{Visualizzazione richieste esplicite di farmaci completamente soddisfabili (Ci sono almeno il numero di unita' fisiche richieste all'interno del magazzino, al netto delle consegne parziali gia' effettuate)}
-\begin{lstlisting}
 \begin{lstlisting}
 -- numero di confezioni rimaste da consegnare per soddisfare la richiesta, per ogni tipologia di confezione, per ogni richiesta ancora incompleta
 WITH rimanenze AS (
@@ -110,27 +88,20 @@ HAVING COUNT(DISTINCT QCR.AIC_CONFEZIONE) = (
 )
 
 \end{lstlisting}
-\end{lstlisting}
 
 \noindent
 \begin{minipage}{\textwidth}
-\noindent
-\begin{minipage}{\textwidth}
 \subsection{Visualizzazione richieste di farmaci non ancora completate del tutto}
-\begin{lstlisting}
 \begin{lstlisting}
 SELECT *
 FROM Richieste_esplicite_farmaci
 WHERE completata = FALSE;
 \end{lstlisting}
 \end{minipage}
-\end{lstlisting}
-\end{minipage}
 
 \noindent
 \begin{minipage}{\textwidth}
 \subsection{Visualizzare i turni di lavoro per una figura del personale sanitario}
-\begin{lstlisting}
 \begin{lstlisting}
 WITH TurniUnificati AS (
   SELECT
@@ -180,11 +151,8 @@ WHERE CF_operatore = :cf_target
 ORDER BY giorno, oraInizio;
 \end{lstlisting}
 \end{minipage}
-\end{lstlisting}
-\end{minipage}
 
 \subsection{Registrazione di una nuova prescrizione per un paziente che comprenda la somministrazione di farmaci}
-\begin{lstlisting}
 \begin{lstlisting}
 START TRANSACTION;
 
@@ -232,14 +200,10 @@ INSERT INTO Somministrazioni (
 
 COMMIT;
 \end{lstlisting}
-\end{lstlisting}
 
 \noindent
 \begin{minipage}{\textwidth}
-\noindent
-\begin{minipage}{\textwidth}
 \subsection{Visualizzazione dati di un esame (dove si deve svolgere, a che ora, per quelli svolti anche i dati sull'esecuzione)}
-\begin{lstlisting}
 \begin{lstlisting}
 SELECT 
   e.nome,
@@ -250,8 +214,5 @@ SELECT
 FROM Esami e
 LEFT JOIN Esecuzioni exe ON e.ID_ESAME = exe.ID_ESAME
 WHERE e.ID_ESAME = id_esame;
-\end{lstlisting}
-\end{minipage}
-
 \end{lstlisting}
 \end{minipage}
