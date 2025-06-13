@@ -10,6 +10,16 @@
 \usepackage{tabularx}
 \usepackage{longtable}
 \usepackage{dirtytalk}
+\usepackage{listings}
+\usepackage[utf8]{inputenc}
+\lstset{
+  breaklines=true,        % <-- manda a capo le righe troppo lunghe
+  basicstyle=\ttfamily,   % <-- font a spaziatura fissa
+  frame=single,           % <-- opzionale: riquadro attorno al codice
+  captionpos=b,           % <-- didascalia in basso
+  columns=fullflexible,    % <-- migliore gestione spazi
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+}
 
 
 % Uncomment this after all todos are completed
