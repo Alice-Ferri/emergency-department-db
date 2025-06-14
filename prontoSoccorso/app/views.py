@@ -75,7 +75,7 @@ def turni_infermiere(request, infermiere_id):
     return render(request, 'infermiere/turni.html', {'infermiere': infermiere, 'turni': turni})
 
 def turni_tecnico(request, tecnico_id):
-    tecnico = get_object_or_404(Medico, pk=tecnico_id)
+    tecnico = get_object_or_404(Tecnico, pk=tecnico_id)
     turni = tecnico.turni.select_related('reparto').annotate(ordine_giorno=ordine_giorni).order_by('ordine_giorno', 'ora_inizio')
     return render(request, 'tecnico/turni.html', {'tecnico': tecnico, 'turni': turni})
 
