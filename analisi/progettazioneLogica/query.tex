@@ -116,7 +116,6 @@ WHERE completata = FALSE;
 \end{minipage}
 
 \noindent
-\begin{minipage}{\textwidth}
 \subsection{Visualizzare i turni di lavoro per una figura del personale sanitario}
 \begin{lstlisting}
 WITH TurniUnificati AS (
@@ -166,7 +165,6 @@ FROM TurniUnificati
 WHERE CF_operatore = :cf_target
 ORDER BY giorno, oraInizio;
 \end{lstlisting}
-\end{minipage}
 
 \subsection{Registrazione di una nuova prescrizione per un paziente che comprenda la somministrazione di farmaci}
 \begin{lstlisting}

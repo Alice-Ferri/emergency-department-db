@@ -5,7 +5,153 @@ veloce e piu' facile da usare.
 \subsection{Frontend}
 Abbiamo deciso di fare una Web App usando HTML e bootstrap a causa di piccole
 conoscenze pregresse.
-\subsection{Interfacce Applicazione}
+\section{Interfacce Applicazione}
 Per esigenze di tempo non siamo riusciti a creare tutti gli account per ogni
 figura all'interno del database, quindi al momento ognuno puo' vedere tutte le
 schermate e l'admin si occupa dell'aggiunta, modifica e rimozione di entita'.
+
+\subsection{Pagina principale}
+\begin{figure}[H] \label{img:home}
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/home.png}
+    \caption{Screenshot HomePage}
+\end{figure}
+Nella pagina principale sono presenti i bottoni per accedere a tutte le altre
+pagine.
+
+\subsection{Lista pazienti}
+\begin{figure}[H] \label{img:lista-pazienti}
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/elencoPazienti.png}
+    \caption{Screenshot Elenco Pazienti}
+\end{figure}
+Cliccando il bottone \textbf{Lista Pazienti} in \ref{img:home} si va nella
+pagina relativa ai pazienti che contiene l'elenco di tutte le persone
+registrate.
+
+\subsubsection{Dettaglio Paziente}
+Ogni elemento della lista \ref{img:lista-pazienti} e' cliccabile e porta alla
+sua pagina di dettaglio in cui viene visualizzata la cartella clinica con
+l'elenco di tutte le visite al pronto soccorso.
+\begin{figure}[H] \label{img:dettaglio-cartella}
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/dettaglioCartella.png}
+    \caption{Screenshot Dettaglio Cartella}
+\end{figure}
+
+Ogni visita di \ref{img:dettaglio-cartella} se cliccata apre un menu' a tendina
+che mostra tutte le operazioni svolte, ovvero triage, esami, diagnosi,
+dimissioni e procedure terapeutiche.
+\begin{figure}[H] \label{img:dettaglio-visita}
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/dettaglioVisita.png}
+    \caption{Screenshot Dettaglio Visita}
+\end{figure}
+
+Nella visita possono essere presenti anche delle procedure terapeutiche di cui
+si puo' vedere chi l'ha prescritta, di quali farmaci necessita e qual e'
+l'infermiere che ha effettuato l'eventuale somministrazione.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/dettaglioProcedura.png}
+    \caption{Screenshot Dettaglio Procedura Terapeutica}
+\end{figure}
+
+\subsubsection{Pazienti in PS}
+In \ref{img:lista-pazienti} e' presente un bottone \textbf{Pazienti in PS}, se
+cliccato porta a una pagina che mostra i pazienti attualmente nel pronto
+soccorso raggruppati per codice.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/pazientiInPS.png}
+    \caption{Screenshot Pazienti attualmente in PS}
+\end{figure}
+
+\subsection{Lista Personale Tecnico}
+In questa sezione vedremo le schermate solo dei Medici perche' le altre sono
+uguali e sarebbe ripetitivo avere anche quegli screenshot.
+Cliccando il bottone \textbf{Lista Medici} di \ref{img:home} si va nella pagina
+relativa ai medici che contiene il relativo elenco, sono visualizzate anche le
+specializzazioni.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/elencoMedici.png}
+    \caption{Screenshot Lista Medici}
+\end{figure}
+
+\subsubsection{Dettaglio personale tecnico}
+Come nella pagina dei pazienti \ref{img:lista-pazienti} ogni elemento della
+lista e' cliccabile e porta alla pagina di dettaglio per una relativa figura del
+personale tecnico. La pagina mostra i turni della settimana con relativo
+reparto.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/dettaglioMedico.png}
+    \caption{Screenshot Dettaglio Medico}
+\end{figure}
+
+\subsection{Lista reparti}
+Cliccando il bottone \textbf{Reparti} in \ref{img:home} si va nella pagina dei
+reparti che contiene il relativo elenco.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/elencoReparti.png}
+    \caption{Screenshot Elenco Reparti}
+\end{figure}
+
+Ogni elemento, se cliccato, apre un menu a tendina con l'elenco dei farmaci
+consegnati al reparto.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/farmaciReparto.png}
+    \caption{Screenshot Dettaglio reparto}
+\end{figure}
+
+\subsection{Lista Farmaci}
+Cliccando il bottone \textbf{Struttura Farmaci} in \ref{img:home} si va nella
+pagina relativa ai farmaci che contiene l'elenco in cui ogni elemento e'
+cliccabile ed apre un menu a tendina per formato e poi per confezione in cui
+vengono mostrati i dettagli, quante unita' fisiche ci sono in totale e quante
+sono presenti in magazzino al momento.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/farmaci.png}
+    \caption{Screenshot Elenco Farmaci}
+\end{figure}
+
+\subsection{Richieste Esplicite}
+Cliccando il bottone \textbf{Richieste Esplicite} in \ref{img:home} si va nella
+pagina relativa alle richieste esplicite create dai reparti.
+\begin{figure}[H] \label{img:elenco-richieste}
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/elencoRichiesteEsplicite.png}
+    \caption{Screenshot Elenco Richieste Esplicite}
+\end{figure}
+
+Ogni elemento e' cliccabile e porta alla pagina di dettaglio per le richieste
+che mostra i dettagli.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/dettaglioRichiesta.png}
+    \caption{Screenshot Dettaglio Richiesta}
+\end{figure}
+
+Cliccando il bottone \textbf{Richieste Soddisfabili} in
+\ref{img:elenco-richieste} si va nella pagina che contiene l'elenco delle
+richieste completamente soddisfabili in cui ogni elemento e' cliccabile e apre
+un menu a tendina con i dettagli.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/richiesteSoddisfabili.png}
+    \caption{Screenshot Richieste Soddisfabili}
+\end{figure}
+
+Cliccando il bottone \textbf{Richieste Non Soddisfatte} in
+\ref{img:elenco-richieste} si va nella pagina che contiene l'elenco delle
+richieste non soddisfatte in cui ogni elemento e' cliccabile e apre un menu a
+tendina con i dettagli.
+\begin{figure}[H]
+    \centering{}
+    \includegraphics[width=\textwidth]{img/app/richiesteNonSoddisfatte.png}
+    \caption{Screenshot Richieste Non Soddisfatte}
+\end{figure}

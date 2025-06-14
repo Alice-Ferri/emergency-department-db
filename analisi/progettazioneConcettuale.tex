@@ -3,12 +3,11 @@
 \section{Schema ER}
 
 \subsection{Paziente e Cartella Clinica}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:paziente-cartella-clinica}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/pazienteCartellaClinica.png}
     \caption{Schema ER gestione paziente e cartella clinica. sono omesse le entita
         e la gerarchia del personale sanitario, vedere \ref{er:personale-turni-reparti}}
-    \label{er:paziente-cartella-clinica}
 \end{figure}
 Il paziente, come detto in precedenza, sara' registrato insieme alla cartella
 clinica in caso fosse la prima volta al pronto soccorso, senno' si aggiungera'
@@ -33,11 +32,10 @@ sono composte da:
 \end{itemize} 
 
 \subsection{Farmaci e confezioni}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:farmaci-confezioni}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/farmaciConfezioni.png}
     \caption{Schema ER gestione farmaci e confezioni}
-    \label{er:farmaci-confezioni}
 \end{figure}
 L'entità farmaco racchiude le informazioni relative allo specifico medicinale (ES: tachiprina) quali 
 i principi attivi di cui è composto e la casa farmaceutica che lo produce e che quindi lo ha inventato.
@@ -48,11 +46,10 @@ possono esistere, e i loro rispettivi parametri.
 
 
 \subsection{Confezioni e unità fisiche di farmaci}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:confezioni-unita-fisica}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/confezioniUnitàFarmaci.png}
     \caption{Schema ER gestione tipologie di confezioni e confezioni fisiche presenti nel magazzino}
-    \label{er:confezioni-unita-fisica}
 \end{figure}
 Per ogni tipologia di confezione possono essere prodotte più unità fisiche. Ovvero singole scatole
 che possono essere consegnate ai reparti o essere stoccate in magazzino. 
@@ -63,11 +60,10 @@ di flacone messo in commercio, il quale contiene un medicinale in formato liquid
 Ogni confezione ha un id, ovvero il codice univoco della confezione prodotta.
 
 \subsection{Somministazione dei farmaci}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:somministrazione}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/somministrazione.png}
     \caption{Schema ER della somministrazione}
-    \label{er:somministrazione}
 \end{figure}
 Una procedura terapeutica può prevedere la somministrazione di più farmaci.
 Per rappresentare le varie tipologie di somministrazione e i loro specifici attributi
@@ -77,11 +73,10 @@ Questo è utile per tracciare il consumo dei farmaci e poter risalire all'esatto
 usato, tutelando la salute del paziente.
 
 \subsection{Ordini e consegne di farmaci}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:ordini-farmaci-consegne}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/ordiniFarmaci.png}
     \caption{Schema ER degli ordini dei farmaci e delle consegne delle unità nei reparti}
-    \label{er:ordini-farmaci-consegne}
 \end{figure}
 Ogni magazziniere è un membro del personale (nella figura è riportata una versione semplificata
 dell'entità Personale e delle sue sottoentità). Le operazioni principali che esso può svolgere sono due:
@@ -98,12 +93,11 @@ dell'entità Personale e delle sue sottoentità). Le operazioni principali che e
 
 
 \subsection{Richieste di farmaci}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:richieste-farmaci}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/richiesteFarmaci1.png}
     \caption{Schema ER per le richieste di farmaci, sono omesse le sottoentità di unità fisica
     e confezione e le associazioni tra esse per chiarezza}
-    \label{er:richieste-farmaci}
 \end{figure}
 Un medico può fare una richiesta di emergenza di farmaci per un reparto in cui lavora. 
 Per vincolare questa condizione è stata creata un'entità posizione lavorativa (se un medico lavora in un
@@ -117,11 +111,10 @@ il magazzieniere intanto può consegnare le confezioni richieste che sono dispon
 
 
 \subsection{Personale sanitario}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:personale-turni-reparti}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/personaleSanitario.png}
     \caption{Schema ER gestione personale sanitario e reparti.}
-    \label{er:personale-turni-reparti}
 \end{figure}
 
 Le figure professionali sanitarie possono accedere al sistema per consultare referti e situazioni cliniche, ed eseguire operazioni in base al proprio ruolo.\\
@@ -135,11 +128,10 @@ Il personale sanitario si suddivide in:
 \end{itemize}
 
 \subsection{Personale tecnico}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:personale-tecnico}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/personaleTecnico.png}
     \caption{Schema ER gestione personale tecnico.}
-    \label{img:goodarch}
 \end{figure}
 
 Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun reparto e si suddividono in:
@@ -152,14 +144,13 @@ Le figure professionali tecniche del pronto soccorso non sono assegnate ad alcun
 
 \subsection{Raffinamenti proposti}
 
-\begin{figure}[H]
+\begin{figure}[H] \label{er:richieste-farmaci-raffinato}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/richiesteFarmaci2.png}
     \caption{Schema ER per le richieste di farmaci. Di seguito
     è riportata una versione semplificata dell'entità medico e della gerarchia e relazioni fra unità
     singola e confezione. Si faccia riferimento a \ref{er:personale-turni-reparti} e \ref{er:farmaci-confezioni} per una comprensione in dettaglio delle
     suddette parti}
-    \label{er:richieste-farmaci-raffinato}
 \end{figure}
 
 È stata rimossa l'entità "POSIZIONE LAVORATIVA" perchè descriveva un informazione che era in realtà reperibile 
@@ -170,16 +161,14 @@ che il medico che fa la richiesta lavori nel reparto per cui la fa (ovvero che a
 
 
 \subsection{Schema concettuale finale}
-\begin{figure}[H]
+\begin{figure}[H] \label{er:completo-farmaci-magazzino}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/schemaCompleto1.png}
     \caption{Schema ER completo, zona farmaci e magazzino}
-    \label{er:completo-farmaci-magazzino}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[H] \label{er:completo-paziente-personale}
     \centering{}
     \includegraphics[width=\textwidth]{img/er/schemaCompleto2.png}
     \caption{Schema ER completo, zona paziente e personale sanitario}
-    \label{er:completo-paziente-personale}
 \end{figure}
