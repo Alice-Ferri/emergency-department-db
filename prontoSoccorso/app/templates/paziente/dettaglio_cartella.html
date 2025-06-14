@@ -18,7 +18,6 @@
 
     {% if cartella %}
       <p><strong>Data apertura:</strong> {{ cartella.data_apertura }}</p>
-      <p><strong>Note:</strong><br>{{ cartella.note|linebreaks }}</p>
 
       <hr>
       <h4 class="mt-4">Visite e Triage</h4>
@@ -100,7 +99,7 @@
                   {% for procedura in visita.procedure_terapeutiche.all %}
                     <div class="card my-2">
                       <div class="card-header">
-                        <strong>{{ procedura.nome }}</strong> – Prescritta da {{ procedura.medico }} il {{ procedura.data_ora_creazione|date:"d/m/Y H:i" }}
+                        <strong>{{ procedura.nome }}</strong> – Prescritta da {{ procedura.medico }}
                       </div>
                       <div class="card-body">
                         {% if procedura.somministrazioni.all %}
