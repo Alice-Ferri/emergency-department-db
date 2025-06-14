@@ -43,11 +43,11 @@
                       <div id="collapseConf{{ forloop.parentloop.counter }}_{{ forloop.counter }}"
                            class="accordion-collapse collapse">
                         <div class="accordion-body">
-                          <p><strong>Formato:</strong> {{ formato.nome }}</p>
                           <p><strong>Numero utilizzi per confezione:</strong> {{ confezione.numero_utilizzi }}</p>
 
                           {% with confezione.unitafisica_set.all as unita %}
                             <p><strong>Unità fisiche totali:</strong> {{ confezione.numero_unita }}</p>
+                            <p><strong>Unità fisiche in magazzino:</trong> {{ confezione.unita_magazzino }}</p>
                             <p><strong>Unità esaurite:</strong> {{ confezione.numero_esaurite }}</p>
                           {% endwith %}
                         </div>
