@@ -106,10 +106,11 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     \hspace*{1em}FK: ID\_VISITA REFERENCES Visite (ID\_VISITA)\\
     \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF)
      
-    \item \textbf{Esami} (\underline{ID\_ESAME}, dataOraCreazione, ID\_VIS, nome, dataOraProgrammataEsecuzione, CF\_Med, in\_reparto) \\
-    \hspace*{1em}AK: ID\_VISITE, dataOraCreazione \\
-    \hspace*{1em}FK: ID\_VISITE REFERENCES Visite (ID\_VISITA) \\
-    \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF)
+    \item \textbf{Esami} (\underline{ID\_ESAME}, dataOraCreazione, ID\_VISITA, nome, dataOraProgrammataEsecuzione, CF\_Med, in\_reparto) \\
+    \hspace*{1em}AK: ID\_VISITA, dataOraCreazione \\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visite (ID\_VISITA) \\
+    \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF) \\
+    \hspace*{1em}FK: in\_reparto REFERENCES Reparto (nome)
     
     \item \textbf{Esecuzioni} (\underline{ID\_ESAME}, dataOraEsecuzione, referto, CF\_Tec) \\
     \hspace*{1em}FK: ID\_ESAME REFERENCES Esami (ID\_ESAME) \\
