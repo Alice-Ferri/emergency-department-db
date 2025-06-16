@@ -67,4 +67,3 @@ python3 manage.py runserver
 
 ## Note
 - I file multimediali (es. referti) sono salvati nella cartella **/media**.
-- L'app utilizza Bootstrap per il frontend, garantendo un'interfaccia responsive.
