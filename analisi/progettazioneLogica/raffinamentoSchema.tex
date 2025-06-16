@@ -1,10 +1,12 @@
 \section{Raffinamento dello schema}
-In questa sezione sono trasformati e eliminati gli aspetti non supportati dal modello logico; come le gerarchie, gli identificatori esterni e la scelta delle chiavi primarie.
+In questa sezione sono trasformati e eliminati gli aspetti non supportati dal modello logico; come le gerarchie, 
+gli identificatori esterni e la scelta delle chiavi primarie.
 Inoltre è tenuto in considerazione lo studio delle ridondanze, in modo tale da modificare il modello secondo le analisi effettuate.
 
 \subsection{Eliminazione identificatori esterni}
 Tutti gli identificatori esterni presenti nelle entità del modello concettuale sono stati trasformati in foreign key.
-Nella trasformazione logica, tali riferimenti esterni sono stati risolti tramite l’inserimento di chiavi esterne, che permetteno di mantenere i vincoli e le referenze tra le tabelle.
+Nella trasformazione logica, tali riferimenti esterni sono stati risolti tramite l’inserimento di chiavi esterne, 
+che permetteno di mantenere i vincoli e le referenze tra le tabelle.
 
 \subsection{Eliminazione gerarchie}
 \subsubsection{Prescrizioni}
@@ -26,15 +28,23 @@ e esprimere questi vincoli con dei controlli sulla tipologia quando si inserisco
 Nel caso degli ordini si predilige l'accesso all'entità padre, perciò optiamo per un collasso verso l'alto.
 
 \subsubsection{Specializzazioni}
-Si è deciso di collassare verso l’alto questa gerarchia, poiché le due sottoclassi non presentano attributi distintivi e differenze rilevanti. E' stato quindi introdotto l'attributo "tipo" all'entità specializzazioni.
+Si è deciso di collassare verso l’alto questa gerarchia, poiché le due sottoclassi non presentano attributi distintivi e differenze rilevanti. 
+E' stato quindi introdotto l'attributo "tipo" all'entità specializzazioni.
 
 \subsubsection{Utente, Personale, Personale Tecnico, Personale Sanitario}
-Per queste gerarchie si sono osservate differenze sostanziali tra le sottoentità, sia in termini di attributi che di relazioni, tali da rendere poco significativa la modellazione delle entità astratte superiori.
+Per queste gerarchie si sono osservate differenze sostanziali tra le sottoentità, sia in termini di attributi che di relazioni, 
+tali da rendere poco significativa la modellazione delle entità astratte superiori.
 Di conseguenza, si è scelto di collassare la gerarchia verso il basso, mantenendo nel modello soltanto le entità figlie.
+Nel processo di collasso di gerarchie l'entità Turno,  precedentemente associata a Personale Sanitario, è stata rimossa 
+e sostituita dalle entità TURNO\_INFERM, TURNO\_TEC e TURNO\_MED, associate rispettivamente alle entità di Infermiere, 
+TecnicoSanitario e Medico. Queste ereditano attributi e vincoli dell’entità TURNO originaria in modo tale da preservarne 
+le caratteristiche e garantire la coerenza delle regole di assegnazione dei turni.
 
 
 \subsection{Scelta delle chiavi primarie}
-Nella fase di progettazione concettuale sono stati individuati gli identificativi da usare nello schema. Nel caso di entità identificate esternamente si importa l’identificatore dell’entità identificante. In alcuni casi, inoltre, sono stati introdotti dei Tech ID come identificatori tecnici per garantire unicità e semplicità nella gestione di chiavi esterne complesse.
+Nella fase di progettazione concettuale sono stati individuati gli identificativi da usare nello schema. 
+Nel caso di entità identificate esternamente si importa l’identificatore dell’entità identificante. In alcuni casi, inoltre, 
+sono stati introdotti dei Tech ID come identificatori tecnici per garantire unicità e semplicità nella gestione di chiavi esterne complesse.
 \begin{figure}[H] \label{fig:farmaci_ordini-raffinato}
     \centering
     \includegraphics[width=\textwidth]{img/schemaNoGerarchie/farmaciOrdini.png}
@@ -52,7 +62,8 @@ Nella fase di progettazione concettuale sono stati individuati gli identificativ
 Nella traduzione dallo schema concettuale allo schema logico, 
 le entità vengono trasformate in tabelle, in cui l’identificatore scelto per ciascuna entità diventa la rispettiva chiave primaria.
 La traduzione delle associazioni modifica la struttura delle relazioni tra le entità. 
-Infatti anche se le associazioni binarie di tipo molti a molti seguiranno la traduzione standard e implicheranno quindi la nascita di una nuova relazione avente come chiave le chiavi importate delle due entità che ne sono legate, le informazioni
+Infatti anche se le associazioni binarie di tipo molti a molti seguiranno la traduzione standard e implicheranno quindi la nascita 
+di una nuova relazione avente come chiave le chiavi importate delle due entità che ne sono legate, le informazioni
 relative alle associazioni binarie uno a molti potranno essere inglobate all’interno di una delle relazioni già
 codificate per le entità legate dall’associazione, evitando l’introduzione di una nuova relazione. Traduzione:
 
@@ -95,10 +106,11 @@ codificate per le entità legate dall’associazione, evitando l’introduzione 
     \hspace*{1em}FK: ID\_VISITA REFERENCES Visite (ID\_VISITA)\\
     \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF)
      
-    \item \textbf{Esami} (\underline{ID\_ESAME}, dataOraCreazione, ID\_VIS, nome, dataOraProgrammataEsecuzione, CF\_Med, in\_reparto) \\
-    \hspace*{1em}AK: ID\_VISITE, dataOraCreazione \\
-    \hspace*{1em}FK: ID\_VISITE REFERENCES Visite (ID\_VISITA) \\
-    \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF)
+    \item \textbf{Esami} (\underline{ID\_ESAME}, dataOraCreazione, ID\_VISITA, nome, dataOraProgrammataEsecuzione, CF\_Med, in\_reparto) \\
+    \hspace*{1em}AK: ID\_VISITA, dataOraCreazione \\
+    \hspace*{1em}FK: ID\_VISITA REFERENCES Visite (ID\_VISITA) \\
+    \hspace*{1em}FK: CF\_Med REFERENCES Medici (CF) \\
+    \hspace*{1em}FK: in\_reparto REFERENCES Reparto (nome)
     
     \item \textbf{Esecuzioni} (\underline{ID\_ESAME}, dataOraEsecuzione, referto, CF\_Tec) \\
     \hspace*{1em}FK: ID\_ESAME REFERENCES Esami (ID\_ESAME) \\

@@ -195,19 +195,30 @@ Si decide di implementare la ridondanza a causa della maggiore efficienza che
 garantisce.
 
 
-\subsection{Quantita' consumata unita' fisica e associazione reparto confezione} \label{sec:ridondanza-quantita-unita-fisica}
+\subsection{Quantita' consumata unita' fisica e associazione deposita} \label{sec:ridondanza-quantita-unita-fisica}
 Abbiamo deciso di aggiungere il parametro \say{quantità consumata} in unita' fisica, 
 per evitare di dover leggere le somministrazioni per sapere se una scatola è finita o no.
-Inoltre abbiamo deciso di aggiungere un' associazione tra reparto e confezione
+Inoltre abbiamo deciso di aggiungere l'associazione \say{deposita} tra reparto e confezione
 che contiene un parametro \say{quantità utilizzata}, ovvero il numero di confezioni di una data tipologia usate da un 
 reparto, in tutta la storia del db. Questo serve per non dover
 accedere a tutte le unita' fisiche (che sono molte di piu' delle confezioni) per
 sapere quante unità fisiche di una data confezione ha utilizzato uno specifico reparto.
-\begin{figure}[H] \label{rid:quantita-consumata-unita-fisica}
-    \centering{}
-    \includegraphics[width={.4\textwidth}]{img/focusRidondanze/quantitaConsumata.png}
-    \caption{Ridondanza quantità consumata in unità fisica}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{img/focusRidondanze/quantitaConsumata.png}
+    \caption{Quantità consumata}
+    \label{fig:quantita-consumata}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{img/focusRidondanze/relazioneRepartoConfezione.png}
+    \caption{Associazione deposita}
+    \label{fig:relazione-reparto}
+\end{figure}
+
+
 
 \subsubsection{Senza ridondanza}
 
@@ -263,7 +274,7 @@ nella confezione. Se è così aggiorniamo la relazione confezione reparto increm
 \end{table}
 Totale = 9 accessi per query.\newline
 Di seguito la casistica in cui si deve aggiornare l'attributo \texttt{quantità utilizzata} nella nuova
-associazione \texttt{confezione reparto}
+associazione \texttt{deposita}
 \begin{table}[H] \label{tab:analisi-ridondanza-aggiornamento-confezioni-unita-fisiche}
     \centering
     \begin{tabular}{|p{0.4\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|}
