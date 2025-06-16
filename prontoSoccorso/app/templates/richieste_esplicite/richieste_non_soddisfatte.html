@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger mb-4">
   <div class="container">
     <a class="navbar-brand" href="{% url 'home' %}">Pronto Soccorso</a>
   </div>
@@ -67,6 +67,8 @@
       Tutte le richieste sono soddisfatte.
     </div>
   {% endif %}
+
+  <a href="{% url 'lista_richieste_esplicite' %}" class="btn btn-danger">Torna alla lista richieste</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
